@@ -49,7 +49,11 @@ export function PinPad({ title, onSubmit, error }: { title: string; onSubmit: (p
         style={[s.input, { letterSpacing: 12, textAlign: 'center' }]}
         accessibilityLabel="Four digit PIN"
         maxLength={4}
-        onSubmitEditing={() => pin.length === 4 && onSubmit(pin)}
+        onSubmitEditing={() => {
+          if (pin.length !== 4) return;
+          onSubmit(pin);
+          setPin('');
+        }}
       />
       {error ? <Text style={{ color: colors.danger, fontSize: font.small }}>{error}</Text> : null}
       <Btn

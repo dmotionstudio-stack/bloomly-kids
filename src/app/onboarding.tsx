@@ -142,9 +142,10 @@ export default function Onboarding() {
           <H>Create a grown-up PIN</H>
           <P soft>The PIN opens the Grown-ups area (time limits, topics, progress, gallery sharing). Keep it secret from your child.</P>
           {firstPin === null ? (
-            <PinPad title="Choose a 4-digit PIN" onSubmit={(p) => setFirstPin(p)} />
+            <PinPad key="first" title="Choose a 4-digit PIN" onSubmit={(p) => setFirstPin(p)} />
           ) : (
             <PinPad
+              key="again"
               title="Type it again"
               error={pinError}
               onSubmit={async (p) => {

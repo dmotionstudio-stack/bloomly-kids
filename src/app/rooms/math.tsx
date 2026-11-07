@@ -44,10 +44,12 @@ export default function MathRoom() {
 
   function next(s: MathSkill) {
     const level = state.progress.math[s]?.level ?? 1;
-    setProblem(makeProblem(s, level, nChoices));
     setPicked(null);
     setTries(0);
-    setShowHelp(band === '4-7');
+    // Pizza and counting problems are pictures; the others offer pictures as help.
+    const p = makeProblem(s, level, nChoices);
+    setProblem(p);
+    setShowHelp(band === '4-7' || p.visual.kind === 'pizza' || p.skill === 'counting');
     setMessage('');
   }
 
