@@ -31,6 +31,8 @@ Voice input uses `expo-speech-recognition`:
 
 Expo Go has no speech recognizer module, so the app falls back to typing there. Text-to-speech works everywhere.
 
+Bloom talks in a **girl** or **boy** kid voice (Grown-ups → Settings, with a sample). Phones and browsers rarely include real child voices, so the app picks the best female or male voice on the device and raises the pitch. The voice presets live in `src/character/persona.ts`, so they can be replaced by the real character's voice later.
+
 ```bash
 npm test                # guardrail, Math Gym and safety-boundary unit tests
 npm run typecheck

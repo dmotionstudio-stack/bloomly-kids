@@ -15,6 +15,8 @@ import { TOPICS, scenarios } from '../../content/library';
 import { checkPin, getFamilyInfo, setFamilyInfo, wipeSecure } from '../../lib/secure';
 import { isCloudConfigured, hasParentSession } from '../../lib/supabase';
 import { deleteCloudData, signInParent, signOutParent } from '../../lib/sync';
+import { speak } from '../../lib/voice';
+import { guide, type VoiceStyle } from '../../character/persona';
 import { AGE_BANDS } from '../../safety/ageBands';
 import type { AgeBand, HelplineRegion } from '../../safety/types';
 import { useStore } from '../../state/store';
@@ -358,6 +360,23 @@ function SettingsTab() {
         <H>Safety and voice</H>
         <Toggle on={state.settings.notifyOnRedirect} onPress={() => set({ notifyOnRedirect: !state.settings.notifyOnRedirect })} label="Record redirected topics as flagged moments" />
         <Toggle on={state.settings.voiceOn} onPress={() => set({ voiceOn: !state.settings.voiceOn })} label="Bloom reads answers aloud" />
+        <P>Bloom’s voice</P>
+        <View style={styles.row}>
+          {(Object.keys(guide.voice.styles) as VoiceStyle[]).map((v) => (
+            <Btn
+              key={v}
+              label={`${v === 'girl' ? '👧' : '👦'} ${guide.voice.styles[v].label} voice  ▶`}
+              kind={state.settings.voiceStyle === v ? 'primary' : 'ghost'}
+              accessibilityLabel={`Use the ${guide.voice.styles[v].label.toLowerCase()} voice and hear a sample`}
+              onPress={() => {
+                set({ voiceStyle: v });
+                speak(`Hi! I'm ${guide.name}. Do you like my voice?`, { band: state.profile?.band ?? '4-7', style: v });
+              }}
+              style={{ flexGrow: 1 }}
+            />
+          ))}
+        </View>
+        <P soft>Tap a voice to choose it and hear a sample. It uses the best matching voice on this device, with a higher pitch so it sounds like a child.</P>
         <P>Helpline region</P>
         <View style={styles.row}>
           {(['US', 'CA', 'UK', 'AU', 'OTHER'] as HelplineRegion[]).map((r) => (

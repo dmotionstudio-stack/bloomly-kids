@@ -7,7 +7,8 @@
  */
 import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { guide } from '../character/persona';
+import { guide, type VoiceStyle } from '../character/persona';
+import { pickVoice, type SystemVoice } from './voicePick';
 import type { AgeBand } from '../safety/types';
 
 export interface SpeakOptions {
@@ -17,12 +18,57 @@ export interface SpeakOptions {
   onDone?: () => void;
 }
 
-export function speak(text: string, o: SpeakOptions): void {
+let currentStyle: VoiceStyle = guide.voice.defaultStyle;
+let voices: SystemVoice[] = [];
+const chosen: Partial<Record<VoiceStyle, string | null>> = {};
+
+/** Called by the app state whenever the parent changes the voice. */
+export function setVoiceStyle(style: VoiceStyle): void {
+  currentStyle = style;
+}
+
+async function loadVoices(): Promise<void> {
+  try {
+    // Browsers load voices lazily, so keep asking until some arrive.
+    const list = await Speech.getAvailableVoicesAsync();
+    if (list.length) {
+      voices = list.map((x) => ({ identifier: x.identifier, name: x.name, language: x.language, quality: String(x.quality) }));
+      for (const k of Object.keys(chosen) as VoiceStyle[]) delete chosen[k];
+    }
+  } catch {
+    /* fall back to the system default voice */
+  }
+}
+loadVoices();
+
+function voiceFor(style: VoiceStyle): string | undefined {
+  if (!voices.length) {
+    loadVoices();
+    return undefined;
+  }
+  if (!(style in chosen)) chosen[style] = pickVoice(voices, guide.voice.styles[style], style === 'boy')?.identifier ?? null;
+  return chosen[style] ?? undefined;
+}
+
+/** The pitch, rate and system voice for a style, age band and bedtime. */
+export function voiceSettings(style: VoiceStyle, band: AgeBand, bedtime = false) {
+  const s = guide.voice.styles[style];
+  const bandRate = band === '4-7' ? guide.voice.bandRate.young : guide.voice.bandRate.older;
+  return {
+    pitch: bedtime ? Math.max(0.8, s.pitch - guide.voice.bedtime.pitchDrop) : s.pitch,
+    rate: (bedtime ? guide.voice.bedtime.rate : s.rate) * bandRate,
+    voice: voiceFor(style),
+  };
+}
+
+export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle }): void {
   Speech.stop();
-  const v = o.bedtime ? guide.voice.bedtime : o.band === '4-7' ? guide.voice.young : guide.voice.older;
+  const v = voiceSettings(o.style ?? currentStyle, o.band, o.bedtime);
   Speech.speak(text, {
     pitch: v.pitch,
     rate: v.rate,
+    voice: v.voice,
+    language: 'en-US',
     onBoundary: o.onBoundary
       ? (e: unknown) => {
           const idx = (e as { charIndex?: number })?.charIndex;

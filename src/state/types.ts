@@ -1,3 +1,4 @@
+import { guide, type VoiceStyle } from '../character/persona';
 import type { MathSkill } from '../safety/ageBands';
 import type { AgeBand, HelplineRegion, RedirectCategory, Room } from '../safety/types';
 
@@ -16,6 +17,8 @@ export interface ParentSettings {
   notifyOnRedirect: boolean;
   helplineRegion: HelplineRegion;
   voiceOn: boolean;
+  /** Which kid voice Bloom uses. */
+  voiceStyle: VoiceStyle;
 }
 
 export interface Consent {
@@ -113,6 +116,7 @@ export function initialState(): AppState {
       notifyOnRedirect: true,
       helplineRegion: 'US',
       voiceOn: true,
+      voiceStyle: guide.voice.defaultStyle,
     },
     consent: { granted: false, grantedAt: null, noticeVersion: NOTICE_VERSION, method: null },
     usage: { day: todayKey(), seconds: 0, bonusMinutes: 0 },
