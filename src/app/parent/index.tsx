@@ -366,6 +366,9 @@ function SettingsTab() {
           voiceId={state.settings.voiceId ?? null}
           band={state.profile?.band ?? '4-7'}
           onChange={(voiceStyle, voiceId) => set({ voiceStyle, voiceId })}
+          studioOn={state.settings.studioVoiceOn !== false}
+          studioVoiceId={state.settings.studioVoiceId ?? null}
+          onStudioChange={(studioVoiceOn, studioVoiceId) => set({ studioVoiceOn, studioVoiceId })}
         />
         <P>Helpline region</P>
         <View style={styles.row}>

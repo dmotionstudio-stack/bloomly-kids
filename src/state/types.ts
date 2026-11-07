@@ -22,6 +22,10 @@ export interface ParentSettings {
   voiceStyle: VoiceStyle;
   /** A specific device voice the parent chose, or null to use the most natural one for the style. */
   voiceId: string | null;
+  /** Use the studio (cloud) voice when a parent account is signed in. */
+  studioVoiceOn: boolean;
+  /** A specific studio voice, or null for the default for the girl/boy choice. */
+  studioVoiceId: string | null;
 }
 
 export interface Consent {
@@ -124,6 +128,8 @@ export function initialState(): AppState {
       voiceOn: true,
       voiceStyle: guide.voice.defaultStyle,
       voiceId: null,
+      studioVoiceOn: true,
+      studioVoiceId: null,
     },
     consent: { granted: false, grantedAt: null, noticeVersion: NOTICE_VERSION, method: null },
     usage: { day: todayKey(), seconds: 0, bonusMinutes: 0 },

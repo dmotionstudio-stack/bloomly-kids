@@ -42,7 +42,8 @@
           "cameraPermission": "Snap a photo of your worksheet for Homework Helper."
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-audio"
     ],
     "scheme": "bloomlykids"
   }

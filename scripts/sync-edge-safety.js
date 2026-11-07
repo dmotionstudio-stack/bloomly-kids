@@ -22,6 +22,7 @@ for (const f of fs.readdirSync(safetyDir)) {
   if (f.endsWith('.ts')) copy(path.join(safetyDir, f), path.join(shared, 'safety', f));
 }
 copy(path.join(root, 'src', 'character', 'persona.ts'), path.join(shared, 'character', 'persona.ts'));
+copy(path.join(root, 'src', 'lib', 'azureVoice.ts'), path.join(shared, 'azureVoice.ts'));
 console.log('Synced safety code to', path.relative(root, shared));
 
 module.exports = { header };

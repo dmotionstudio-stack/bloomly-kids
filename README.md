@@ -102,6 +102,7 @@ Copy `.env.example` to `.env`.
 | `EXPO_PUBLIC_FORCE_MOCK_AI` | app | `1` forces the mock AI even with Supabase set. |
 | `AI_API_URL`, `AI_API_KEY`, `AI_MODEL` | Edge Function secrets | Any OpenAI-compatible chat-completions provider. Never put these in the app. |
 | `MODERATION_URL`, `MODERATION_KEY` | Edge Function secrets | Optional extra moderation endpoint. |
+| `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | Edge Function secrets | Azure AI Speech resource for the studio voice (e.g. region `eastus`). |
 
 ## Turning on the cloud (later)
 
@@ -112,6 +113,8 @@ supabase link --project-ref <ref>
 supabase db push
 supabase functions deploy kid-chat
 supabase functions deploy delete-account
+supabase functions deploy speak
+supabase secrets set AZURE_SPEECH_KEY=... AZURE_SPEECH_REGION=eastus
 supabase secrets set AI_API_URL=... AI_API_KEY=... AI_MODEL=...
 ```
 
@@ -135,6 +138,7 @@ Search the code for `TODO(` to find each one in place.
   - Set the secrets above.
   - Adapt `moderate()` in `kid-chat` to the chosen moderation API.
   - Add per-parent rate limiting.
+- [ ] **Studio voice (Azure).** Create an Azure AI Speech resource (about $15 per million characters, with a free monthly allowance; check Azure's pricing page), set the two secrets and deploy `speak`. Then a signed-in parent can switch the studio voice on in Settings (young voice Ana, Maisie, and natural adult voices). Notes: the audio has no word timings, so Story Time highlighting uses its estimated timer with the studio voice (word-exact highlighting needs Azure's streaming SDK); only Bloom's reply text is sent to Azure, never the child's words; add per-parent rate limiting and consider caching audio for fixed text such as stories and greetings.
 - [ ] **Image generation.** "Make a picture" currently builds a scene from curated emoji. A real image model needs a prompt word-filter plus an image safety check behind the Edge Function.
 - [ ] **Settings sync.** Parent dashboard settings are stored on the device. The `child_settings` table exists, and `kid-chat` already applies cloud blocked topics, but the dashboard does not write to it yet.
 - [ ] **Push notifications.** Flagged moments currently appear in the dashboard. Optional push alerts to the parent are not built.

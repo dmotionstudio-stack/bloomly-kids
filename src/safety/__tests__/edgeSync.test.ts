@@ -11,6 +11,7 @@ describe('Edge Function safety copy', () => {
       .filter((f) => f.endsWith('.ts'))
       .map((f) => [path.join('src', 'safety', f), path.join('supabase', 'functions', '_shared', 'safety', f)]);
     pairs.push([path.join('src', 'character', 'persona.ts'), path.join('supabase', 'functions', '_shared', 'character', 'persona.ts')]);
+    pairs.push([path.join('src', 'lib', 'azureVoice.ts'), path.join('supabase', 'functions', '_shared', 'azureVoice.ts')]);
     for (const [src, copy] of pairs) {
       const expected = header + fs.readFileSync(path.join(root, src), 'utf8');
       const actual = fs.existsSync(path.join(root, copy)) ? fs.readFileSync(path.join(root, copy), 'utf8') : '(missing)';

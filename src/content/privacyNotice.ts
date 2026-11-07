@@ -19,6 +19,7 @@ export const PRIVACY_NOTICE = {
     'No ads, no in-app purchases aimed at children, no social features or chatting with other people.',
     'Your phone number and address for the "know my info" game are stored only on this device and never sent to the AI or our servers.',
     'Voice is turned into text by your device; we do not keep recordings.',
+    'If you turn on the studio voice (needs a parent account), only Bloom’s own reply text is sent to a speech service to make the audio. Your child’s words are never sent for this, and the text is not stored by us.',
     'Worksheet photos are sent only to answer that one request (in cloud mode) and are not stored.',
   ],
   safety: [

@@ -8,6 +8,8 @@
 import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { guide, type VoiceStyle } from '../character/persona';
+import { DEFAULT_CLOUD_VOICE } from './azureVoice';
+import { cloudVoiceAvailable, speakStudio, stopCloudVoice } from './cloudVoice';
 import { pickVoice, rankVoices, type RankedVoice, type SystemVoice } from './voicePick';
 import type { AgeBand } from '../safety/types';
 
@@ -25,9 +27,13 @@ let voices: SystemVoice[] = [];
 const listeners = new Set<() => void>();
 
 /** Called by the app state whenever the parent changes the voice. */
-export function setVoiceStyle(style: VoiceStyle, voiceId: string | null = null): void {
+/** studio: null = studio voice off, 'auto' = default for the style, or a specific studio voice id. */
+let studio: string | null = null;
+
+export function setVoiceStyle(style: VoiceStyle, voiceId: string | null = null, studioVoice: string | null = null): void {
   currentStyle = style;
   currentVoiceId = voiceId;
+  studio = studioVoice;
 }
 
 async function loadVoices(): Promise<void> {
@@ -80,7 +86,24 @@ export function voiceSettings(style: VoiceStyle, band: AgeBand, bedtime = false,
   };
 }
 
-export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null }): void {
+export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null; studioVoice?: string | null }): void {
+  Speech.stop();
+  stopCloudVoice();
+  const wanted = o.studioVoice !== undefined ? o.studioVoice : studio;
+  if (wanted) {
+    const style = o.style ?? currentStyle;
+    const id = wanted === 'auto' ? DEFAULT_CLOUD_VOICE[style] : wanted;
+    const rate = (o.bedtime ? guide.voice.bedtime.rate : 1) * (o.band === '4-7' ? guide.voice.bandRate.young : guide.voice.bandRate.older);
+    cloudVoiceAvailable()
+      .then((ok) => (ok ? speakStudio(text, id, rate, o.onDone) : Promise.reject(new Error('studio voice unavailable'))))
+      // Not signed in, offline or the service is down: use the device voice instead.
+      .catch(() => deviceSpeak(text, o));
+    return;
+  }
+  deviceSpeak(text, o);
+}
+
+function deviceSpeak(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null }): void {
   Speech.stop();
   const v = voiceSettings(o.style ?? currentStyle, o.band, o.bedtime, o.voiceId !== undefined ? o.voiceId : currentVoiceId);
   Speech.speak(text, {
@@ -102,6 +125,7 @@ export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle; voic
 
 export function stopSpeaking(): void {
   Speech.stop();
+  stopCloudVoice();
 }
 
 /** Rate used for the read-along timer fallback, in words per minute. */

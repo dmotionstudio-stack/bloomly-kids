@@ -6,6 +6,8 @@
 import React from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { guide, type VoiceStyle } from '../character/persona';
+import { CLOUD_VOICES, DEFAULT_CLOUD_VOICE } from '../lib/azureVoice';
+import { isCloudConfigured } from '../lib/supabase';
 import { speak, useVoices } from '../lib/voice';
 import { pickVoice } from '../lib/voicePick';
 import type { AgeBand } from '../safety/types';
@@ -19,11 +21,17 @@ export function VoicePicker({
   voiceId,
   band,
   onChange,
+  studioOn,
+  studioVoiceId,
+  onStudioChange,
 }: {
   style: VoiceStyle;
   voiceId: string | null;
   band: AgeBand;
   onChange: (style: VoiceStyle, voiceId: string | null) => void;
+  studioOn: boolean;
+  studioVoiceId: string | null;
+  onStudioChange: (on: boolean, id: string | null) => void;
 }) {
   const all = useVoices();
   const matching = all.filter((v) => v.gender === style || (v.gender === 'unknown' && v.natural));
@@ -32,18 +40,56 @@ export function VoicePicker({
   const auto = pickVoice(all, style);
   const hasNatural = all.some((v) => v.natural);
 
+  const studioList = CLOUD_VOICES.filter((v) => v.gender === style);
+  const studioActive = isCloudConfigured && studioOn;
+
   function choose(nextStyle: VoiceStyle, id: string | null) {
     onChange(nextStyle, id);
-    speak(SAMPLE, { band, style: nextStyle, voiceId: id });
+    // Picking a device voice means you want to hear that one.
+    speak(SAMPLE, { band, style: nextStyle, voiceId: id, studioVoice: null });
+  }
+
+  function chooseStudio(on: boolean, id: string | null, nextStyle: VoiceStyle = style) {
+    onStudioChange(on, id);
+    speak(SAMPLE, { band, style: nextStyle, studioVoice: on ? (id ?? 'auto') : null });
   }
 
   return (
     <View style={{ gap: 10 }}>
       <View style={styles.row}>
         {(Object.keys(guide.voice.styles) as VoiceStyle[]).map((v) => (
-          <Chip key={v} label={`${v === 'girl' ? '👧' : '👦'} ${guide.voice.styles[v].label}`} selected={style === v} onPress={() => choose(v, null)} />
+          <Chip
+            key={v}
+            label={`${v === 'girl' ? '👧' : '👦'} ${guide.voice.styles[v].label}`}
+            selected={style === v}
+            onPress={() => (studioActive ? (onChange(v, null), chooseStudio(true, null, v)) : choose(v, null))}
+          />
         ))}
       </View>
+
+      {isCloudConfigured ? (
+        <View style={{ gap: 8 }}>
+          <Text style={s.title}>✨ Studio voices (needs your parent account)</Text>
+          <Row
+            title={`Studio voice: ${studioOn ? 'on' : 'off'}`}
+            detail={studioOn ? 'Bloom sounds the same on every device. Falls back to a device voice if offline.' : 'Using the voices on this device'}
+            selected={studioOn}
+            onPress={() => chooseStudio(!studioOn, studioVoiceId)}
+          />
+          {studioOn &&
+            studioList.map((v) => (
+              <Row
+                key={v.id}
+                title={v.label}
+                detail={[v.child ? '🧒 young voice' : 'Natural', v.locale].join(' · ')}
+                selected={(studioVoiceId ?? DEFAULT_CLOUD_VOICE[style]) === v.id}
+                onPress={() => chooseStudio(true, v.id)}
+              />
+            ))}
+        </View>
+      ) : null}
+
+      {!studioActive && <Text style={s.title}>Voices on this device</Text>}
 
       <Row
         title={`Best match${auto ? `: ${auto.label}` : ''}`}
@@ -62,7 +108,7 @@ export function VoicePicker({
       ))}
       {!shown.length && <P soft>No English voices found on this device yet.</P>}
 
-      {!hasNatural && (
+      {!hasNatural && !studioActive && (
         <View style={s.tip}>
           <Text style={s.tipTitle}>Only basic voices on this device</Text>
           <Text style={s.tipText}>{naturalVoiceTip()}</Text>
