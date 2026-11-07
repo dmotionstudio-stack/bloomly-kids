@@ -1,0 +1,135 @@
+import type { MathSkill } from '../safety/ageBands';
+import type { AgeBand, HelplineRegion, RedirectCategory, Room } from '../safety/types';
+
+/** Data minimization: a nickname and an age band. No birthday, no full name, no photo. */
+export interface ChildProfile {
+  nickname: string;
+  band: AgeBand;
+}
+
+export interface ParentSettings {
+  /** 0 means no daily limit. */
+  dailyMinutes: number;
+  allowedTopics: string[];
+  blockedTopics: string[];
+  /** Show redirects (violence, adult, personal info) as flagged moments. */
+  notifyOnRedirect: boolean;
+  helplineRegion: HelplineRegion;
+  voiceOn: boolean;
+}
+
+export interface Consent {
+  granted: boolean;
+  grantedAt: string | null;
+  /** Bump when the privacy notice changes so parents re-consent. */
+  noticeVersion: string;
+  method: 'device_parent_gate' | 'cloud_account' | null;
+}
+
+export interface Usage {
+  /** Local calendar day, YYYY-MM-DD. */
+  day: string;
+  seconds: number;
+  bonusMinutes: number;
+}
+
+export interface MathSkillProgress {
+  level: number;
+  attempts: number;
+  correct: number;
+  /** Consecutive correct answers at the current level (for adaptive difficulty). */
+  run: number;
+  misses: number;
+}
+
+export interface Progress {
+  questionsAsked: number;
+  topics: Record<string, number>;
+  /** Homework: struggle areas only (subject -> hints and sessions). Never transcripts. */
+  homework: Record<string, { sessions: number; hints: number; solvedAlone: number }>;
+  math: Partial<Record<MathSkill, MathSkillProgress>>;
+  /** Days with any practice, for the effort streak. */
+  practiceDays: string[];
+  storiesRead: string[];
+  storiesWritten: number;
+  scenariosDone: string[];
+  routinesDone: Record<string, number>;
+  infoGameWins: number;
+  creations: number;
+}
+
+export interface FlaggedMoment {
+  id: string;
+  at: string;
+  room: Room;
+  category: RedirectCategory;
+  /** Short, redacted snippet; personal info is never stored. */
+  snippet: string;
+}
+
+export interface Stroke {
+  color: string;
+  width: number;
+  d: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  at: string;
+  strokes: Stroke[];
+  description: string;
+  kind: 'story' | 'creature' | 'song' | 'drawing';
+  result: unknown;
+}
+
+export interface AppState {
+  version: 1;
+  profile: ChildProfile | null;
+  settings: ParentSettings;
+  consent: Consent;
+  usage: Usage;
+  progress: Progress;
+  flags: FlaggedMoment[];
+  gallery: GalleryItem[];
+}
+
+export const NOTICE_VERSION = '2026-11-draft';
+
+export function todayKey(d = new Date()): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+export function initialState(): AppState {
+  return {
+    version: 1,
+    profile: null,
+    settings: {
+      dailyMinutes: 30,
+      allowedTopics: [],
+      blockedTopics: [],
+      notifyOnRedirect: true,
+      helplineRegion: 'US',
+      voiceOn: true,
+    },
+    consent: { granted: false, grantedAt: null, noticeVersion: NOTICE_VERSION, method: null },
+    usage: { day: todayKey(), seconds: 0, bonusMinutes: 0 },
+    progress: {
+      questionsAsked: 0,
+      topics: {},
+      homework: {},
+      math: {},
+      practiceDays: [],
+      storiesRead: [],
+      storiesWritten: 0,
+      scenariosDone: [],
+      routinesDone: {},
+      infoGameWins: 0,
+      creations: 0,
+    },
+    flags: [],
+    gallery: [],
+  };
+}

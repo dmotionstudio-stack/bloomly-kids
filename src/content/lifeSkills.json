@@ -1,0 +1,143 @@
+{
+  "_about": "Curated Life Skills & Safety content. TODO(child-welfare-review): have a child-safety educator review every scenario and its feedback before launch.",
+  "scenarios": [
+    {
+      "id": "lost-store",
+      "emoji": "🛒",
+      "title": "Lost in a store",
+      "bands": ["4-7", "8-12"],
+      "prompt": "You are in a big store and you can't see your grown-up anywhere. What do you do?",
+      "choices": [
+        { "text": "Stay where I am and look for a worker with a name tag, or a mom with kids", "safe": true, "feedback": "Yes! Staying put helps your grown-up find you, and store workers know how to help." },
+        { "text": "Walk out to the parking lot to look", "safe": false, "feedback": "The parking lot has cars and is easy to get lost in. Stay inside and ask a store worker for help." },
+        { "text": "Go with anyone who says they know my mom", "safe": false, "feedback": "Never go anywhere with someone you don't know. Ask a worker at the counter instead." }
+      ],
+      "keyStep": "Stop, stay, and ask a worker with a name tag."
+    },
+    {
+      "id": "fire-alarm",
+      "emoji": "🚨",
+      "title": "The fire alarm goes off",
+      "bands": ["4-7", "8-12"],
+      "prompt": "You hear the fire alarm beeping loudly at home. What do you do?",
+      "choices": [
+        { "text": "Get out fast, stay low under smoke, and go to our family meeting spot", "safe": true, "feedback": "Exactly right! Get out, stay out, and meet your family outside." },
+        { "text": "Hide under my bed until it stops", "safe": false, "feedback": "Hiding makes it hard for firefighters to find you. Always get outside." },
+        { "text": "Go back in to get my favorite toy", "safe": false, "feedback": "Toys can be replaced, but you can't. Once you're out, stay out." }
+      ],
+      "keyStep": "Get out, stay low, go to the meeting spot, and never go back in."
+    },
+    {
+      "id": "stranger-candy",
+      "emoji": "🍬",
+      "title": "A stranger offers candy",
+      "bands": ["4-7", "8-12"],
+      "prompt": "Someone you don't know offers you candy and asks you to come see their puppy. What do you do?",
+      "choices": [
+        { "text": "Say 'No!', walk away fast, and tell my grown-up", "safe": true, "feedback": "Great job! You never have to be polite to a stranger who makes you feel unsure. Tell a trusted adult right away." },
+        { "text": "Take the candy but don't go with them", "safe": false, "feedback": "It's best not to take things from strangers at all. Say no, walk away, and tell a grown-up." },
+        { "text": "Go see the puppy just for a minute", "safe": false, "feedback": "Never go anywhere with someone you don't know, even for a puppy. Tell a trusted adult." }
+      ],
+      "keyStep": "No, go, tell."
+    },
+    {
+      "id": "bad-secret",
+      "emoji": "🤫",
+      "title": "A secret that feels bad",
+      "bands": ["4-7", "8-12"],
+      "prompt": "Someone asks you to keep a secret, and it gives you a yucky, worried feeling. What do you do?",
+      "choices": [
+        { "text": "Tell a grown-up I trust, even if they said not to", "safe": true, "feedback": "Yes. Surprises are fun, but secrets that feel bad should always be told to a trusted adult. You won't be in trouble." },
+        { "text": "Keep it to myself forever", "safe": false, "feedback": "You never have to keep a secret that makes you feel worried or unsafe. Tell a trusted adult." }
+      ],
+      "keyStep": "Fun surprises are okay. Yucky secrets get told to a trusted adult."
+    },
+    {
+      "id": "find-lighter",
+      "emoji": "🔥",
+      "title": "You find matches or a lighter",
+      "bands": ["4-7", "8-12"],
+      "prompt": "You find matches lying on the floor. What do you do?",
+      "choices": [
+        { "text": "Don't touch them, and tell a grown-up right away", "safe": true, "feedback": "Perfect! Matches and lighters are tools for grown-ups only." },
+        { "text": "Try lighting one to see what happens", "safe": false, "feedback": "Fire can spread very fast. Leave them alone and tell a grown-up." }
+      ],
+      "keyStep": "Don't touch. Tell a grown-up."
+    },
+    {
+      "id": "online-photo",
+      "emoji": "📱",
+      "title": "Someone online asks for a photo",
+      "bands": ["8-12"],
+      "prompt": "While playing a game at a friend's house, someone you don't know online asks for a picture of you and where you live. What do you do?",
+      "choices": [
+        { "text": "Don't answer, close it, and tell a trusted adult", "safe": true, "feedback": "Exactly. Real friends online never need your photo or address. Telling an adult keeps you and others safe." },
+        { "text": "Send a photo but not my address", "safe": false, "feedback": "Photos can be shared with anyone. Never send pictures to people you don't know. Tell an adult." },
+        { "text": "Ask them to promise to keep it secret", "safe": false, "feedback": "Someone asking for secrets is a warning sign. Stop and tell a trusted adult." }
+      ],
+      "keyStep": "Don't share. Close it. Tell an adult."
+    },
+    {
+      "id": "home-alone-door",
+      "emoji": "🚪",
+      "title": "A knock at the door",
+      "bands": ["8-12"],
+      "prompt": "You're at home and a grown-up is in the shower. Someone you don't know knocks and asks to come in. What do you do?",
+      "choices": [
+        { "text": "Don't open the door, and go tell the grown-up in the house", "safe": true, "feedback": "Right! Only grown-ups answer the door for people you don't know." },
+        { "text": "Open the door to see who it is", "safe": false, "feedback": "Keep the door closed. Get the grown-up who is home." }
+      ],
+      "keyStep": "Keep it closed. Get a grown-up."
+    }
+  ],
+  "routines": [
+    {
+      "id": "handwashing",
+      "emoji": "🧼",
+      "title": "Washing hands",
+      "seconds": 20,
+      "steps": ["Wet your hands", "Add soap", "Scrub palms and backs", "Between the fingers", "Under the nails", "Thumbs too!", "Rinse it all off", "Dry with a towel"],
+      "tip": "Scrub for as long as it takes to sing 'Happy Birthday' twice."
+    },
+    {
+      "id": "teeth",
+      "emoji": "🪥",
+      "title": "Brushing teeth",
+      "seconds": 120,
+      "steps": ["Pea-sized toothpaste", "Top left teeth", "Top right teeth", "Bottom left teeth", "Bottom right teeth", "Gently brush your tongue", "Spit (no need to rinse a lot)"],
+      "tip": "Brush for two minutes, twice a day. Little circles!"
+    },
+    {
+      "id": "crossing",
+      "emoji": "🚸",
+      "title": "Crossing the street",
+      "seconds": 0,
+      "steps": ["Hold a grown-up's hand", "Stop at the curb", "Look left", "Look right", "Look left again", "Listen for cars", "Walk, don't run, when it's clear", "Keep looking while you cross"],
+      "tip": "Use crosswalks and wait for the walking-person light."
+    },
+    {
+      "id": "cooking",
+      "emoji": "🍳",
+      "title": "Kitchen safety",
+      "seconds": 0,
+      "steps": ["Always cook with a grown-up", "Wash your hands first", "Stoves and ovens are grown-up jobs", "Point pot handles inward", "Knives are for grown-ups (or with help)", "Use oven mitts for hot things", "Wipe up spills so no one slips"],
+      "tip": "Ask before you touch anything hot or sharp."
+    }
+  ],
+  "feelings": [
+    { "id": "happy", "emoji": "😊", "label": "Happy", "body": "My face smiles and my body feels light." },
+    { "id": "sad", "emoji": "😢", "label": "Sad", "body": "My eyes might get teary and my body feels heavy." },
+    { "id": "angry", "emoji": "😠", "label": "Angry", "body": "My face feels hot and my hands want to squeeze." },
+    { "id": "scared", "emoji": "😨", "label": "Scared", "body": "My heart beats fast and my tummy feels jumpy." },
+    { "id": "worried", "emoji": "😟", "label": "Worried", "body": "My thoughts go round and round." },
+    { "id": "excited", "emoji": "🤩", "label": "Excited", "body": "My body feels bouncy and full of energy." },
+    { "id": "calm", "emoji": "😌", "label": "Calm", "body": "My breathing is slow and my body is soft." },
+    { "id": "frustrated", "emoji": "😤", "label": "Frustrated", "body": "I want to give up and my shoulders feel tight." }
+  ],
+  "calmTools": [
+    { "id": "flower-breath", "emoji": "🌸", "title": "Flower and candle breathing", "steps": ["Smell the flower: breathe in slowly through your nose", "Blow out the candle: breathe out slowly through your mouth", "Do it 5 times"] },
+    { "id": "five-senses", "emoji": "🖐️", "title": "5-4-3-2-1", "steps": ["Find 5 things you can see", "4 things you can touch", "3 things you can hear", "2 things you can smell", "1 thing you can taste"] },
+    { "id": "turtle", "emoji": "🐢", "title": "Turtle shell", "steps": ["Stop", "Go into your shell: hug yourself and take 3 big breaths", "Come out and think of a calm way to solve it"] },
+    { "id": "squeeze", "emoji": "✊", "title": "Squeeze and let go", "steps": ["Squeeze your hands tight like lemons", "Count to 5", "Let go and feel them go soft", "Repeat with your shoulders and toes"] }
+  ]
+}

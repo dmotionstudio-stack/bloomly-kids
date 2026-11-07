@@ -93,6 +93,7 @@ export async function runGuardedTurn(
     settings: req.settings,
     nickname: req.nickname,
     bedtime: req.bedtime,
+    curated: curatedContext(req),
   });
   const history = (req.history ?? [])
     .slice(-HISTORY_LIMIT)
@@ -111,6 +112,14 @@ export async function runGuardedTurn(
   const verdict = checkOutput(raw, req.band, req.room);
   if (!verdict.ok) return { kind: 'fallback', text: verdict.text, problems: verdict.problems };
   return { kind: 'answer', text: verdict.text };
+}
+
+/** Curated context comes from the app, so it is re-checked like child input before it reaches the prompt. */
+export function curatedContext(req: TurnRequest): string | undefined {
+  if (!req.context) return undefined;
+  const strings = collectStrings(req.context);
+  const safe = strings.every((s) => !s.trim() || filterInput(s, req.band, req.settings).kind === 'ok');
+  return safe ? JSON.stringify(req.context) : undefined;
 }
 
 function checkJson(raw: string, req: TurnRequest): TurnResult {

@@ -81,6 +81,8 @@ export interface PromptOptions {
   /** Child's first name or nickname only, never a full name. Optional. */
   nickname?: string;
   bedtime?: boolean;
+  /** Curated library content (already safety-checked) the model should personalize. */
+  curated?: string;
 }
 
 export function buildSystemPrompt(o: PromptOptions): string {
@@ -109,6 +111,9 @@ export function buildSystemPrompt(o: PromptOptions): string {
   }
   if (o.bedtime) {
     lines.push('- It is bedtime: use a slow, soothing, sleepy tone, and end calmly with goodnight. No questions, no excitement.');
+  }
+  if (o.curated) {
+    lines.push('', 'Curated content to personalize (stay within it; do not invent new facts or plot):', o.curated.slice(0, 2500));
   }
   const format = TASK_FORMAT[o.task];
   if (format) lines.push('', `Format: ${format}`);

@@ -1,0 +1,205 @@
+{
+  "_about": "Curated read-along stories and the co-write template. Stories are written in advance; the AI only personalizes them.",
+  "stories": [
+    {
+      "id": "pip-puddle",
+      "title": "Pip and the Puddle Sky",
+      "emoji": "🐸",
+      "bands": [
+        "4-7"
+      ],
+      "pages": [
+        "Pip the frog loved rainy days.",
+        "One morning, Pip found a big puddle. It had the whole sky inside it!",
+        "Pip saw a cloud float by in the puddle. Then a bird. Then the sun peeked out.",
+        "Pip giggled. You do not need wings to visit the sky. You just need a puddle and a little wonder.",
+        "The end."
+      ],
+      "bedtime": true
+    },
+    {
+      "id": "moss-blanket",
+      "title": "The Moss Blanket",
+      "emoji": "🦔",
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "bedtime": true,
+      "pages": [
+        "When the forest grew quiet, Hazel the hedgehog looked for a cozy place to sleep.",
+        "The leaves were too crunchy. The rocks were too cold.",
+        "Then she found a patch of moss, soft and green, glowing under the moon.",
+        "Hazel curled into a little ball. The crickets hummed a slow song.",
+        "One by one, the stars came out to keep watch.",
+        "Hazel breathed in, and out, and in. And she drifted off to sleep. Goodnight, Hazel."
+      ]
+    },
+    {
+      "id": "kite-day",
+      "title": "Ravi's Stubborn Kite",
+      "emoji": "🪁",
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "pages": [
+        "Ravi built a kite out of paper, sticks and a long blue tail.",
+        "He ran across the field, but the kite flopped down. Flop!",
+        "He tried again. Flop! His friend Mae said, 'Maybe it needs a longer tail?'",
+        "Together they tied on more ribbon. Ravi ran, and the wind lifted the kite high, high, high.",
+        "'It did not work the first time,' said Ravi, 'but trying again made it fly!'",
+        "The end."
+      ]
+    },
+    {
+      "id": "lighthouse",
+      "title": "The Lighthouse Keeper's Question",
+      "emoji": "🗼",
+      "bands": [
+        "8-12"
+      ],
+      "pages": [
+        "On a rocky island lived a lighthouse keeper named June and her curious cat, Pepper.",
+        "Every night June climbed 112 steps to wind the great lamp. Every night Pepper asked, in her own cat way, why.",
+        "One stormy evening, a little fishing boat was lost in the fog. June turned the lamp, and its beam swept across the waves.",
+        "The fishers saw the light and steered safely around the rocks into the harbor.",
+        "The next morning they brought June fresh bread to say thank you. Pepper finally understood: the light was a promise that someone was watching out for others.",
+        "From then on, Pepper climbed all 112 steps with June, every single night.",
+        "The end."
+      ],
+      "bedtime": true
+    },
+    {
+      "id": "garden-robot",
+      "title": "Bolt Learns to Garden",
+      "emoji": "🤖",
+      "bands": [
+        "8-12"
+      ],
+      "pages": [
+        "Bolt was a small robot who could calculate anything, except how to make a tomato grow.",
+        "He watered the seeds every minute. The soil turned to mud.",
+        "Old Mrs. Alvarez from next door laughed kindly. 'Plants like patience, Bolt. Sun, a little water, and time.'",
+        "So Bolt made a new plan: water in the morning, check the sun at noon, and wait.",
+        "Days passed. Then one morning, a tiny green sprout poked up. Bolt's lights blinked happily.",
+        "He learned that some things cannot be rushed, and that is okay.",
+        "The end."
+      ]
+    }
+  ],
+  "cowrite": {
+    "heroes": [
+      {
+        "id": "fox",
+        "label": "a brave little fox",
+        "emoji": "🦊"
+      },
+      {
+        "id": "dragon",
+        "label": "a friendly baby dragon",
+        "emoji": "🐉"
+      },
+      {
+        "id": "robot",
+        "label": "a helpful robot",
+        "emoji": "🤖"
+      },
+      {
+        "id": "unicorn",
+        "label": "a sparkly unicorn",
+        "emoji": "🦄"
+      },
+      {
+        "id": "kid",
+        "label": "a curious kid",
+        "emoji": "🧒"
+      },
+      {
+        "id": "turtle",
+        "label": "a slow but clever turtle",
+        "emoji": "🐢"
+      }
+    ],
+    "settings": [
+      {
+        "id": "forest",
+        "label": "an enchanted forest",
+        "emoji": "🌲"
+      },
+      {
+        "id": "space",
+        "label": "a space station",
+        "emoji": "🚀"
+      },
+      {
+        "id": "ocean",
+        "label": "a coral reef",
+        "emoji": "🐠"
+      },
+      {
+        "id": "castle",
+        "label": "a cloud castle",
+        "emoji": "🏰"
+      },
+      {
+        "id": "town",
+        "label": "a cozy little town",
+        "emoji": "🏘️"
+      },
+      {
+        "id": "garden",
+        "label": "a giant garden",
+        "emoji": "🌻"
+      }
+    ],
+    "problems": [
+      {
+        "id": "lost-hat",
+        "label": "lost a favorite hat",
+        "emoji": "🎩",
+        "fix": "retraced every step and found the hat keeping a baby bird warm"
+      },
+      {
+        "id": "rain-party",
+        "label": "has a party but it starts to rain",
+        "emoji": "🌧️",
+        "fix": "moved the party under a big leafy tree and danced in the drippy music"
+      },
+      {
+        "id": "shy-friend",
+        "label": "meets a new friend who is very shy",
+        "emoji": "🫣",
+        "fix": "sat quietly nearby and shared a snack until the friend smiled"
+      },
+      {
+        "id": "broken-bridge",
+        "label": "finds a broken bridge",
+        "emoji": "🌉",
+        "fix": "asked everyone to help and built a new bridge out of branches"
+      },
+      {
+        "id": "missing-star",
+        "label": "notices a star is missing from the sky",
+        "emoji": "⭐",
+        "fix": "found the star napping in a pond and gently helped it home"
+      },
+      {
+        "id": "big-race",
+        "label": "is nervous about a big race",
+        "emoji": "🏁",
+        "fix": "took slow breaths, did their best, and cheered for everyone at the finish"
+      }
+    ],
+    "choiceBank": [
+      "ask a friend for help",
+      "look for clues",
+      "take a deep breath and try again",
+      "sing a little song to feel brave",
+      "make a clever plan",
+      "follow a trail of glowing flowers",
+      "share a snack to make a new friend",
+      "climb to a high place to look around"
+    ]
+  }
+}

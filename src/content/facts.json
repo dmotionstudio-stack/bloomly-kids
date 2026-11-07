@@ -1,0 +1,209 @@
+{
+  "_about": "Curated Ask Anything facts. The AI personalizes these; in mock mode they are the answers. Each entry has a short answer per age band, one cool fact, picture emoji, a 3-question quiz and a story seed.",
+  "entries": [
+    {
+      "id": "sky-blue",
+      "topic": "nature",
+      "keywords": ["sky", "blue"],
+      "answer": {
+        "4-7": "Sunlight has all the colors hiding inside it. When it zooms through the air, the blue light bounces around the most. So blue fills up the whole sky!",
+        "8-12": "Sunlight is a mix of every color. When it hits the tiny gas molecules in our air, blue light scatters much more than red, because blue travels in shorter, choppier waves. That scattered blue reaches your eyes from every direction, so the whole sky looks blue. Scientists call this Rayleigh scattering."
+      },
+      "coolFact": "On Mars the sky is butterscotch-colored in the day, and the sunsets are blue!",
+      "emoji": ["☀️", "🌈", "💙", "☁️"],
+      "quiz": [
+        { "q": "What is hiding inside sunlight?", "choices": ["All the colors", "Only yellow", "Glitter"], "answer": 0 },
+        { "q": "Which color bounces around the most in the air?", "choices": ["Red", "Blue", "Green"], "answer": 1 },
+        { "q": "What color are sunsets on Mars?", "choices": ["Pink", "Blue", "Purple"], "answer": 1 }
+      ],
+      "storySeed": "a little cloud who wanted to know why it floated in a blue sea of sky"
+    },
+    {
+      "id": "bees-honey",
+      "topic": "animals",
+      "keywords": ["bee", "bees", "honey"],
+      "answer": {
+        "4-7": "Bees sip sweet juice from flowers called nectar. They carry it home in a special tummy. Then they fan it with their wings until it turns thick and sticky. That is honey!",
+        "8-12": "Worker bees collect nectar from flowers and store it in a special 'honey stomach.' Back at the hive they pass it from bee to bee, adding enzymes that change the sugars. Then they fan it with their wings to dry out the water until it becomes thick honey, and seal it in wax cells."
+      },
+      "coolFact": "Bees dance to tell each other where the best flowers are. It is called the waggle dance!",
+      "emoji": ["🐝", "🌼", "🍯", "🏡"],
+      "quiz": [
+        { "q": "What do bees sip from flowers?", "choices": ["Nectar", "Milk", "Rain"], "answer": 0 },
+        { "q": "How do bees dry the honey?", "choices": ["With the sun", "By fanning their wings", "With a towel"], "answer": 1 },
+        { "q": "How do bees tell friends where flowers are?", "choices": ["They sing", "They dance", "They draw maps"], "answer": 1 }
+      ],
+      "storySeed": "a young bee learning the waggle dance to show her friends a meadow of flowers"
+    },
+    {
+      "id": "dinosaurs",
+      "topic": "dinosaurs",
+      "keywords": ["dinosaur", "dinosaurs", "t rex", "trex", "dino"],
+      "answer": {
+        "4-7": "Dinosaurs lived a long, long time ago, way before people. Some were as big as a house, and some were as small as a chicken. Today birds are their great-great-great-grandkids!",
+        "8-12": "Dinosaurs lived for about 165 million years and disappeared around 66 million years ago, long before the first humans. Scientists learn about them from fossils: bones, teeth, footprints and even eggs turned to stone. Birds are living dinosaurs; they descend from small feathered dinosaurs."
+      },
+      "coolFact": "A chicken is a closer cousin to T. rex than a crocodile is!",
+      "emoji": ["🦕", "🦖", "🥚", "🌋", "🌿"],
+      "quiz": [
+        { "q": "Which animals are related to dinosaurs today?", "choices": ["Birds", "Fish", "Cats"], "answer": 0 },
+        { "q": "How do scientists learn about dinosaurs?", "choices": ["From fossils", "From videos", "From dinosaur zoos"], "answer": 0 },
+        { "q": "Did people live with dinosaurs?", "choices": ["Yes", "No"], "answer": 1 }
+      ],
+      "storySeed": "a curious kid who finds a giant stone footprint in the garden"
+    },
+    {
+      "id": "moon",
+      "topic": "space",
+      "keywords": ["moon", "moons"],
+      "answer": {
+        "4-7": "The moon does not make its own light. It is like a mirror for the sun! The moon looks like it changes shape because we see different parts of its sunny side.",
+        "8-12": "The Moon doesn't glow by itself; it reflects sunlight. As it orbits Earth about once a month, we see different amounts of its sunlit half. Those changing shapes are called phases, from new moon to full moon and back."
+      },
+      "coolFact": "Footprints left on the moon can stay there for millions of years, because there is no wind to blow them away!",
+      "emoji": ["🌙", "🌕", "⭐", "🚀"],
+      "quiz": [
+        { "q": "Where does moonlight come from?", "choices": ["The sun", "Moon lamps", "Fireflies"], "answer": 0 },
+        { "q": "Why can moon footprints last so long?", "choices": ["No wind", "Glue", "Snow"], "answer": 0 },
+        { "q": "What are the moon's shapes called?", "choices": ["Phases", "Faces", "Places"], "answer": 0 }
+      ],
+      "storySeed": "a sleepy owl who waits every night to see what shape the moon will be"
+    },
+    {
+      "id": "rainbows",
+      "topic": "weather",
+      "keywords": ["rainbow", "rainbows"],
+      "answer": {
+        "4-7": "A rainbow happens when sunshine shines through raindrops. Each drop splits the light into colors, like a tiny magic prism. You see it best with the sun behind you!",
+        "8-12": "When sunlight enters a raindrop, it bends, bounces off the back of the drop and bends again on the way out. Each color bends a slightly different amount, so white light spreads into red, orange, yellow, green, blue, indigo and violet. You always see a rainbow with the sun behind you."
+      },
+      "coolFact": "Every rainbow is really a full circle. From the ground we only see the top half!",
+      "emoji": ["🌈", "🌧️", "☀️", "💧"],
+      "quiz": [
+        { "q": "What two things make a rainbow?", "choices": ["Sun and raindrops", "Wind and snow", "Moon and stars"], "answer": 0 },
+        { "q": "Where should the sun be to see a rainbow?", "choices": ["Behind you", "In front of you", "Under you"], "answer": 0 },
+        { "q": "What shape is a whole rainbow?", "choices": ["A circle", "A square", "A triangle"], "answer": 0 }
+      ],
+      "storySeed": "a raindrop who discovers it can hold every color at once"
+    },
+    {
+      "id": "cats-purr",
+      "topic": "animals",
+      "keywords": ["cat", "cats", "purr", "kitten"],
+      "answer": {
+        "4-7": "Cats purr by wiggling tiny muscles in their throat super fast. They often purr when they feel cozy and happy. Some cats purr to calm themselves down too.",
+        "8-12": "A purr comes from muscles in a cat's voice box twitching 25 to 150 times a second as it breathes in and out. Cats purr when content, but also when nervous or healing; some scientists think the vibrations may even help their bones and muscles mend."
+      },
+      "coolFact": "Cheetahs can purr, but lions cannot. Lions roar instead!",
+      "emoji": ["🐱", "💤", "🧶", "💛"],
+      "quiz": [
+        { "q": "Where does a purr come from?", "choices": ["The throat", "The tail", "The paws"], "answer": 0 },
+        { "q": "Which big cat can purr?", "choices": ["Cheetah", "Lion", "Tiger"], "answer": 0 },
+        { "q": "Do cats only purr when happy?", "choices": ["Yes", "No, sometimes to calm down"], "answer": 1 }
+      ],
+      "storySeed": "a shy kitten whose purr was so loud it woke the whole farm"
+    },
+    {
+      "id": "ocean-salty",
+      "topic": "oceans",
+      "keywords": ["ocean", "sea", "salty", "salt"],
+      "answer": {
+        "4-7": "Rain washes tiny bits of salt out of rocks. Rivers carry the salt to the ocean. The sun dries up water, but the salt stays behind. So the ocean stays salty!",
+        "8-12": "Rain is slightly acidic, so it slowly wears down rocks and carries dissolved minerals, including salt, down rivers to the ocean. When the sun evaporates seawater, only the water leaves; the salt stays. Over millions of years, the salt built up."
+      },
+      "coolFact": "If you took all the salt out of the ocean, it could cover the land in a layer taller than a 40-story building!",
+      "emoji": ["🌊", "🐠", "🐚", "🧂"],
+      "quiz": [
+        { "q": "Where does ocean salt come from?", "choices": ["Rocks", "Fish", "Clouds"], "answer": 0 },
+        { "q": "What carries salt to the sea?", "choices": ["Rivers", "Birds", "Boats"], "answer": 0 },
+        { "q": "When the sun dries seawater, what stays?", "choices": ["Salt", "Sand", "Bubbles"], "answer": 0 }
+      ],
+      "storySeed": "a little fish who wonders why the river tastes different from the sea"
+    },
+    {
+      "id": "plants-grow",
+      "topic": "nature",
+      "keywords": ["plant", "plants", "seed", "seeds", "grow", "tree", "trees", "flower", "flowers"],
+      "answer": {
+        "4-7": "Plants make their own food! They drink water with their roots, breathe air with their leaves, and soak up sunshine. They mix it all together to grow big and strong.",
+        "8-12": "Plants make food through photosynthesis. Their leaves use sunlight to turn water from the roots and carbon dioxide from the air into sugar for energy. As a bonus, they release oxygen, the gas we breathe."
+      },
+      "coolFact": "Some trees talk to each other through their roots and tiny underground fungi, sharing food with their neighbors!",
+      "emoji": ["🌱", "🌻", "💧", "☀️", "🌳"],
+      "quiz": [
+        { "q": "What do plants use to make food?", "choices": ["Sunlight, water and air", "Candy", "Dirt only"], "answer": 0 },
+        { "q": "What gas do plants give us?", "choices": ["Oxygen", "Smoke", "Steam"], "answer": 0 },
+        { "q": "How can trees share food?", "choices": ["Through their roots", "By mail", "With baskets"], "answer": 0 }
+      ],
+      "storySeed": "a tiny seed who was nervous about growing in the dark soil"
+    },
+    {
+      "id": "sleep",
+      "topic": "body",
+      "keywords": ["sleep", "dream", "dreams", "tired", "yawn"],
+      "answer": {
+        "4-7": "Sleep is like charging your body's battery. While you sleep, your body grows and your brain tidies up everything you learned today. That is why rest helps you feel good!",
+        "8-12": "While you sleep, your body releases growth hormone, repairs muscles, and your brain sorts the day's memories, keeping the important ones. Kids your age need about 9 to 12 hours a night to feel sharp and calm."
+      },
+      "coolFact": "Your brain is busy at night. It replays things you learned, which helps you remember them!",
+      "emoji": ["😴", "🌙", "🛏️", "⭐"],
+      "quiz": [
+        { "q": "What is sleep like for your body?", "choices": ["Charging a battery", "Running a race", "Eating lunch"], "answer": 0 },
+        { "q": "What does your brain do while you sleep?", "choices": ["Tidies up memories", "Turns off forever", "Watches TV"], "answer": 0 },
+        { "q": "Does sleep help you grow?", "choices": ["Yes", "No"], "answer": 0 }
+      ],
+      "storySeed": "a firefly who learns why even bright lights need to rest"
+    },
+    {
+      "id": "volcanoes",
+      "topic": "nature",
+      "keywords": ["volcano", "volcanoes", "lava", "magma"],
+      "answer": {
+        "4-7": "Deep under the ground it is super hot, so hot that rock melts like ice cream. A volcano is a mountain where that hot, melty rock can push up and come out. Then it cools into new land!",
+        "8-12": "Deep inside Earth, heat melts rock into magma. Magma is lighter than the solid rock around it, so it rises and collects in chambers. When pressure builds, it escapes through a volcano as lava, ash and gas. Cooled lava creates new rock; whole islands like Hawaii formed this way."
+      },
+      "coolFact": "The Hawaiian Islands were built by volcanoes, and the Big Island is still growing a little bit!",
+      "emoji": ["🌋", "🏝️", "🔥", "🪨"],
+      "quiz": [
+        { "q": "What is melted rock underground called?", "choices": ["Magma", "Mud", "Marble"], "answer": 0 },
+        { "q": "What happens when lava cools?", "choices": ["It becomes new rock", "It turns to water", "It disappears"], "answer": 0 },
+        { "q": "Which islands were built by volcanoes?", "choices": ["Hawaii", "None", "Only cloud islands"], "answer": 0 }
+      ],
+      "storySeed": "a friendly island that remembers being born from a warm, rumbly mountain"
+    },
+    {
+      "id": "stars",
+      "topic": "space",
+      "keywords": ["star", "stars", "sun", "twinkle"],
+      "answer": {
+        "4-7": "Stars are giant balls of glowing, hot gas, far, far away. Our sun is a star too! It looks bigger because it is much closer to us.",
+        "8-12": "Stars are enormous balls of hot gas, mostly hydrogen and helium. In their cores, atoms squeeze together in nuclear fusion, releasing light and heat. The Sun is a medium-sized star; others look tiny only because they're trillions of kilometers away."
+      },
+      "coolFact": "Stars twinkle because their light wiggles as it passes through our moving air. In space, they do not twinkle at all!",
+      "emoji": ["⭐", "✨", "☀️", "🔭"],
+      "quiz": [
+        { "q": "Is the sun a star?", "choices": ["Yes", "No"], "answer": 0 },
+        { "q": "Why do stars twinkle?", "choices": ["Moving air", "They blink", "Batteries"], "answer": 0 },
+        { "q": "Why does the sun look bigger than other stars?", "choices": ["It is closer", "It is the only big one", "It is painted"], "answer": 0 }
+      ],
+      "storySeed": "a little star who practiced shining a bit brighter every night"
+    },
+    {
+      "id": "octopus",
+      "topic": "oceans",
+      "keywords": ["octopus", "octopuses", "squid"],
+      "answer": {
+        "4-7": "An octopus has eight bendy arms and no bones at all! It can squeeze through tiny holes and change color to hide. Clever!",
+        "8-12": "Octopuses have eight arms lined with suckers that can taste and feel, three hearts, and blue blood. With no bones, they can squeeze through any gap bigger than their beak. Special skin cells let them change color and texture in a blink to blend in."
+      },
+      "coolFact": "An octopus has three hearts and blue blood!",
+      "emoji": ["🐙", "🌊", "💙", "🫧"],
+      "quiz": [
+        { "q": "How many arms does an octopus have?", "choices": ["Eight", "Six", "Ten"], "answer": 0 },
+        { "q": "How many hearts does an octopus have?", "choices": ["Three", "One", "Five"], "answer": 0 },
+        { "q": "How does an octopus hide?", "choices": ["Changes color", "Digs a hole", "Wears a hat"], "answer": 0 }
+      ],
+      "storySeed": "an octopus who changes colors to match how she feels"
+    }
+  ]
+}
