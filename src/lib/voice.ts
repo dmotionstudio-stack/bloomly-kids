@@ -8,7 +8,7 @@
 import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { guide, type VoiceStyle } from '../character/persona';
-import { pickVoice, type SystemVoice } from './voicePick';
+import { pickVoice, rankVoices, type RankedVoice, type SystemVoice } from './voicePick';
 import type { AgeBand } from '../safety/types';
 
 export interface SpeakOptions {
@@ -19,21 +19,24 @@ export interface SpeakOptions {
 }
 
 let currentStyle: VoiceStyle = guide.voice.defaultStyle;
+/** A specific system voice the parent picked, or null for "best for the style". */
+let currentVoiceId: string | null = null;
 let voices: SystemVoice[] = [];
-const chosen: Partial<Record<VoiceStyle, string | null>> = {};
+const listeners = new Set<() => void>();
 
 /** Called by the app state whenever the parent changes the voice. */
-export function setVoiceStyle(style: VoiceStyle): void {
+export function setVoiceStyle(style: VoiceStyle, voiceId: string | null = null): void {
   currentStyle = style;
+  currentVoiceId = voiceId;
 }
 
 async function loadVoices(): Promise<void> {
   try {
     // Browsers load voices lazily, so keep asking until some arrive.
     const list = await Speech.getAvailableVoicesAsync();
-    if (list.length) {
+    if (list.length && list.length !== voices.length) {
       voices = list.map((x) => ({ identifier: x.identifier, name: x.name, language: x.language, quality: String(x.quality) }));
-      for (const k of Object.keys(chosen) as VoiceStyle[]) delete chosen[k];
+      listeners.forEach((l) => l());
     }
   } catch {
     /* fall back to the system default voice */
@@ -41,29 +44,45 @@ async function loadVoices(): Promise<void> {
 }
 loadVoices();
 
-function voiceFor(style: VoiceStyle): string | undefined {
+/** All English voices on this device, most natural first. Updates when the browser finishes loading voices. */
+export function useVoices(): RankedVoice[] {
+  const [list, setList] = useState<RankedVoice[]>(() => rankVoices(voices));
+  useEffect(() => {
+    const update = () => setList(rankVoices(voices));
+    listeners.add(update);
+    loadVoices();
+    const retry = setTimeout(loadVoices, 800);
+    return () => {
+      listeners.delete(update);
+      clearTimeout(retry);
+    };
+  }, []);
+  return list;
+}
+
+function voiceFor(style: VoiceStyle, voiceId: string | null): string | undefined {
   if (!voices.length) {
     loadVoices();
-    return undefined;
+    return voiceId ?? undefined;
   }
-  if (!(style in chosen)) chosen[style] = pickVoice(voices, guide.voice.styles[style], style === 'boy')?.identifier ?? null;
-  return chosen[style] ?? undefined;
+  if (voiceId && voices.some((x) => x.identifier === voiceId)) return voiceId;
+  return pickVoice(voices, style)?.identifier;
 }
 
 /** The pitch, rate and system voice for a style, age band and bedtime. */
-export function voiceSettings(style: VoiceStyle, band: AgeBand, bedtime = false) {
+export function voiceSettings(style: VoiceStyle, band: AgeBand, bedtime = false, voiceId: string | null = null) {
   const s = guide.voice.styles[style];
   const bandRate = band === '4-7' ? guide.voice.bandRate.young : guide.voice.bandRate.older;
   return {
-    pitch: bedtime ? Math.max(0.8, s.pitch - guide.voice.bedtime.pitchDrop) : s.pitch,
+    pitch: bedtime ? Math.max(0.9, s.pitch - guide.voice.bedtime.pitchDrop) : s.pitch,
     rate: (bedtime ? guide.voice.bedtime.rate : s.rate) * bandRate,
-    voice: voiceFor(style),
+    voice: voiceFor(style, voiceId),
   };
 }
 
-export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle }): void {
+export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null }): void {
   Speech.stop();
-  const v = voiceSettings(o.style ?? currentStyle, o.band, o.bedtime);
+  const v = voiceSettings(o.style ?? currentStyle, o.band, o.bedtime, o.voiceId !== undefined ? o.voiceId : currentVoiceId);
   Speech.speak(text, {
     pitch: v.pitch,
     rate: v.rate,

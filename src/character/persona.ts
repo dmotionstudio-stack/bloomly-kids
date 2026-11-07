@@ -18,13 +18,12 @@ export type VoiceStyle = 'girl' | 'boy';
 
 export interface KidVoice {
   label: string;
-  /** Higher pitch makes a system voice sound like a child (1.0 = normal). */
+  /**
+   * Pitch 1.0 is the voice's own. Keep this close to 1.0: pushing the pitch
+   * up is what makes speech sound robotic or like a cartoon chipmunk.
+   */
   pitch: number;
   rate: number;
-  /** System voice names to try first, best match first (iOS, Android, Windows, macOS, Chrome). */
-  preferredNames: string[];
-  /** Words in a voice name or id that suggest this gender, used when no preferred name exists. */
-  hints: string[];
 }
 
 export interface GuidePersona {
@@ -66,30 +65,19 @@ export const guide: GuidePersona = {
     'warm, playful and calm; uses simple nature images (seeds, leaves, puddles, ' +
     'fireflies); never sarcastic, never scary',
   colors: { body: '#9BE3B4', leaf: '#4CB872', cheek: '#FFB4C2', outline: '#2F5D46' },
-  // Phones and browsers rarely ship real child voices, so a kid voice is a
-  // female or male system voice with a raised pitch. TODO(real-character):
-  // replace with the real Bloomly Hollow voice (recorded audio or a custom
-  // text-to-speech voice) when it exists.
+  // Bloom uses the most natural voice on the device (neural "Natural",
+  // Premium or Enhanced voices first; see lib/voicePick.ts), at almost its own
+  // pitch so it sounds like a real person. Parents can pick any voice in
+  // Grown-ups -> Settings. TODO(real-character): replace with the real
+  // Bloomly Hollow voice (recorded audio or a custom cloud voice) when it exists.
   voice: {
     styles: {
-      girl: {
-        label: 'Girl',
-        pitch: 1.5,
-        rate: 1.0,
-        preferredNames: ['Samantha', 'Karen', 'Moira', 'Tessa', 'Nicky', 'Ava', 'Allison', 'Susan', 'Zira', 'Aria', 'Jenny', 'Google US English', 'Google UK English Female', 'en-us-x-tpc', 'en-us-x-sfg', 'en-us-x-iob'],
-        hints: ['female', 'woman', 'girl', 'f0', '#female'],
-      },
-      boy: {
-        label: 'Boy',
-        pitch: 1.35,
-        rate: 1.0,
-        preferredNames: ['Aaron', 'Daniel', 'Alex', 'Fred', 'Tom', 'Oliver', 'David', 'Mark', 'Guy', 'Ryan', 'Google UK English Male', 'en-us-x-iom', 'en-us-x-tpd', 'en-us-x-iol'],
-        hints: ['male', 'man', 'boy', 'm0', '#male'],
-      },
+      girl: { label: 'Girl', pitch: 1.08, rate: 1.0 },
+      boy: { label: 'Boy', pitch: 1.05, rate: 1.0 },
     },
     defaultStyle: 'girl',
     bandRate: { young: 0.9, older: 1.0 },
-    bedtime: { pitchDrop: 0.25, rate: 0.75 },
+    bedtime: { pitchDrop: 0.08, rate: 0.82 },
   },
   catchphrases: {
     greeting: [

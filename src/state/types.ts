@@ -20,6 +20,8 @@ export interface ParentSettings {
   voiceOn: boolean;
   /** Which kid voice Bloom uses. */
   voiceStyle: VoiceStyle;
+  /** A specific device voice the parent chose, or null to use the most natural one for the style. */
+  voiceId: string | null;
 }
 
 export interface Consent {
@@ -121,6 +123,7 @@ export function initialState(): AppState {
       helplineRegion: 'US',
       voiceOn: true,
       voiceStyle: guide.voice.defaultStyle,
+      voiceId: null,
     },
     consent: { granted: false, grantedAt: null, noticeVersion: NOTICE_VERSION, method: null },
     usage: { day: todayKey(), seconds: 0, bonusMinutes: 0 },

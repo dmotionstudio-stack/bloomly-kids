@@ -1,46 +1,52 @@
-import { guide } from '../../character/persona';
-import { pickVoice, type SystemVoice } from '../voicePick';
+import { genderOf, isNatural, pickVoice, rankVoices, type SystemVoice } from '../voicePick';
 
-const girl = guide.voice.styles.girl;
-const boy = guide.voice.styles.boy;
+const v = (name: string, language = 'en-US', quality?: string, identifier = name): SystemVoice => ({ name, language, quality, identifier });
 
-const chrome: SystemVoice[] = [
-  { identifier: 'Microsoft David - English (United States)', name: 'Microsoft David - English (United States)', language: 'en-US' },
-  { identifier: 'Microsoft Zira - English (United States)', name: 'Microsoft Zira - English (United States)', language: 'en-US' },
-  { identifier: 'Google UK English Female', name: 'Google UK English Female', language: 'en-GB' },
-  { identifier: 'Google UK English Male', name: 'Google UK English Male', language: 'en-GB' },
-  { identifier: 'Google Deutsch', name: 'Google Deutsch', language: 'de-DE' },
+const edge: SystemVoice[] = [
+  v('Microsoft David - English (United States)'),
+  v('Microsoft Zira - English (United States)'),
+  v('Microsoft Ava Online (Natural) - English (United States)'),
+  v('Microsoft Ana Online (Natural) - English (United States)'),
+  v('Microsoft Andrew Online (Natural) - English (United States)'),
+  v('Microsoft Guy Online (Natural) - English (United States)'),
+  v('Microsoft Sonia Online (Natural) - English (United Kingdom)', 'en-GB'),
+  v('Microsoft Katja Online (Natural) - German (Germany)', 'de-DE'),
 ];
 
-describe('kid voice picking', () => {
-  it('picks a female voice for the girl and a male voice for the boy', () => {
-    expect(pickVoice(chrome, girl, false)?.name).toMatch(/Zira/);
-    expect(pickVoice(chrome, boy, true)?.name).toMatch(/David|Male/);
+describe('natural voice ranking', () => {
+  it('puts natural neural voices ahead of robotic ones and drops other languages', () => {
+    const ranked = rankVoices(edge);
+    expect(ranked.map((r) => r.label).slice(-2).sort()).toEqual(['David', 'Zira']);
+    expect(ranked.every((r) => r.language.startsWith('en'))).toBe(true);
+    expect(ranked[0].natural).toBe(true);
   });
 
-  it('never gives the boy a voice named "Female"', () => {
-    const onlyGoogle = chrome.filter((v) => v.name.startsWith('Google'));
-    expect(pickVoice(onlyGoogle, boy, true)?.name).toBe('Google UK English Male');
+  it('prefers a real young voice for the girl and a natural male voice for the boy', () => {
+    expect(pickVoice(edge, 'girl')?.label).toBe('Ana');
+    expect(pickVoice(edge, 'girl')?.child).toBe(true);
+    expect(['Andrew', 'Guy']).toContain(pickVoice(edge, 'boy')?.label);
   });
 
-  it('prefers iOS enhanced voices in the child’s region', () => {
-    const ios: SystemVoice[] = [
-      { identifier: 'com.apple.voice.compact.en-AU.Karen', name: 'Karen', language: 'en-AU', quality: 'Default' },
-      { identifier: 'com.apple.voice.enhanced.en-US.Samantha', name: 'Samantha', language: 'en-US', quality: 'Enhanced' },
-      { identifier: 'com.apple.voice.compact.en-US.Aaron', name: 'Aaron', language: 'en-US', quality: 'Default' },
-    ];
-    expect(pickVoice(ios, girl, false)?.name).toBe('Samantha');
-    expect(pickVoice(ios, boy, true)?.name).toBe('Aaron');
+  it('tells girl and boy voices apart, including "Female" containing "male"', () => {
+    expect(genderOf(v('Google UK English Female', 'en-GB'))).toBe('girl');
+    expect(genderOf(v('Google UK English Male', 'en-GB'))).toBe('boy');
+    expect(genderOf(v('Google US English'))).toBe('girl');
+    expect(genderOf(v('en-gb-x-gbb#male_1-local', 'en-GB'))).toBe('boy');
+    expect(genderOf(v('en-gb-x-gba#female_1-local', 'en-GB'))).toBe('girl');
+    expect(genderOf(v('Voice 1'))).toBe('unknown');
   });
 
-  it('falls back to gender words in Android voice ids, or to the system default', () => {
-    const android: SystemVoice[] = [
-      { identifier: 'en-gb-x-gbb#male_1-local', name: 'en-gb-x-gbb#male_1-local', language: 'en-GB' },
-      { identifier: 'en-gb-x-gba#female_1-local', name: 'en-gb-x-gba#female_1-local', language: 'en-GB' },
-    ];
-    expect(pickVoice(android, boy, true)?.identifier).toContain('#male');
-    expect(pickVoice(android, girl, false)?.identifier).toContain('#female');
-    expect(pickVoice([{ identifier: 'x', name: 'Voice 1', language: 'en-US' }], girl, false)).toBeNull();
-    expect(pickVoice([], girl, false)).toBeNull();
+  it('treats Apple Enhanced/Premium and Google voices as natural, novelty voices as robotic', () => {
+    expect(isNatural(v('Samantha', 'en-US', 'Enhanced'))).toBe(true);
+    expect(isNatural(v('Google UK English Male', 'en-GB'))).toBe(true);
+    expect(isNatural(v('Zarvox'))).toBe(false);
+    expect(isNatural(v('Microsoft David - English (United States)'))).toBe(false);
+  });
+
+  it('still finds a voice on a device with only basic voices, and none when there are no English voices', () => {
+    const basic = [v('Microsoft David - English (United States)'), v('Microsoft Zira - English (United States)')];
+    expect(pickVoice(basic, 'girl')?.label).toBe('Zira');
+    expect(pickVoice(basic, 'boy')?.label).toBe('David');
+    expect(pickVoice([v('Google Deutsch', 'de-DE')], 'girl')).toBeNull();
   });
 });

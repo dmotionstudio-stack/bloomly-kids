@@ -63,8 +63,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    setVoiceStyle(state.settings.voiceStyle);
-  }, [state.settings.voiceStyle]);
+    setVoiceStyle(state.settings.voiceStyle, state.settings.voiceId ?? null);
+  }, [state.settings.voiceStyle, state.settings.voiceId]);
 
   useEffect(() => {
     if (!loaded.current) return;

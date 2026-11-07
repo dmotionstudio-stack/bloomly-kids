@@ -33,7 +33,7 @@ Voice input uses `expo-speech-recognition`:
 
 Expo Go has no speech recognizer module, so the app falls back to typing there. Text-to-speech works everywhere.
 
-Bloom talks in a **girl** or **boy** kid voice (Grown-ups → Settings, with a sample). Phones and browsers rarely include real child voices, so the app picks the best female or male voice on the device and raises the pitch. The voice presets live in `src/character/persona.ts`, so they can be replaced by the real character's voice later.
+Bloom uses the most natural, human-sounding voice on the device at its own pitch. Neural voices come first: Edge's "Online (Natural)" voices (including Ana, a young voice), Apple's Premium and Enhanced voices, and Google's voices. Old robotic voices come last. In Grown-ups → Settings a parent picks girl or boy and can choose any of the natural voices, with a sample. If a device only has basic voices, the app explains how to add natural ones. For one consistent, studio-quality voice on every device, a cloud text-to-speech voice can be added later through the Edge Function (a paid provider choice).
 
 ```bash
 npm test                # guardrail, Math Gym and safety-boundary unit tests
