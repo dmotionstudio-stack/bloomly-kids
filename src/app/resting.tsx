@@ -7,7 +7,7 @@ import { guide } from '../character/persona';
 import { Btn } from '../components/ui';
 import { speak, stopSpeaking } from '../lib/voice';
 import { useStore } from '../state/store';
-import { colors, font } from '../theme';
+import { colors, font, fonts } from '../theme';
 
 /** Shown when today's time limit is used up. Only a grown-up (PIN) can add time. */
 export default function Resting() {
@@ -41,7 +41,7 @@ export default function Resting() {
 const s = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: colors.night },
   inner: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 16, maxWidth: 560, alignSelf: 'center' },
-  title: { fontSize: font.big, fontWeight: '900', color: colors.nightInk },
+  title: { fontSize: font.big, fontFamily: fonts.heavy, color: colors.nightInk },
   body: { fontSize: font.body, color: colors.nightInk, textAlign: 'center', lineHeight: 26 },
   ideas: { fontSize: font.small, color: '#99A3CC', textAlign: 'center', lineHeight: 22 },
 });

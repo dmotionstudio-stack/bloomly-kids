@@ -50,6 +50,8 @@ export interface GuidePersona {
     goodbye: string[];
     bedtime: string[];
     resting: string;
+    /** Said when the child taps the guide. */
+    giggles: string[];
   };
 }
 
@@ -107,6 +109,13 @@ export const guide: GuidePersona = {
     bedtime: [
       'The fireflies are getting sleepy. Time to rest.',
       'Snuggle in. The forest is quiet now. Goodnight, friend.',
+    ],
+    giggles: [
+      'Hee hee! That tickles my leaves!',
+      'Boop! You found my giggle button!',
+      'Wheee! I am doing a happy wiggle!',
+      'Did you know sprites love high fives? Up top!',
+      'Hi hi hi! I like it when you say hello.',
     ],
     resting:
       'Bloom is resting now, and so can you. Ask a grown-up if you want more time.',

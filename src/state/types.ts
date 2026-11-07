@@ -1,4 +1,5 @@
 import { guide, type VoiceStyle } from '../character/persona';
+import type { StickerId } from '../content/stickers';
 import type { MathSkill } from '../safety/ageBands';
 import type { AgeBand, HelplineRegion, RedirectCategory, Room } from '../safety/types';
 
@@ -59,6 +60,9 @@ export interface Progress {
   routinesDone: Record<string, number>;
   infoGameWins: number;
   creations: number;
+  /** Sticker book: when each sticker was earned. Never taken away. */
+  stickers: Partial<Record<StickerId, string>>;
+  mathTries: number;
 }
 
 export interface FlaggedMoment {
@@ -132,6 +136,8 @@ export function initialState(): AppState {
       routinesDone: {},
       infoGameWins: 0,
       creations: 0,
+      stickers: {},
+      mathTries: 0,
     },
     flags: [],
     gallery: [],

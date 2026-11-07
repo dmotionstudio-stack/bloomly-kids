@@ -24,5 +24,12 @@ export const roomInfo: Record<Room, { title: string; emoji: string; color: strin
   life: { title: 'Life Skills', emoji: '🛟', color: '#FEFCBF', blurb: 'Stay safe and well' },
 };
 
-export const radius = 18;
-export const font = { big: 26, title: 22, body: 18, small: 15 };
+/** Baloo 2: rounded, friendly and easy for early readers. Loaded in app/_layout.tsx. */
+export const fonts = {
+  body: 'Baloo2_500Medium',
+  bold: 'Baloo2_700Bold',
+  heavy: 'Baloo2_800ExtraBold',
+};
+
+export const radius = 22;
+export const font = { big: 30, title: 24, body: 19, small: 16 };

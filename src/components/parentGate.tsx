@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { colors, font, radius } from '../theme';
+import { colors, font, radius, fonts } from '../theme';
 import { Btn, P } from './ui';
 
 /**
@@ -79,7 +79,7 @@ function words(n: number): string {
 }
 
 const s = StyleSheet.create({
-  q: { fontSize: font.title, fontWeight: '800', color: colors.ink },
+  q: { fontSize: font.title, fontFamily: fonts.heavy, color: colors.ink },
   input: {
     backgroundColor: '#fff',
     borderWidth: 2,

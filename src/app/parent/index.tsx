@@ -21,7 +21,7 @@ import { AGE_BANDS } from '../../safety/ageBands';
 import type { AgeBand, HelplineRegion } from '../../safety/types';
 import { useStore } from '../../state/store';
 import type { GalleryItem } from '../../state/types';
-import { colors, font, radius, roomInfo } from '../../theme';
+import { colors, font, radius, roomInfo, fonts } from '../../theme';
 
 type Tab = 'time' | 'topics' | 'progress' | 'flags' | 'gallery' | 'family' | 'settings' | 'privacy';
 const TABS: { id: Tab; label: string }[] = [
@@ -178,6 +178,7 @@ function ProgressTab() {
         <P>💭 Questions asked: {p.questionsAsked}{topTopics.length ? ` · favorite topics: ${topTopics.map(([t, n]) => `${t} (${n})`).join(', ')}` : ''}</P>
         <P>📖 Stories read: {p.storiesRead.length} · stories written together: {p.storiesWritten}</P>
         <P>🎨 Creations saved: {p.creations}</P>
+        <P>🌟 Stickers earned (for effort, never speed): {Object.keys(p.stickers ?? {}).length}</P>
         <P>🛟 Safety scenarios answered safely: {p.scenariosDone.length} of {scenarios.length} · info game wins: {p.infoGameWins}</P>
         <P>🧼 Routines: {Object.entries(p.routinesDone).map(([k, n]) => `${k} ×${n}`).join(', ') || 'none yet'}</P>
       </Card>
@@ -230,7 +231,7 @@ function FlagsTab() {
       {state.flags.length ? (
         state.flags.map((f) => (
           <View key={f.id} style={st.flag}>
-            <Text style={{ fontWeight: '800', color: colors.ink }}>
+            <Text style={{ fontFamily: fonts.heavy, color: colors.ink }}>
               {CATEGORY_LABEL[f.category] ?? f.category} · {roomInfo[f.room].title}
             </Text>
             <Text style={{ color: colors.inkSoft }}>{new Date(f.at).toLocaleString()}</Text>
@@ -262,7 +263,7 @@ function GalleryTab() {
         <View key={g.id} style={st.galleryItem}>
           <DrawingThumb strokes={g.strokes} size={90} canvas={CANVAS} />
           <View style={{ flex: 1, gap: 6 }}>
-            <Text style={{ fontWeight: '800', color: colors.ink }}>
+            <Text style={{ fontFamily: fonts.heavy, color: colors.ink }}>
               {g.kind} · {new Date(g.at).toLocaleDateString()}
             </Text>
             <Text numberOfLines={4} style={{ color: colors.ink }}>

@@ -7,7 +7,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { speak, stopSpeaking, wordsPerMinute } from '../lib/voice';
 import type { AgeBand } from '../safety/types';
-import { colors } from '../theme';
+import { colors, fonts } from '../theme';
 import { Btn } from './ui';
 
 export function ReadAlong({
@@ -109,7 +109,7 @@ export function ReadAlong({
             style={{
               color: ink,
               backgroundColor: i === idx ? (dark ? '#3D4A82' : '#FFE58A') : 'transparent',
-              fontWeight: i === idx ? '800' : '500',
+              fontFamily: i === idx ? fonts.heavy : fonts.body,
               borderRadius: 6,
             }}
           >

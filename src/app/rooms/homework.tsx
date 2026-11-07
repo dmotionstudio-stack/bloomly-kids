@@ -9,6 +9,7 @@ import React, { useRef, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { parseProblem } from '../../ai/mock';
 import { TalkBar, TurnView, useGuide } from '../../components/talk';
+import { useAward } from '../../components/useAward';
 import { Btn, Card, GuideSays, P, Screen, styles } from '../../components/ui';
 import { AGE_BANDS } from '../../safety/ageBands';
 import type { TurnResult } from '../../safety/pipeline';
@@ -29,6 +30,7 @@ function subjectOf(text: string): string {
 export default function HomeworkRoom() {
   const info = roomInfo.homework;
   const { updateProgress } = useStore();
+  const { award, cheer } = useAward();
   const { result, loading, send, band } = useGuide('homework');
   const [lines, setLines] = useState<Line[]>([]);
   const [last, setLast] = useState<TurnResult | null>(null);
@@ -92,6 +94,7 @@ export default function HomeworkRoom() {
   }
 
   function solved() {
+    if (!award('homework-hero')) cheer();
     const subj = subject.current;
     if (hints.current === 0) {
       updateProgress(

@@ -6,7 +6,7 @@ import { canListen, speak, stopSpeaking, useListen } from '../lib/voice';
 import { AGE_BANDS } from '../safety/ageBands';
 import type { ChatMessage, Helpline, Room, Task } from '../safety/types';
 import { useStore } from '../state/store';
-import { colors, font, radius } from '../theme';
+import { colors, font, radius, fonts } from '../theme';
 import { Card, GuideSays, P } from './ui';
 
 /** Hold-to-talk button, plus a keyboard for 8–12 (or whenever voice is unavailable). */
@@ -117,7 +117,7 @@ export function TurnView({ result, loading, dark }: { result: TurnResult | null;
       <Card style={{ borderColor: colors.calm, borderWidth: 2 }}>
         <GuideSays text={result.text} mood="caring" />
         <P>
-          <Text style={{ fontWeight: '800' }}>You are not alone.</Text> These helpers are kind and free:
+          <Text style={{ fontFamily: fonts.heavy }}>You are not alone.</Text> These helpers are kind and free:
         </P>
         <HelplineList lines={result.helplines} />
       </Card>
@@ -206,7 +206,7 @@ const s = StyleSheet.create({
     gap: 12,
   },
   micEmoji: { fontSize: 30 },
-  micText: { color: '#fff', fontSize: font.title, fontWeight: '800', flexShrink: 1 },
+  micText: { color: '#fff', fontSize: font.title, fontFamily: fonts.heavy, flexShrink: 1 },
   typeRow: { flexDirection: 'row', gap: 8 },
   input: {
     flex: 1,
@@ -220,10 +220,10 @@ const s = StyleSheet.create({
     color: colors.ink,
   },
   send: { backgroundColor: colors.primary, borderRadius: radius, width: 56, alignItems: 'center', justifyContent: 'center' },
-  sendText: { color: '#fff', fontSize: 22, fontWeight: '800' },
+  sendText: { color: '#fff', fontSize: 22, fontFamily: fonts.heavy },
   note: { fontSize: font.small, color: colors.inkSoft, textAlign: 'center' },
   helpline: { backgroundColor: '#EEF1FF', borderRadius: radius, padding: 12, gap: 2 },
-  helpName: { fontSize: font.body, fontWeight: '800', color: colors.night },
+  helpName: { fontSize: font.body, fontFamily: fonts.heavy, color: colors.night },
   helpFor: { fontSize: font.small, color: colors.inkSoft },
-  helpPhone: { fontSize: font.body, fontWeight: '700', color: colors.calm, marginTop: 4 },
+  helpPhone: { fontSize: font.body, fontFamily: fonts.bold, color: colors.calm, marginTop: 4 },
 });

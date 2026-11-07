@@ -7,7 +7,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { getFamilyInfo, type FamilyInfo } from '../lib/secure';
-import { colors, font, radius } from '../theme';
+import { colors, font, radius, fonts } from '../theme';
 import { Btn, Card, GuideSays, P } from './ui';
 
 type Game = 'phone' | 'street';
@@ -139,8 +139,8 @@ const s = StyleSheet.create({
   digits: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center' },
   digit: { width: 34, height: 46, borderRadius: 8, backgroundColor: '#F4F4F8', alignItems: 'center', justifyContent: 'center' },
   blank: { backgroundColor: '#FFF3C4', borderWidth: 2, borderColor: colors.accent },
-  digitText: { fontSize: font.title, fontWeight: '900', color: colors.ink },
+  digitText: { fontSize: font.title, fontFamily: fonts.heavy, color: colors.ink },
   pad: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
   key: { width: 56, height: 56, borderRadius: radius, backgroundColor: '#fff', borderWidth: 2, borderColor: colors.line, alignItems: 'center', justifyContent: 'center' },
-  keyText: { fontSize: 24, fontWeight: '800', color: colors.ink },
+  keyText: { fontSize: 24, fontFamily: fonts.heavy, color: colors.ink },
 });

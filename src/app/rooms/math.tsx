@@ -7,13 +7,14 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { guide, pick } from '../../character/persona';
 import { Manipulative } from '../../components/Manipulatives';
+import { useAward } from '../../components/useAward';
 import { Btn, Card, Chip, GuideSays, P, Screen, styles } from '../../components/ui';
 import { adapt, effortStreak, freshSkill, makeProblem, type MathProblem } from '../../lib/mathGen';
 import { speak } from '../../lib/voice';
 import { AGE_BANDS, type MathSkill } from '../../safety/ageBands';
 import { useStore } from '../../state/store';
 import { todayKey } from '../../state/types';
-import { colors, font, radius, roomInfo } from '../../theme';
+import { colors, font, radius, roomInfo, fonts } from '../../theme';
 
 const SKILL_LABEL: Record<MathSkill, string> = {
   counting: '🧱 Counting',
@@ -27,6 +28,7 @@ const SKILL_LABEL: Record<MathSkill, string> = {
 export default function MathRoom() {
   const info = roomInfo.math;
   const { state, updateProgress } = useStore();
+  const { award, cheer } = useAward();
   const band = state.profile?.band ?? '4-7';
   const skills = AGE_BANDS[band].features.mathSkills;
   const { width } = useWindowDimensions();
@@ -64,6 +66,14 @@ export default function MathRoom() {
     setPicked(c);
     setTriesToday((n) => n + 1);
     // Only the first try counts toward adaptive difficulty; retries are pure effort.
+    const before = state.progress.math[skill] ?? freshSkill();
+    const tries = (state.progress.mathTries ?? 0) + 1;
+    updateProgress((p) => ({ ...p, mathTries: (p.mathTries ?? 0) + 1 }));
+    let gotSticker = award('math-first');
+    if (!gotSticker && tries >= 10) gotSticker = award('math-10');
+    if (right && triesThisProblem > 0) gotSticker = award('kept-trying') || gotSticker;
+    if (right && triesThisProblem === 0 && adapt(before, true).level > before.level && before.level === 1) gotSticker = award('level-up') || gotSticker;
+    if (right && !gotSticker) cheer();
     if (triesThisProblem === 0) {
       updateProgress(
         (p) => ({ ...p, math: { ...p.math, [skill]: adapt(p.math[skill] ?? freshSkill(), right) } }),
@@ -148,9 +158,9 @@ export default function MathRoom() {
 
 const s = StyleSheet.create({
   stats: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 },
-  stat: { fontSize: font.small, fontWeight: '800', color: colors.primaryDark, backgroundColor: '#E1F5E8', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 },
-  prompt: { fontSize: 34, fontWeight: '900', color: colors.ink, textAlign: 'center' },
+  stat: { fontSize: font.small, fontFamily: fonts.heavy, color: colors.primaryDark, backgroundColor: '#E1F5E8', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 },
+  prompt: { fontSize: 34, fontFamily: fonts.heavy, color: colors.ink, textAlign: 'center' },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'center' },
   choice: { minWidth: 96, paddingVertical: 18, paddingHorizontal: 20, borderRadius: radius, backgroundColor: '#fff', borderWidth: 3, borderColor: colors.line, alignItems: 'center' },
-  choiceText: { fontSize: 28, fontWeight: '900', color: colors.ink },
+  choiceText: { fontSize: 28, fontFamily: fonts.heavy, color: colors.ink },
 });

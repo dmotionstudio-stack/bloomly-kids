@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { guide, pick } from '../character/persona';
 import type { QuizQuestion } from '../content/library';
-import { colors, font, radius } from '../theme';
+import { colors, font, radius, fonts } from '../theme';
 import { Btn, Card, P } from './ui';
 
 /** Mini-quiz: a point per right answer, a star at 3/3, and praise for every try. */
@@ -77,8 +77,8 @@ export function Quiz({ questions, onDone }: { questions: QuizQuestion[]; onDone?
 }
 
 const s = StyleSheet.create({
-  q: { fontSize: font.title, fontWeight: '800', color: colors.ink },
-  big: { fontSize: font.big, fontWeight: '900', color: colors.ink },
+  q: { fontSize: font.title, fontFamily: fonts.heavy, color: colors.ink },
+  big: { fontSize: font.big, fontFamily: fonts.heavy, color: colors.ink },
   choice: { borderWidth: 2, borderColor: colors.line, borderRadius: radius, padding: 14, backgroundColor: '#fff' },
-  choiceText: { fontSize: font.body, color: colors.ink, fontWeight: '600' },
+  choiceText: { fontSize: font.body, color: colors.ink, fontFamily: fonts.bold },
 });

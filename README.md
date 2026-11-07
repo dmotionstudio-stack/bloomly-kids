@@ -11,6 +11,8 @@ A kids' AI learning app (ages 4–12) built with Expo, so one codebase covers iO
 | 🎨 **Create Studio** | Draw, then turn the drawing into a story, a creature or a song. Creations go to a private gallery that only a parent can share. |
 | 🛟 **Life Skills & Safety** | "What do you do if…" scenarios. A practice emergency phone that cannot call anyone. A game to learn a parent's phone number and the home address (stored on the device only). Handwashing, brushing teeth, crossing the street, kitchen safety, and naming feelings with calm-down tools. |
 
+**Fun touches.** Bloom bobs, blinks and giggles when tapped, the home screen is a sunny meadow, and the text uses Baloo 2, a rounded font that is easy for early readers. Petal confetti marks finishing things, phones give a gentle buzz, and a sticker book collects 17 stickers. Every sticker is for trying, finishing or being brave. None are for speed, time spent or coming back daily, none can be lost, and nothing can be bought. Bedtime stays calm (a quiet sticker, no confetti), and all motion stops when the device asks for reduced motion.
+
 ## Quick start (practice mode, no accounts)
 
 ```bash

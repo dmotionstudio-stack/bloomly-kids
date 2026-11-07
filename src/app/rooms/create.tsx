@@ -10,6 +10,7 @@ import { guide } from '../../character/persona';
 import { CANVAS, colorNames, DrawingCanvas, DrawingThumb } from '../../components/DrawingCanvas';
 import { filterInput } from '../../safety/inputFilter';
 import { TalkBar, TurnView, useGuide } from '../../components/talk';
+import { useAward } from '../../components/useAward';
 import { Btn, Card, GuideSays, H, P, Screen, styles } from '../../components/ui';
 import type { TurnResult } from '../../safety/pipeline';
 import { useStore } from '../../state/store';
@@ -21,6 +22,7 @@ type Kind = 'story' | 'creature' | 'song';
 export default function CreateRoom() {
   const info = roomInfo.create;
   const { state, update, updateProgress } = useStore();
+  const { award, cheer } = useAward();
   const { width } = useWindowDimensions();
   const size = Math.min(width - 48, CANVAS);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
@@ -61,6 +63,7 @@ export default function CreateRoom() {
     update((s) => ({ ...s, gallery: [item, ...s.gallery].slice(0, 100) }));
     updateProgress((p) => ({ ...p, creations: p.creations + 1 }), { room: 'create', metric: `made_${made.kind}` });
     setSaved(true);
+    if (!award('artist')) cheer();
   }
 
   function restart() {

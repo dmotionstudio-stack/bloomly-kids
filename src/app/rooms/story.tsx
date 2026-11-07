@@ -10,18 +10,20 @@ import { BloomFace } from '../../character/BloomFace';
 import { guide, pick } from '../../character/persona';
 import { ReadAlong } from '../../components/ReadAlong';
 import { TalkBar, TurnView, useGuide } from '../../components/talk';
+import { useAward } from '../../components/useAward';
 import { Btn, Card, Chip, GuideSays, H, P, Screen, styles, Toggle } from '../../components/ui';
 import { cowrite, storiesFor, type Pick, type Story } from '../../content/library';
 import { AGE_BANDS } from '../../safety/ageBands';
 import type { TurnResult } from '../../safety/pipeline';
 import { useStore } from '../../state/store';
-import { colors, font, roomInfo } from '../../theme';
+import { colors, font, roomInfo, fonts } from '../../theme';
 
 type Mode = { kind: 'menu' } | { kind: 'read'; story: Story; page: number } | { kind: 'pick' } | { kind: 'write' } | { kind: 'goodnight' };
 
 export default function StoryRoom() {
   const info = roomInfo.story;
   const { state, updateProgress } = useStore();
+  const { award, cheer } = useAward();
   const band = state.profile?.band ?? '4-7';
   const voiceOn = state.settings.voiceOn;
   const [bedtime, setBedtime] = useState(false);
@@ -56,6 +58,8 @@ export default function StoryRoom() {
     setChoices(d.choices ?? []);
     if (!d.choices?.length) {
       updateProgress((p) => ({ ...p, storiesWritten: p.storiesWritten + 1 }), { room: 'story', metric: 'story_written' });
+      // Bedtime stays calm: a quiet sticker, no confetti.
+      if (!award('story-writer', { quiet: bedtime }) && !bedtime) cheer();
     }
   }
 
@@ -78,6 +82,8 @@ export default function StoryRoom() {
       (p) => ({ ...p, storiesRead: p.storiesRead.includes(story.id) ? p.storiesRead : [...p.storiesRead, story.id] }),
       { room: 'story', metric: 'story_read' },
     );
+    if (bedtime) award('bedtime', { quiet: true });
+    else if (!award('story-read')) cheer();
     // Bedtime never offers another story: it ends with goodnight.
     setMode(bedtime ? { kind: 'goodnight' } : { kind: 'menu' });
   }
@@ -197,6 +203,6 @@ function PickRow({ title, options, value, onPick, dark }: { title: string; optio
 
 const s = StyleSheet.create({
   darkCard: { backgroundColor: '#232D52', borderColor: '#33406E' },
-  storyTitle: { fontSize: font.title, fontWeight: '900', color: colors.ink },
+  storyTitle: { fontSize: font.title, fontFamily: fonts.heavy, color: colors.ink },
   dim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,10,0.35)' },
 });

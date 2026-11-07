@@ -1,8 +1,10 @@
+import { Baloo2_500Medium, Baloo2_700Bold, Baloo2_800ExtraBold, useFonts } from '@expo-google-fonts/baloo-2';
 import { router, Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useRef } from 'react';
 import { AppState as RNAppState } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { CelebrateProvider } from '../components/Celebrate';
 import { StoreProvider, useStore } from '../state/store';
 import { colors } from '../theme';
 
@@ -40,12 +42,16 @@ function ScreenTimeGuard() {
 }
 
 export default function RootLayout() {
+  // Text shows in the system font for a moment until the rounded font arrives.
+  useFonts({ Baloo2_500Medium, Baloo2_700Bold, Baloo2_800ExtraBold });
   return (
     <SafeAreaProvider>
       <StoreProvider>
         <StatusBar style="dark" />
         <ScreenTimeGuard />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
+        <CelebrateProvider>
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
+        </CelebrateProvider>
       </StoreProvider>
     </SafeAreaProvider>
   );

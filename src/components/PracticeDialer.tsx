@@ -6,7 +6,7 @@
  */
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, font, radius } from '../theme';
+import { colors, font, radius, fonts } from '../theme';
 import { Btn, Card, GuideSays, P } from './ui';
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
@@ -99,7 +99,7 @@ function Operator({ text }: { text: string }) {
     <View style={s.operator}>
       <Text style={{ fontSize: 30 }}>🎧</Text>
       <Text style={s.operatorText}>
-        <Text style={{ fontWeight: '900' }}>Pretend helper: </Text>
+        <Text style={{ fontFamily: fonts.heavy }}>Pretend helper: </Text>
         {text}
       </Text>
     </View>
@@ -108,12 +108,12 @@ function Operator({ text }: { text: string }) {
 
 const s = StyleSheet.create({
   banner: { backgroundColor: '#FFE14D', borderRadius: radius, padding: 10, borderWidth: 3, borderColor: '#2B2B2B', borderStyle: 'dashed' },
-  bannerText: { fontWeight: '900', fontSize: font.small, color: '#2B2B2B', textAlign: 'center' },
+  bannerText: { fontFamily: fonts.heavy, fontSize: font.small, color: '#2B2B2B', textAlign: 'center' },
   phone: { backgroundColor: '#F4F4F8' },
-  display: { fontSize: 36, fontWeight: '900', textAlign: 'center', letterSpacing: 6, color: colors.ink, minHeight: 46 },
+  display: { fontSize: 36, fontFamily: fonts.heavy, textAlign: 'center', letterSpacing: 6, color: colors.ink, minHeight: 46 },
   pad: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 },
   key: { width: '28%', aspectRatio: 1.6, borderRadius: 16, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.line },
-  keyText: { fontSize: 28, fontWeight: '800', color: colors.ink },
+  keyText: { fontSize: 28, fontFamily: fonts.heavy, color: colors.ink },
   operator: { flexDirection: 'row', gap: 10, alignItems: 'center', backgroundColor: '#EEF1FF', borderRadius: radius, padding: 12 },
   operatorText: { flex: 1, fontSize: font.body, color: colors.night, lineHeight: 24 },
 });

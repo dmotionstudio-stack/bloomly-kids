@@ -6,10 +6,10 @@ import React from 'react';
 import Svg, { Circle, Ellipse, Path, G } from 'react-native-svg';
 import { guide, type Mood } from './persona';
 
-export function BloomFace({ size = 120, mood = 'happy' }: { size?: number; mood?: Mood }) {
+export function BloomFace({ size = 120, mood = 'happy', blink = false }: { size?: number; mood?: Mood; blink?: boolean }) {
   const c = guide.colors;
   const eyes =
-    mood === 'sleepy' ? (
+    mood === 'sleepy' || blink ? (
       <G stroke={c.outline} strokeWidth={4} strokeLinecap="round" fill="none">
         <Path d="M36 58 q8 6 16 0" />
         <Path d="M68 58 q8 6 16 0" />

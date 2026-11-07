@@ -23,7 +23,7 @@ import { AGE_BANDS } from '../safety/ageBands';
 import type { AgeBand } from '../safety/types';
 import { useStore } from '../state/store';
 import { NOTICE_VERSION } from '../state/types';
-import { colors, font, radius } from '../theme';
+import { colors, font, radius, fonts } from '../theme';
 
 type Step = 'welcome' | 'adult' | 'consent' | 'pin' | 'child';
 
@@ -182,7 +182,7 @@ export default function Onboarding() {
 function Section({ title, items }: { title: string; items: string[] }) {
   return (
     <View style={{ gap: 4 }}>
-      <Text style={{ fontWeight: '800', fontSize: font.body, color: colors.ink }}>{title}</Text>
+      <Text style={{ fontFamily: fonts.heavy, fontSize: font.body, color: colors.ink }}>{title}</Text>
       {items.map((i) => (
         <Text key={i} style={{ fontSize: font.small, lineHeight: 22, color: colors.ink }}>
           • {i}

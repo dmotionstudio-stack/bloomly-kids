@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import { InfoGame } from '../../components/InfoGame';
+import { useAward } from '../../components/useAward';
 import { PracticeDialer } from '../../components/PracticeDialer';
 import { Btn, Card, GuideSays, H, P, Screen } from '../../components/ui';
 import { calmTools, feelings, routines, scenarios, type Scenario } from '../../content/library';
@@ -18,6 +19,7 @@ const EMERGENCY: Record<string, string> = { US: '911', CA: '911', UK: '999', AU:
 export default function LifeRoom() {
   const info = roomInfo.life;
   const { state, updateProgress } = useStore();
+  const { award, cheer } = useAward();
   const band = state.profile?.band ?? '4-7';
   const [view, setView] = useState<View_>('menu');
   const [scenario, setScenario] = useState<Scenario | null>(null);
@@ -54,6 +56,7 @@ export default function LifeRoom() {
               kind={picked === i ? (c.safe ? 'primary' : 'danger') : 'ghost'}
               onPress={() => {
                 setPicked(i);
+                if (c.safe && !award('safety-star')) cheer();
                 if (c.safe) updateProgress((p) => ({ ...p, scenariosDone: p.scenariosDone.includes(scenario.id) ? p.scenariosDone : [...p.scenariosDone, scenario.id] }), { room: 'life', metric: 'scenario', skill: scenario.id });
               }}
             />
@@ -66,11 +69,21 @@ export default function LifeRoom() {
       {view === 'dialer' && (
         <PracticeDialer
           emergencyNumber={EMERGENCY[state.settings.helplineRegion]}
-          onComplete={() => updateProgress((p) => p, { room: 'life', metric: 'dialer_practice' })}
+          onComplete={() => {
+            updateProgress((p) => p, { room: 'life', metric: 'dialer_practice' });
+            if (!award('practice-call')) cheer();
+          }}
         />
       )}
 
-      {view === 'info' && <InfoGame onWin={() => updateProgress((p) => ({ ...p, infoGameWins: p.infoGameWins + 1 }), { room: 'life', metric: 'info_game_win' })} />}
+      {view === 'info' && (
+        <InfoGame
+          onWin={() => {
+            updateProgress((p) => ({ ...p, infoGameWins: p.infoGameWins + 1 }), { room: 'life', metric: 'info_game_win' });
+            if (!award('know-my-info')) cheer();
+          }}
+        />
+      )}
 
       {view === 'routines' && !step && routines.map((r) => (
         <Btn key={r.id} label={`${r.emoji} ${r.title}`} kind="soft" onPress={() => setStep({ id: r.id, i: 0 })} />
@@ -90,6 +103,7 @@ export default function LifeRoom() {
                 if (!last) return setStep({ ...step, i: step.i + 1 });
                 updateProgress((p) => ({ ...p, routinesDone: { ...p.routinesDone, [r.id]: (p.routinesDone[r.id] ?? 0) + 1 } }), { room: 'life', metric: 'routine', skill: r.id });
                 setStep(null);
+                if (!award('clean-hands')) cheer();
               }}
             />
           </Card>
@@ -111,6 +125,7 @@ export default function LifeRoom() {
             <Card key={t.id}>
               <H>{t.emoji} {t.title}</H>
               {t.steps.map((s) => <P key={s}>• {s}</P>)}
+              <Btn label="🌸 I tried it!" kind="soft" onPress={() => { if (!award('calm-breath')) cheer(); }} />
             </Card>
           ))}
         </>

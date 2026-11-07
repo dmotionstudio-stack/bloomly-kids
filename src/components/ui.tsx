@@ -13,7 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BloomFace } from '../character/BloomFace';
 import type { Mood } from '../character/persona';
-import { colors, font, radius } from '../theme';
+import { colors, font, radius, fonts } from '../theme';
 
 export function Screen({
   title,
@@ -162,7 +162,7 @@ export function Toggle({ on, onPress, label }: { on: boolean; onPress: () => voi
   return (
     <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: on }} onPress={onPress} style={styles.toggle}>
       <View style={[styles.box, on && { backgroundColor: colors.primary, borderColor: colors.primary }]}>
-        {on ? <Text style={{ color: '#fff', fontWeight: '900' }}>✓</Text> : null}
+        {on ? <Text style={{ color: '#fff', fontFamily: fonts.heavy }}>✓</Text> : null}
       </View>
       <Text style={{ flex: 1, fontSize: font.small, color: colors.ink, lineHeight: 21 }}>{label}</Text>
     </Pressable>
@@ -185,18 +185,18 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   back: { width: 70, paddingVertical: 6 },
-  backText: { fontSize: font.body, color: colors.primaryDark, fontWeight: '700' },
-  title: { fontSize: font.title, fontWeight: '800', color: colors.ink, flexShrink: 1, textAlign: 'center' },
+  backText: { fontSize: font.body, color: colors.primaryDark, fontFamily: fonts.bold },
+  title: { fontSize: font.title, fontFamily: fonts.heavy, color: colors.ink, flexShrink: 1, textAlign: 'center' },
   btn: { paddingVertical: 14, paddingHorizontal: 18, borderRadius: radius, alignItems: 'center', justifyContent: 'center' },
   btnBig: { paddingVertical: 20 },
-  btnText: { fontSize: font.body, fontWeight: '800' },
+  btnText: { fontSize: font.body, fontFamily: fonts.heavy },
   card: { backgroundColor: colors.card, borderRadius: radius, padding: 16, gap: 10, borderWidth: 1, borderColor: colors.line },
   says: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   bubble: { flex: 1, backgroundColor: '#fff', borderRadius: radius, padding: 14, borderWidth: 1, borderColor: colors.line, minHeight: 56, justifyContent: 'center' },
-  bubbleText: { fontSize: font.body, lineHeight: 26, color: colors.ink },
+  bubbleText: { fontSize: font.body, lineHeight: 28, color: colors.ink, fontFamily: fonts.body },
   chip: { paddingVertical: 10, paddingHorizontal: 14, borderRadius: 999, borderWidth: 2, borderColor: colors.line, backgroundColor: '#fff' },
-  chipText: { fontSize: font.small, fontWeight: '700', color: colors.ink },
-  h: { fontSize: font.title, fontWeight: '800', color: colors.ink },
-  p: { fontSize: font.body, lineHeight: 26, color: colors.ink },
+  chipText: { fontSize: font.small, fontFamily: fonts.bold, color: colors.ink },
+  h: { fontSize: font.title, fontFamily: fonts.heavy, color: colors.ink },
+  p: { fontSize: font.body, lineHeight: 28, color: colors.ink, fontFamily: fonts.body },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
 });

@@ -41,7 +41,8 @@
           "photosPermission": "Pick a worksheet photo for Homework Helper.",
           "cameraPermission": "Snap a photo of your worksheet for Homework Helper."
         }
-      ]
+      ],
+      "expo-font"
     ],
     "scheme": "bloomlykids"
   }

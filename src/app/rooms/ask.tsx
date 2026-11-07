@@ -8,11 +8,12 @@ import { Text, View } from 'react-native';
 import type { TurnResult } from '../../ai/client';
 import { guide } from '../../character/persona';
 import { Quiz } from '../../components/Quiz';
+import { useAward } from '../../components/useAward';
 import { TalkBar, TurnView, useGuide } from '../../components/talk';
 import { Btn, Card, Chip, GuideSays, P, Screen, styles } from '../../components/ui';
 import { findFact, type QuizQuestion } from '../../content/library';
 import { useStore } from '../../state/store';
-import { roomInfo } from '../../theme';
+import { roomInfo, fonts } from '../../theme';
 
 const SUGGESTIONS = ['Why is the sky blue?', 'How do bees make honey?', 'Why do cats purr?', 'What makes a rainbow?', 'How do plants grow?', 'Are birds dinosaurs?'];
 
@@ -25,7 +26,8 @@ type Extra =
 
 export default function AskRoom() {
   const info = roomInfo.ask;
-  const { updateProgress } = useStore();
+  const { state, updateProgress } = useStore();
+  const { award, cheer } = useAward();
   const { result, loading, send } = useGuide('ask');
   const [question, setQuestion] = useState('');
   const [factId, setFactId] = useState<string | undefined>();
@@ -38,6 +40,9 @@ export default function AskRoom() {
     const fact = findFact(q);
     setFactId(fact?.id);
     const r = await send(q, 'answer', { context: fact ? { factId: fact.id, fact: fact.answer['8-12'] } : undefined });
+    if (r.kind === 'answer') {
+      if (!award('first-question') && state.progress.questionsAsked + 1 >= 5) award('curious-5');
+    }
     if (r.kind === 'answer' && fact) {
       updateProgress((p) => ({ ...p, topics: { ...p.topics, [fact.topic]: (p.topics[fact.topic] ?? 0) + 1 } }));
     }
@@ -88,12 +93,15 @@ export default function AskRoom() {
       {extra?.kind === 'quiz' && (
         <Quiz
           questions={extra.questions}
-          onDone={(score) => updateProgress((p) => p, { room: 'ask', metric: 'quiz_score', value: score })}
+          onDone={(score) => {
+            updateProgress((p) => p, { room: 'ask', metric: 'quiz_score', value: score });
+            if (score === extra.questions.length && !award('quiz-star')) cheer();
+          }}
         />
       )}
       {extra?.kind === 'picture' && (
         <Card style={{ alignItems: 'center', backgroundColor: '#FFFDF5' }}>
-          <Text style={{ fontSize: 20, fontWeight: '800' }}>{extra.title}</Text>
+          <Text style={{ fontSize: 20, fontFamily: fonts.heavy }}>{extra.title}</Text>
           <Text style={{ fontSize: 64, textAlign: 'center', letterSpacing: 6 }}>{extra.scene.join(' ')}</Text>
           <P soft>{extra.caption}</P>
           {/* TODO(image-generation): swap this curated sticker scene for a moderated image model (prompt word-filter + image safety check) behind the Edge Function. */}
