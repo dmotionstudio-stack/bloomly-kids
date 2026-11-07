@@ -347,6 +347,7 @@ function SettingsTab() {
           placeholder="Nickname (optional)"
           style={st.input}
         />
+        <Toggle on={state.settings.lifeUnlockAll} onPress={() => set({ lifeUnlockAll: !state.settings.lifeUnlockAll })} label="Open every Life Skills level right away (otherwise levels unlock as your child finishes activities)" />
         {(Object.keys(AGE_BANDS) as AgeBand[]).map((b) => (
           <Toggle
             key={b}

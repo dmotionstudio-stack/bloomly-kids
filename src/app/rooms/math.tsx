@@ -23,7 +23,12 @@ const SKILL_LABEL: Record<MathSkill, string> = {
   multiplication: '✖️ Times',
   division: '➗ Sharing',
   fractions: '🍕 Pizza fractions',
+  comparing: '⚖️ Bigger or smaller',
+  missing: '🕵️ Missing number',
+  patterns: '🔮 What comes next',
 };
+
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
 
 export default function MathRoom() {
   const info = roomInfo.math;
@@ -49,7 +54,7 @@ export default function MathRoom() {
     setPicked(null);
     setTries(0);
     // Pizza and counting problems are pictures; the others offer pictures as help.
-    const p = makeProblem(s, level, nChoices);
+    const p = makeProblem(s, level, nChoices, Math.random, band === '4-7' ? 100 : Infinity);
     setProblem(p);
     setShowHelp(band === '4-7' || p.visual.kind === 'pizza' || p.skill === 'counting');
     setMessage('');
@@ -108,7 +113,7 @@ export default function MathRoom() {
           <GuideSays text="Let's warm up our brains! Pick a game. There is no rush here, take all the time you need." mood="happy" />
           <View style={{ gap: 10 }}>
             {skills.map((sk) => (
-              <Btn key={sk} label={`${SKILL_LABEL[sk]}  ·  level ${state.progress.math[sk]?.level ?? 1}`} kind="soft" big onPress={() => choose(sk)} />
+              <Btn key={sk} label={`${SKILL_LABEL[sk]}  ${stars(state.progress.math[sk]?.level ?? 1)}`} kind="soft" big onPress={() => choose(sk)} />
             ))}
           </View>
         </>
@@ -120,9 +125,9 @@ export default function MathRoom() {
             ))}
           </View>
           <Card style={{ alignItems: 'center' }}>
-            <P soft>Level {level}</P>
+            <P soft>Level {level} {stars(level)}</P>
             <Text style={s.prompt}>{problem.prompt}</Text>
-            {showHelp ? (
+            {problem.visual.kind === 'none' ? null : showHelp ? (
               <Manipulative visual={problem.visual} width={vw} />
             ) : (
               <Btn label="👀 Show me with pictures" kind="ghost" onPress={() => setShowHelp(true)} />

@@ -7,7 +7,10 @@ export type MathSkill =
   | 'subtraction'
   | 'multiplication'
   | 'division'
-  | 'fractions';
+  | 'fractions'
+  | 'comparing'
+  | 'missing'
+  | 'patterns';
 
 export interface AgeBandConfig {
   band: AgeBand;
@@ -50,7 +53,7 @@ export const AGE_BANDS: Record<AgeBand, AgeBandConfig> = {
     features: {
       typing: false,
       homeworkPhoto: true,
-      mathSkills: ['counting', 'addition', 'subtraction', 'fractions'],
+      mathSkills: ['counting', 'addition', 'subtraction', 'comparing', 'missing', 'patterns', 'fractions'],
       storyPages: 4,
       cowriteTurns: 3,
       quizQuestions: 3,
@@ -75,7 +78,7 @@ export const AGE_BANDS: Record<AgeBand, AgeBandConfig> = {
     features: {
       typing: true,
       homeworkPhoto: true,
-      mathSkills: ['addition', 'subtraction', 'multiplication', 'division', 'fractions'],
+      mathSkills: ['addition', 'subtraction', 'multiplication', 'division', 'comparing', 'missing', 'patterns', 'fractions'],
       storyPages: 6,
       cowriteTurns: 5,
       quizQuestions: 3,

@@ -3,7 +3,7 @@ import type { MathSkill } from '../../safety/ageBands';
 
 describe('Math Gym', () => {
   it('always includes the right answer among unique choices', () => {
-    const skills: MathSkill[] = ['counting', 'addition', 'subtraction', 'multiplication', 'division', 'fractions'];
+    const skills: MathSkill[] = ['counting', 'addition', 'subtraction', 'multiplication', 'division', 'fractions', 'comparing', 'missing', 'patterns'];
     for (const skill of skills) {
       for (let level = 1; level <= MAX_LEVEL; level++) {
         for (let i = 0; i < 30; i++) {
@@ -13,6 +13,35 @@ describe('Math Gym', () => {
         }
       }
     }
+  });
+
+  it('makes the new games harder at higher levels', () => {
+    const biggest = (skill: MathSkill, level: number) => {
+      let m = 0;
+      for (let i = 0; i < 200; i++) m = Math.max(m, ...makeProblem(skill, level, 3).choices.map(Number));
+      return m;
+    };
+    for (const skill of ['comparing', 'missing', 'patterns'] as MathSkill[]) {
+      expect(biggest(skill, 5)).toBeGreaterThan(biggest(skill, 1));
+    }
+  });
+
+  it('never shows ages 4–7 a number over 100, and always has exactly one right answer', () => {
+    for (let i = 0; i < 200; i++) {
+      const p = makeProblem('comparing', 5, 2, Math.random, 100);
+      expect(p.choices.map(Number).every((n) => n <= 100)).toBe(true);
+      expect(p.choices).toHaveLength(2);
+      expect(new Set(p.choices).size).toBe(2);
+    }
+  });
+
+  it('writes missing-number and pattern prompts the child can solve', () => {
+    const missing = makeProblem('missing', 2, 3, () => 0.5);
+    expect(missing.prompt).toMatch(/\+ \? =/);
+    const pattern = makeProblem('patterns', 1, 3, () => 0.5);
+    expect(pattern.prompt).toMatch(/^What comes next\? \d+, \d+, \d+, \d+, \?$/);
+    const nums = pattern.prompt.match(/\d+/g)!.map(Number);
+    expect(Number(pattern.answer)).toBe(nums[3] + (nums[1] - nums[0]));
   });
 
   it('moves up after three right in a row and down after two misses', () => {

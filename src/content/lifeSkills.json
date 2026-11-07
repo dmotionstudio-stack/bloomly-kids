@@ -5,89 +5,728 @@
       "id": "lost-store",
       "emoji": "🛒",
       "title": "Lost in a store",
-      "bands": ["4-7", "8-12"],
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
       "prompt": "You are in a big store and you can't see your grown-up anywhere. What do you do?",
       "choices": [
-        { "text": "Stay where I am and look for a worker with a name tag, or a mom with kids", "safe": true, "feedback": "Yes! Staying put helps your grown-up find you, and store workers know how to help." },
-        { "text": "Walk out to the parking lot to look", "safe": false, "feedback": "The parking lot has cars and is easy to get lost in. Stay inside and ask a store worker for help." },
-        { "text": "Go with anyone who says they know my mom", "safe": false, "feedback": "Never go anywhere with someone you don't know. Ask a worker at the counter instead." }
+        {
+          "text": "Stay where I am and look for a worker with a name tag, or a mom with kids",
+          "safe": true,
+          "feedback": "Yes! Staying put helps your grown-up find you, and store workers know how to help."
+        },
+        {
+          "text": "Walk out to the parking lot to look",
+          "safe": false,
+          "feedback": "The parking lot has cars and is easy to get lost in. Stay inside and ask a store worker for help."
+        },
+        {
+          "text": "Go with anyone who says they know my mom",
+          "safe": false,
+          "feedback": "Never go anywhere with someone you don't know. Ask a worker at the counter instead."
+        }
       ],
-      "keyStep": "Stop, stay, and ask a worker with a name tag."
+      "keyStep": "Stop, stay, and ask a worker with a name tag.",
+      "level": 1
     },
     {
       "id": "fire-alarm",
       "emoji": "🚨",
       "title": "The fire alarm goes off",
-      "bands": ["4-7", "8-12"],
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
       "prompt": "You hear the fire alarm beeping loudly at home. What do you do?",
       "choices": [
-        { "text": "Get out fast, stay low under smoke, and go to our family meeting spot", "safe": true, "feedback": "Exactly right! Get out, stay out, and meet your family outside." },
-        { "text": "Hide under my bed until it stops", "safe": false, "feedback": "Hiding makes it hard for firefighters to find you. Always get outside." },
-        { "text": "Go back in to get my favorite toy", "safe": false, "feedback": "Toys can be replaced, but you can't. Once you're out, stay out." }
+        {
+          "text": "Get out fast, stay low under smoke, and go to our family meeting spot",
+          "safe": true,
+          "feedback": "Exactly right! Get out, stay out, and meet your family outside."
+        },
+        {
+          "text": "Hide under my bed until it stops",
+          "safe": false,
+          "feedback": "Hiding makes it hard for firefighters to find you. Always get outside."
+        },
+        {
+          "text": "Go back in to get my favorite toy",
+          "safe": false,
+          "feedback": "Toys can be replaced, but you can't. Once you're out, stay out."
+        }
       ],
-      "keyStep": "Get out, stay low, go to the meeting spot, and never go back in."
+      "keyStep": "Get out, stay low, go to the meeting spot, and never go back in.",
+      "level": 1
     },
     {
       "id": "stranger-candy",
       "emoji": "🍬",
       "title": "A stranger offers candy",
-      "bands": ["4-7", "8-12"],
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
       "prompt": "Someone you don't know offers you candy and asks you to come see their puppy. What do you do?",
       "choices": [
-        { "text": "Say 'No!', walk away fast, and tell my grown-up", "safe": true, "feedback": "Great job! You never have to be polite to a stranger who makes you feel unsure. Tell a trusted adult right away." },
-        { "text": "Take the candy but don't go with them", "safe": false, "feedback": "It's best not to take things from strangers at all. Say no, walk away, and tell a grown-up." },
-        { "text": "Go see the puppy just for a minute", "safe": false, "feedback": "Never go anywhere with someone you don't know, even for a puppy. Tell a trusted adult." }
+        {
+          "text": "Say 'No!', walk away fast, and tell my grown-up",
+          "safe": true,
+          "feedback": "Great job! You never have to be polite to a stranger who makes you feel unsure. Tell a trusted adult right away."
+        },
+        {
+          "text": "Take the candy but don't go with them",
+          "safe": false,
+          "feedback": "It's best not to take things from strangers at all. Say no, walk away, and tell a grown-up."
+        },
+        {
+          "text": "Go see the puppy just for a minute",
+          "safe": false,
+          "feedback": "Never go anywhere with someone you don't know, even for a puppy. Tell a trusted adult."
+        }
       ],
-      "keyStep": "No, go, tell."
+      "keyStep": "No, go, tell.",
+      "level": 1
     },
     {
       "id": "bad-secret",
       "emoji": "🤫",
       "title": "A secret that feels bad",
-      "bands": ["4-7", "8-12"],
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
       "prompt": "Someone asks you to keep a secret, and it gives you a yucky, worried feeling. What do you do?",
       "choices": [
-        { "text": "Tell a grown-up I trust, even if they said not to", "safe": true, "feedback": "Yes. Surprises are fun, but secrets that feel bad should always be told to a trusted adult. You won't be in trouble." },
-        { "text": "Keep it to myself forever", "safe": false, "feedback": "You never have to keep a secret that makes you feel worried or unsafe. Tell a trusted adult." }
+        {
+          "text": "Tell a grown-up I trust, even if they said not to",
+          "safe": true,
+          "feedback": "Yes. Surprises are fun, but secrets that feel bad should always be told to a trusted adult. You won't be in trouble."
+        },
+        {
+          "text": "Keep it to myself forever",
+          "safe": false,
+          "feedback": "You never have to keep a secret that makes you feel worried or unsafe. Tell a trusted adult."
+        }
       ],
-      "keyStep": "Fun surprises are okay. Yucky secrets get told to a trusted adult."
+      "keyStep": "Fun surprises are okay. Yucky secrets get told to a trusted adult.",
+      "level": 2
     },
     {
       "id": "find-lighter",
       "emoji": "🔥",
       "title": "You find matches or a lighter",
-      "bands": ["4-7", "8-12"],
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
       "prompt": "You find matches lying on the floor. What do you do?",
       "choices": [
-        { "text": "Don't touch them, and tell a grown-up right away", "safe": true, "feedback": "Perfect! Matches and lighters are tools for grown-ups only." },
-        { "text": "Try lighting one to see what happens", "safe": false, "feedback": "Fire can spread very fast. Leave them alone and tell a grown-up." }
+        {
+          "text": "Don't touch them, and tell a grown-up right away",
+          "safe": true,
+          "feedback": "Perfect! Matches and lighters are tools for grown-ups only."
+        },
+        {
+          "text": "Try lighting one to see what happens",
+          "safe": false,
+          "feedback": "Fire can spread very fast. Leave them alone and tell a grown-up."
+        }
       ],
-      "keyStep": "Don't touch. Tell a grown-up."
+      "keyStep": "Don't touch. Tell a grown-up.",
+      "level": 1
     },
     {
       "id": "online-photo",
       "emoji": "📱",
       "title": "Someone online asks for a photo",
-      "bands": ["8-12"],
+      "bands": [
+        "8-12"
+      ],
       "prompt": "While playing a game at a friend's house, someone you don't know online asks for a picture of you and where you live. What do you do?",
       "choices": [
-        { "text": "Don't answer, close it, and tell a trusted adult", "safe": true, "feedback": "Exactly. Real friends online never need your photo or address. Telling an adult keeps you and others safe." },
-        { "text": "Send a photo but not my address", "safe": false, "feedback": "Photos can be shared with anyone. Never send pictures to people you don't know. Tell an adult." },
-        { "text": "Ask them to promise to keep it secret", "safe": false, "feedback": "Someone asking for secrets is a warning sign. Stop and tell a trusted adult." }
+        {
+          "text": "Don't answer, close it, and tell a trusted adult",
+          "safe": true,
+          "feedback": "Exactly. Real friends online never need your photo or address. Telling an adult keeps you and others safe."
+        },
+        {
+          "text": "Send a photo but not my address",
+          "safe": false,
+          "feedback": "Photos can be shared with anyone. Never send pictures to people you don't know. Tell an adult."
+        },
+        {
+          "text": "Ask them to promise to keep it secret",
+          "safe": false,
+          "feedback": "Someone asking for secrets is a warning sign. Stop and tell a trusted adult."
+        }
       ],
-      "keyStep": "Don't share. Close it. Tell an adult."
+      "keyStep": "Don't share. Close it. Tell an adult.",
+      "level": 3
     },
     {
       "id": "home-alone-door",
       "emoji": "🚪",
       "title": "A knock at the door",
-      "bands": ["8-12"],
+      "bands": [
+        "8-12"
+      ],
       "prompt": "You're at home and a grown-up is in the shower. Someone you don't know knocks and asks to come in. What do you do?",
       "choices": [
-        { "text": "Don't open the door, and go tell the grown-up in the house", "safe": true, "feedback": "Right! Only grown-ups answer the door for people you don't know." },
-        { "text": "Open the door to see who it is", "safe": false, "feedback": "Keep the door closed. Get the grown-up who is home." }
+        {
+          "text": "Don't open the door, and go tell the grown-up in the house",
+          "safe": true,
+          "feedback": "Right! Only grown-ups answer the door for people you don't know."
+        },
+        {
+          "text": "Open the door to see who it is",
+          "safe": false,
+          "feedback": "Keep the door closed. Get the grown-up who is home."
+        }
       ],
-      "keyStep": "Keep it closed. Get a grown-up."
+      "keyStep": "Keep it closed. Get a grown-up.",
+      "level": 2
+    },
+    {
+      "id": "playground-hurt",
+      "emoji": "🤕",
+      "title": "You get hurt playing",
+      "level": 1,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "You fall at the playground and scrape your knee. What do you do?",
+      "choices": [
+        {
+          "text": "Tell a grown-up and get it cleaned",
+          "safe": true,
+          "feedback": "Yes! Grown-ups can clean it and put a bandage on. Telling is brave, not babyish."
+        },
+        {
+          "text": "Hide it and keep playing",
+          "safe": false,
+          "feedback": "Even small scrapes can get dirty. Tell a grown-up so it can be cleaned."
+        },
+        {
+          "text": "Rub dirt on it",
+          "safe": false,
+          "feedback": "Dirt can make it worse. Ask a grown-up to rinse it with clean water."
+        }
+      ],
+      "keyStep": "Hurt? Tell a grown-up."
+    },
+    {
+      "id": "strange-dog",
+      "emoji": "🐕",
+      "title": "A dog you don't know",
+      "level": 1,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "A big dog you don't know walks up to you. What do you do?",
+      "choices": [
+        {
+          "text": "Stand still and calm, don't pet it, and tell a grown-up",
+          "safe": true,
+          "feedback": "Great! Staying calm and still is safest, and a grown-up can check if the dog is friendly."
+        },
+        {
+          "text": "Run away fast",
+          "safe": false,
+          "feedback": "Running can make a dog chase. Stand still and calm, then tell a grown-up."
+        },
+        {
+          "text": "Pet it right away",
+          "safe": false,
+          "feedback": "Always ask the dog's owner first, and only with a grown-up."
+        }
+      ],
+      "keyStep": "Stand still, stay calm, tell a grown-up."
+    },
+    {
+      "id": "found-medicine",
+      "emoji": "💊",
+      "title": "Pills on the floor",
+      "level": 1,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "You find some little pills on the floor. What do you do?",
+      "choices": [
+        {
+          "text": "Don't touch or taste them, and tell a grown-up right away",
+          "safe": true,
+          "feedback": "Right! Medicine can hurt you if it isn't yours. Grown-ups know what to do."
+        },
+        {
+          "text": "Taste one to see what it is",
+          "safe": false,
+          "feedback": "Never taste unknown things. They could make you very sick."
+        },
+        {
+          "text": "Put them in my pocket",
+          "safe": false,
+          "feedback": "Leave them and tell a grown-up so no one gets hurt."
+        }
+      ],
+      "keyStep": "Don't touch. Tell a grown-up."
+    },
+    {
+      "id": "scared-night",
+      "emoji": "🌙",
+      "title": "A scary dream",
+      "level": 1,
+      "bands": [
+        "4-7"
+      ],
+      "prompt": "You wake up in the night and you feel scared. What do you do?",
+      "choices": [
+        {
+          "text": "Take slow breaths, then go find a grown-up for a hug",
+          "safe": true,
+          "feedback": "Lovely! Slow breaths help your body feel calm, and hugs help too."
+        },
+        {
+          "text": "Hide under the covers forever",
+          "safe": false,
+          "feedback": "Hiding can make the scared feeling bigger. Breathe slowly and ask a grown-up for a hug."
+        }
+      ],
+      "keyStep": "Breathe slowly, then find a grown-up."
+    },
+    {
+      "id": "mean-words",
+      "emoji": "💬",
+      "title": "Mean words",
+      "level": 1,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "A kid says mean things to you at school. What do you do?",
+      "choices": [
+        {
+          "text": "Say \"Stop, that hurts my feelings,\" walk away, and tell a teacher",
+          "safe": true,
+          "feedback": "Strong choice! You can say stop, leave, and ask a trusted adult for help."
+        },
+        {
+          "text": "Say mean things back",
+          "safe": false,
+          "feedback": "That can make things worse. Walk away and tell a teacher."
+        },
+        {
+          "text": "Say nothing to anyone",
+          "safe": false,
+          "feedback": "Please tell a trusted adult. They want to help."
+        }
+      ],
+      "keyStep": "Say stop. Walk away. Tell a grown-up."
+    },
+    {
+      "id": "pool-alone",
+      "emoji": "🏊",
+      "title": "Pool with no grown-up",
+      "level": 2,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "You see a pool, and no grown-up is watching. What do you do?",
+      "choices": [
+        {
+          "text": "Stay out of the water and ask a grown-up to watch me",
+          "safe": true,
+          "feedback": "Yes! Water is only safe with a grown-up watching."
+        },
+        {
+          "text": "Jump in, I can swim",
+          "safe": false,
+          "feedback": "Even good swimmers need a grown-up watching. Stay out until one comes."
+        },
+        {
+          "text": "Go in just up to my knees",
+          "safe": false,
+          "feedback": "It's not safe without a grown-up. Wait for one."
+        }
+      ],
+      "keyStep": "No water without a grown-up watching."
+    },
+    {
+      "id": "bike-helmet",
+      "emoji": "🚲",
+      "title": "Bike ride",
+      "level": 2,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "Your friends want to ride bikes, but your helmet is at home. What do you do?",
+      "choices": [
+        {
+          "text": "Wait and go get my helmet before riding",
+          "safe": true,
+          "feedback": "Smart! A helmet protects your brain. No helmet, no ride."
+        },
+        {
+          "text": "Ride without it, just this once",
+          "safe": false,
+          "feedback": "One fall can hurt your head. Get your helmet first."
+        },
+        {
+          "text": "Borrow a helmet that is too big",
+          "safe": false,
+          "feedback": "A helmet has to fit snugly. Get yours."
+        }
+      ],
+      "keyStep": "No helmet, no ride."
+    },
+    {
+      "id": "car-ride-stranger",
+      "emoji": "🚗",
+      "title": "A pick-up you don't know",
+      "level": 2,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "A grown-up you don't know says, \"Your mom asked me to pick you up.\" What do you do?",
+      "choices": [
+        {
+          "text": "Say no, stay with my teacher or a trusted adult, and check with my family",
+          "safe": true,
+          "feedback": "Exactly right! Families use a secret family word. No word, no going."
+        },
+        {
+          "text": "Go with them, they said mom sent them",
+          "safe": false,
+          "feedback": "Never go with someone unless your family told you. Ask a trusted adult."
+        },
+        {
+          "text": "Ask where we are going and then go",
+          "safe": false,
+          "feedback": "No, don't go. Tell your teacher or a trusted adult."
+        }
+      ],
+      "keyStep": "No word, no going. Ask a trusted adult."
+    },
+    {
+      "id": "smoke-kitchen",
+      "emoji": "🍞",
+      "title": "Smoke in the kitchen",
+      "level": 2,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "You smell smoke coming from the toaster. What do you do?",
+      "choices": [
+        {
+          "text": "Stay away and call a grown-up right away",
+          "safe": true,
+          "feedback": "Great! Smoke can mean danger. Keep back and get a grown-up."
+        },
+        {
+          "text": "Try to fix it myself",
+          "safe": false,
+          "feedback": "Fire and hot things are grown-up jobs. Stay back and call one."
+        },
+        {
+          "text": "Pour water on it",
+          "safe": false,
+          "feedback": "Water and electricity are dangerous together. Get a grown-up."
+        }
+      ],
+      "keyStep": "Stay back. Call a grown-up."
+    },
+    {
+      "id": "friend-dare",
+      "emoji": "🧗",
+      "title": "A dangerous dare",
+      "level": 2,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "A friend dares you to climb onto a high roof. What do you do?",
+      "choices": [
+        {
+          "text": "Say \"No, that's not safe\" and walk away",
+          "safe": true,
+          "feedback": "Brave! Saying no to a dare takes real courage. Good friends respect it."
+        },
+        {
+          "text": "Do it so they don't laugh",
+          "safe": false,
+          "feedback": "Getting hurt is worse than being laughed at. It's okay to say no."
+        },
+        {
+          "text": "Do it, but only a little",
+          "safe": false,
+          "feedback": "A little can still be dangerous. Just say no."
+        }
+      ],
+      "keyStep": "It's okay to say no to unsafe dares."
+    },
+    {
+      "id": "found-wallet",
+      "emoji": "👛",
+      "title": "A lost wallet",
+      "level": 2,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "You find a wallet on the ground. What do you do?",
+      "choices": [
+        {
+          "text": "Give it to a grown-up or the lost and found",
+          "safe": true,
+          "feedback": "That's honest and kind! Someone is probably looking for it."
+        },
+        {
+          "text": "Keep the money",
+          "safe": false,
+          "feedback": "That wallet belongs to someone. Give it to a grown-up."
+        },
+        {
+          "text": "Leave it there",
+          "safe": false,
+          "feedback": "Someone could lose it. Give it to a grown-up or the lost and found."
+        }
+      ],
+      "keyStep": "Found something? Hand it to a grown-up."
+    },
+    {
+      "id": "bleeding-cut",
+      "emoji": "🩹",
+      "title": "A bleeding cut",
+      "level": 2,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "You cut your finger and it is bleeding. What do you do?",
+      "choices": [
+        {
+          "text": "Press a clean cloth on it and tell a grown-up",
+          "safe": true,
+          "feedback": "Yes! Pressing helps stop bleeding, and a grown-up can help."
+        },
+        {
+          "text": "Wipe it on my clothes",
+          "safe": false,
+          "feedback": "Use a clean cloth, and ask a grown-up to help."
+        },
+        {
+          "text": "Wait and see",
+          "safe": false,
+          "feedback": "Tell a grown-up right away so they can help."
+        }
+      ],
+      "keyStep": "Press with a clean cloth. Tell a grown-up."
+    },
+    {
+      "id": "online-friend",
+      "emoji": "🎮",
+      "title": "A game friend wants to chat privately",
+      "level": 3,
+      "bands": [
+        "8-12"
+      ],
+      "prompt": "Someone in your online game says, \"Let's chat in private, and I'll send you a gift. Don't tell your parents.\" What do you do?",
+      "choices": [
+        {
+          "text": "Say no, stop talking to them, and tell a trusted adult",
+          "safe": true,
+          "feedback": "Perfect. Anyone who says \"don't tell your parents\" is a warning sign. Telling an adult keeps everyone safe."
+        },
+        {
+          "text": "Chat privately, just to see",
+          "safe": false,
+          "feedback": "Private chats with people you don't know aren't safe. Tell an adult."
+        },
+        {
+          "text": "Tell them my first name to be polite",
+          "safe": false,
+          "feedback": "Don't share anything about yourself. Stop and tell an adult."
+        }
+      ],
+      "keyStep": "Warning sign: \"don't tell your parents.\" Stop and tell."
+    },
+    {
+      "id": "popup-prize",
+      "emoji": "🎁",
+      "title": "You won a prize!",
+      "level": 3,
+      "bands": [
+        "8-12"
+      ],
+      "prompt": "A pop-up says, \"You won a prize! Enter your parent's card number.\" What do you do?",
+      "choices": [
+        {
+          "text": "Close it without clicking and tell a grown-up",
+          "safe": true,
+          "feedback": "Smart! Pop-ups like this are tricks. Real prizes don't ask for card numbers."
+        },
+        {
+          "text": "Ask a parent for the card number",
+          "safe": false,
+          "feedback": "Don't. It's a trick to take money. Close it and tell a grown-up."
+        },
+        {
+          "text": "Click to see the prize",
+          "safe": false,
+          "feedback": "Clicking can cause problems. Close it and tell a grown-up."
+        }
+      ],
+      "keyStep": "Too good to be true? Close it and tell."
+    },
+    {
+      "id": "password-share",
+      "emoji": "🔑",
+      "title": "Sharing a password",
+      "level": 3,
+      "bands": [
+        "8-12"
+      ],
+      "prompt": "Your best friend asks for your game password. What do you do?",
+      "choices": [
+        {
+          "text": "Say no kindly. Only my parents can know my passwords",
+          "safe": true,
+          "feedback": "Right! Real friends understand. A password is like a house key."
+        },
+        {
+          "text": "Share it, we're best friends",
+          "safe": false,
+          "feedback": "Friends can change things by accident or be tricked. Keep it private."
+        },
+        {
+          "text": "Share half of it",
+          "safe": false,
+          "feedback": "Even half isn't safe. Keep it private."
+        }
+      ],
+      "keyStep": "Passwords are private. Only parents may know."
+    },
+    {
+      "id": "mean-message",
+      "emoji": "📱",
+      "title": "A mean group chat",
+      "level": 3,
+      "bands": [
+        "8-12"
+      ],
+      "prompt": "A group chat starts saying mean things about a classmate. What do you do?",
+      "choices": [
+        {
+          "text": "Don't join in, save the messages, and tell a trusted adult",
+          "safe": true,
+          "feedback": "Great! Being a kind bystander helps. Adults can help stop it."
+        },
+        {
+          "text": "Join in so they don't pick on me",
+          "safe": false,
+          "feedback": "Joining in hurts someone. Don't join, and tell an adult."
+        },
+        {
+          "text": "Leave and do nothing",
+          "safe": false,
+          "feedback": "Leaving is okay, but telling an adult can help the classmate too."
+        }
+      ],
+      "keyStep": "Don't join. Save it. Tell an adult."
+    },
+    {
+      "id": "home-alone-call",
+      "emoji": "☎️",
+      "title": "Someone needs help at home",
+      "level": 3,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "Grandma fell at home and can't get up. A grown-up isn't nearby. What do you do?",
+      "choices": [
+        {
+          "text": "Call the emergency number, say the address, and stay on the line",
+          "safe": true,
+          "feedback": "Yes! Clear address, calm voice, and stay on the line until the helper says okay."
+        },
+        {
+          "text": "Try to lift her up",
+          "safe": false,
+          "feedback": "You could both get hurt. Call for help instead."
+        },
+        {
+          "text": "Wait to see if she gets up",
+          "safe": false,
+          "feedback": "Call right away. Helpers know what to do."
+        }
+      ],
+      "keyStep": "Call. Give the address. Stay on the line."
+    },
+    {
+      "id": "storm-shelter",
+      "emoji": "⛈️",
+      "title": "A big storm",
+      "level": 3,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "Thunder and lightning start while you're playing outside. What do you do?",
+      "choices": [
+        {
+          "text": "Go inside right away and stay away from windows",
+          "safe": true,
+          "feedback": "Right! Inside is safest. Stay away from windows and water until it's over."
+        },
+        {
+          "text": "Finish my game first",
+          "safe": false,
+          "feedback": "Lightning is dangerous. Go inside right away."
+        },
+        {
+          "text": "Shelter under a tall tree",
+          "safe": false,
+          "feedback": "Trees can attract lightning. Go inside a building."
+        }
+      ],
+      "keyStep": "Thunder? Go inside."
+    },
+    {
+      "id": "uncomfortable-person",
+      "emoji": "🚦",
+      "title": "A feeling that says \"not safe\"",
+      "level": 3,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "prompt": "Someone, even a person you know, makes you feel uncomfortable or unsafe. What do you do?",
+      "choices": [
+        {
+          "text": "Trust my feeling, move away, and tell a trusted adult. Keep telling until someone helps",
+          "safe": true,
+          "feedback": "You did the right thing. Your feelings are your safety alarm. It's never your fault."
+        },
+        {
+          "text": "Ignore the feeling to be polite",
+          "safe": false,
+          "feedback": "You never have to be polite when you feel unsafe. Trust your feeling."
+        },
+        {
+          "text": "Keep it to myself",
+          "safe": false,
+          "feedback": "Please tell a trusted adult. Keep telling until someone helps."
+        }
+      ],
+      "keyStep": "Trust your feeling. Move away. Tell, and keep telling."
     }
   ],
   "routines": [
@@ -96,48 +735,836 @@
       "emoji": "🧼",
       "title": "Washing hands",
       "seconds": 20,
-      "steps": ["Wet your hands", "Add soap", "Scrub palms and backs", "Between the fingers", "Under the nails", "Thumbs too!", "Rinse it all off", "Dry with a towel"],
-      "tip": "Scrub for as long as it takes to sing 'Happy Birthday' twice."
+      "steps": [
+        "Wet your hands",
+        "Add soap",
+        "Scrub palms and backs",
+        "Between the fingers",
+        "Under the nails",
+        "Thumbs too!",
+        "Rinse it all off",
+        "Dry with a towel"
+      ],
+      "tip": "Scrub for as long as it takes to sing 'Happy Birthday' twice.",
+      "level": 1,
+      "ordered": true,
+      "bands": [
+        "4-7",
+        "8-12"
+      ]
     },
     {
       "id": "teeth",
       "emoji": "🪥",
       "title": "Brushing teeth",
       "seconds": 120,
-      "steps": ["Pea-sized toothpaste", "Top left teeth", "Top right teeth", "Bottom left teeth", "Bottom right teeth", "Gently brush your tongue", "Spit (no need to rinse a lot)"],
-      "tip": "Brush for two minutes, twice a day. Little circles!"
+      "steps": [
+        "Pea-sized toothpaste",
+        "Top left teeth",
+        "Top right teeth",
+        "Bottom left teeth",
+        "Bottom right teeth",
+        "Gently brush your tongue",
+        "Spit (no need to rinse a lot)"
+      ],
+      "tip": "Brush for two minutes, twice a day. Little circles!",
+      "level": 1,
+      "ordered": true,
+      "bands": [
+        "4-7",
+        "8-12"
+      ]
     },
     {
       "id": "crossing",
       "emoji": "🚸",
       "title": "Crossing the street",
       "seconds": 0,
-      "steps": ["Hold a grown-up's hand", "Stop at the curb", "Look left", "Look right", "Look left again", "Listen for cars", "Walk, don't run, when it's clear", "Keep looking while you cross"],
-      "tip": "Use crosswalks and wait for the walking-person light."
+      "steps": [
+        "Hold a grown-up's hand",
+        "Stop at the curb",
+        "Look left",
+        "Look right",
+        "Look left again",
+        "Listen for cars",
+        "Walk, don't run, when it's clear",
+        "Keep looking while you cross"
+      ],
+      "tip": "Use crosswalks and wait for the walking-person light.",
+      "level": 2,
+      "ordered": true,
+      "bands": [
+        "4-7",
+        "8-12"
+      ]
     },
     {
       "id": "cooking",
       "emoji": "🍳",
       "title": "Kitchen safety",
       "seconds": 0,
-      "steps": ["Always cook with a grown-up", "Wash your hands first", "Stoves and ovens are grown-up jobs", "Point pot handles inward", "Knives are for grown-ups (or with help)", "Use oven mitts for hot things", "Wipe up spills so no one slips"],
-      "tip": "Ask before you touch anything hot or sharp."
+      "steps": [
+        "Always cook with a grown-up",
+        "Wash your hands first",
+        "Stoves and ovens are grown-up jobs",
+        "Point pot handles inward",
+        "Knives are for grown-ups (or with help)",
+        "Use oven mitts for hot things",
+        "Wipe up spills so no one slips"
+      ],
+      "tip": "Ask before you touch anything hot or sharp.",
+      "level": 2,
+      "ordered": false,
+      "bands": [
+        "4-7",
+        "8-12"
+      ]
+    },
+    {
+      "id": "bedtime",
+      "emoji": "🛏️",
+      "title": "Getting ready for bed",
+      "seconds": 0,
+      "level": 1,
+      "ordered": true,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "steps": [
+        "Put on pajamas",
+        "Brush your teeth",
+        "Go to the bathroom",
+        "Read a story",
+        "Lights out and snuggle in"
+      ],
+      "tip": "A calm routine helps your body know it's time to sleep."
+    },
+    {
+      "id": "school-bag",
+      "emoji": "🎒",
+      "title": "Packing my school bag",
+      "seconds": 0,
+      "level": 1,
+      "ordered": false,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "steps": [
+        "Check what you need today",
+        "Put in your books",
+        "Lunch box and snack",
+        "Water bottle",
+        "Zip it up and put it by the door"
+      ],
+      "tip": "Pack the night before so mornings are calm."
+    },
+    {
+      "id": "rain-day",
+      "emoji": "🌧️",
+      "title": "Getting ready for rain",
+      "seconds": 0,
+      "level": 1,
+      "ordered": true,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "steps": [
+        "Look out the window",
+        "Put on a raincoat",
+        "Pull on boots",
+        "Grab an umbrella",
+        "Splash in puddles carefully"
+      ],
+      "tip": "Dry clothes stay warm clothes."
+    },
+    {
+      "id": "scrape",
+      "emoji": "🩹",
+      "title": "Caring for a scrape",
+      "seconds": 0,
+      "level": 2,
+      "ordered": true,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "steps": [
+        "Stay calm and tell a grown-up",
+        "Wash your hands",
+        "Rinse the scrape with clean water",
+        "Pat it dry gently",
+        "Put on a bandage"
+      ],
+      "tip": "Small scrapes heal faster when they're clean."
+    },
+    {
+      "id": "bike",
+      "emoji": "🚲",
+      "title": "Bike safety check",
+      "seconds": 0,
+      "level": 2,
+      "ordered": true,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "steps": [
+        "Put on your helmet",
+        "Buckle the strap snugly",
+        "Check your brakes",
+        "Look around for cars",
+        "Ride on the path or park"
+      ],
+      "tip": "Helmet first, every ride."
+    },
+    {
+      "id": "water",
+      "emoji": "🏊",
+      "title": "Water safety rules",
+      "seconds": 0,
+      "level": 2,
+      "ordered": false,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "steps": [
+        "Never swim without a grown-up watching",
+        "Walk, don't run, by the pool",
+        "Use a life jacket on boats",
+        "Stay where you can touch the bottom",
+        "Get out right away if you hear thunder"
+      ],
+      "tip": "Water rules keep fun safe."
+    },
+    {
+      "id": "sandwich",
+      "emoji": "🥪",
+      "title": "Making a sandwich safely",
+      "seconds": 0,
+      "level": 2,
+      "ordered": true,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "steps": [
+        "Wash your hands",
+        "Get bread and fillings",
+        "Spread or stack the fillings",
+        "Close the sandwich",
+        "Wipe the counter and put things away"
+      ],
+      "tip": "Ask a grown-up to cut with a knife."
+    },
+    {
+      "id": "fire-plan",
+      "emoji": "🚪",
+      "title": "My fire escape plan",
+      "seconds": 0,
+      "level": 3,
+      "ordered": true,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "steps": [
+        "Hear the alarm",
+        "Get low under the smoke",
+        "Feel the door with the back of your hand",
+        "Go out the safest exit",
+        "Meet at the family meeting spot",
+        "Stay outside and call for help from there"
+      ],
+      "tip": "Practice your plan with your family twice a year."
+    },
+    {
+      "id": "phone-safe",
+      "emoji": "📞",
+      "title": "Answering the phone safely",
+      "seconds": 0,
+      "level": 3,
+      "ordered": false,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "steps": [
+        "Say \"hello\" politely",
+        "Ask who is calling",
+        "Don't say you are home alone",
+        "Don't give your address or names",
+        "Say \"My grown-up can't come to the phone\" and take a message"
+      ],
+      "tip": "You don't have to answer unknown numbers."
+    },
+    {
+      "id": "net-check",
+      "emoji": "💻",
+      "title": "My internet checkup",
+      "seconds": 0,
+      "level": 3,
+      "ordered": false,
+      "bands": [
+        "8-12"
+      ],
+      "steps": [
+        "Stop before you click",
+        "Ask: is this safe? Is it from someone I know?",
+        "Never share private info",
+        "Use strong passwords and keep them secret",
+        "Tell a trusted adult if anything feels weird"
+      ],
+      "tip": "When unsure, ask a grown-up."
     }
   ],
   "feelings": [
-    { "id": "happy", "emoji": "😊", "label": "Happy", "body": "My face smiles and my body feels light." },
-    { "id": "sad", "emoji": "😢", "label": "Sad", "body": "My eyes might get teary and my body feels heavy." },
-    { "id": "angry", "emoji": "😠", "label": "Angry", "body": "My face feels hot and my hands want to squeeze." },
-    { "id": "scared", "emoji": "😨", "label": "Scared", "body": "My heart beats fast and my tummy feels jumpy." },
-    { "id": "worried", "emoji": "😟", "label": "Worried", "body": "My thoughts go round and round." },
-    { "id": "excited", "emoji": "🤩", "label": "Excited", "body": "My body feels bouncy and full of energy." },
-    { "id": "calm", "emoji": "😌", "label": "Calm", "body": "My breathing is slow and my body is soft." },
-    { "id": "frustrated", "emoji": "😤", "label": "Frustrated", "body": "I want to give up and my shoulders feel tight." }
+    {
+      "id": "happy",
+      "emoji": "😊",
+      "label": "Happy",
+      "body": "My face smiles and my body feels light."
+    },
+    {
+      "id": "sad",
+      "emoji": "😢",
+      "label": "Sad",
+      "body": "My eyes might get teary and my body feels heavy."
+    },
+    {
+      "id": "angry",
+      "emoji": "😠",
+      "label": "Angry",
+      "body": "My face feels hot and my hands want to squeeze."
+    },
+    {
+      "id": "scared",
+      "emoji": "😨",
+      "label": "Scared",
+      "body": "My heart beats fast and my tummy feels jumpy."
+    },
+    {
+      "id": "worried",
+      "emoji": "😟",
+      "label": "Worried",
+      "body": "My thoughts go round and round."
+    },
+    {
+      "id": "excited",
+      "emoji": "🤩",
+      "label": "Excited",
+      "body": "My body feels bouncy and full of energy."
+    },
+    {
+      "id": "calm",
+      "emoji": "😌",
+      "label": "Calm",
+      "body": "My breathing is slow and my body is soft."
+    },
+    {
+      "id": "frustrated",
+      "emoji": "😤",
+      "label": "Frustrated",
+      "body": "I want to give up and my shoulders feel tight."
+    }
   ],
   "calmTools": [
-    { "id": "flower-breath", "emoji": "🌸", "title": "Flower and candle breathing", "steps": ["Smell the flower: breathe in slowly through your nose", "Blow out the candle: breathe out slowly through your mouth", "Do it 5 times"] },
-    { "id": "five-senses", "emoji": "🖐️", "title": "5-4-3-2-1", "steps": ["Find 5 things you can see", "4 things you can touch", "3 things you can hear", "2 things you can smell", "1 thing you can taste"] },
-    { "id": "turtle", "emoji": "🐢", "title": "Turtle shell", "steps": ["Stop", "Go into your shell: hug yourself and take 3 big breaths", "Come out and think of a calm way to solve it"] },
-    { "id": "squeeze", "emoji": "✊", "title": "Squeeze and let go", "steps": ["Squeeze your hands tight like lemons", "Count to 5", "Let go and feel them go soft", "Repeat with your shoulders and toes"] }
+    {
+      "id": "flower-breath",
+      "emoji": "🌸",
+      "title": "Flower and candle breathing",
+      "steps": [
+        "Smell the flower: breathe in slowly through your nose",
+        "Blow out the candle: breathe out slowly through your mouth",
+        "Do it 5 times"
+      ]
+    },
+    {
+      "id": "five-senses",
+      "emoji": "🖐️",
+      "title": "5-4-3-2-1",
+      "steps": [
+        "Find 5 things you can see",
+        "4 things you can touch",
+        "3 things you can hear",
+        "2 things you can smell",
+        "1 thing you can taste"
+      ]
+    },
+    {
+      "id": "turtle",
+      "emoji": "🐢",
+      "title": "Turtle shell",
+      "steps": [
+        "Stop",
+        "Go into your shell: hug yourself and take 3 big breaths",
+        "Come out and think of a calm way to solve it"
+      ]
+    },
+    {
+      "id": "squeeze",
+      "emoji": "✊",
+      "title": "Squeeze and let go",
+      "steps": [
+        "Squeeze your hands tight like lemons",
+        "Count to 5",
+        "Let go and feel them go soft",
+        "Repeat with your shoulders and toes"
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "safe-or-not",
+      "emoji": "👍",
+      "title": "Safe or Not Safe?",
+      "level": 1,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "question": "Is this safe or not safe?",
+      "buckets": [
+        {
+          "id": "a",
+          "label": "Safe",
+          "emoji": "👍"
+        },
+        {
+          "id": "b",
+          "label": "Not safe",
+          "emoji": "🚫"
+        }
+      ],
+      "items": [
+        {
+          "text": "Holding hands to cross the street",
+          "emoji": "🚸",
+          "bucket": "a"
+        },
+        {
+          "text": "Wearing a helmet on a bike",
+          "emoji": "🚲",
+          "bucket": "a"
+        },
+        {
+          "text": "Washing hands before eating",
+          "emoji": "🧼",
+          "bucket": "a"
+        },
+        {
+          "text": "Telling a grown-up when you are lost",
+          "emoji": "🗣️",
+          "bucket": "a"
+        },
+        {
+          "text": "Buckling your seat belt",
+          "emoji": "🚗",
+          "bucket": "a"
+        },
+        {
+          "text": "Touching a hot stove",
+          "emoji": "🔥",
+          "bucket": "b"
+        },
+        {
+          "text": "Running into the road",
+          "emoji": "🏃",
+          "bucket": "b"
+        },
+        {
+          "text": "Going with a stranger",
+          "emoji": "🚷",
+          "bucket": "b"
+        },
+        {
+          "text": "Playing with matches",
+          "emoji": "🧨",
+          "bucket": "b"
+        },
+        {
+          "text": "Tasting unknown pills",
+          "emoji": "💊",
+          "bucket": "b"
+        }
+      ]
+    },
+    {
+      "id": "healthy-choices",
+      "emoji": "🥦",
+      "title": "Every Day or Sometimes?",
+      "level": 1,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "question": "Is this an every-day food or a sometimes treat?",
+      "buckets": [
+        {
+          "id": "a",
+          "label": "Every day",
+          "emoji": "🥦"
+        },
+        {
+          "id": "b",
+          "label": "Sometimes",
+          "emoji": "🍬"
+        }
+      ],
+      "items": [
+        {
+          "text": "Apple",
+          "emoji": "🍎",
+          "bucket": "a"
+        },
+        {
+          "text": "Carrots",
+          "emoji": "🥕",
+          "bucket": "a"
+        },
+        {
+          "text": "Water",
+          "emoji": "💧",
+          "bucket": "a"
+        },
+        {
+          "text": "Milk or yogurt",
+          "emoji": "🥛",
+          "bucket": "a"
+        },
+        {
+          "text": "Whole-grain bread",
+          "emoji": "🍞",
+          "bucket": "a"
+        },
+        {
+          "text": "Candy",
+          "emoji": "🍬",
+          "bucket": "b"
+        },
+        {
+          "text": "Soda",
+          "emoji": "🥤",
+          "bucket": "b"
+        },
+        {
+          "text": "Cake",
+          "emoji": "🍰",
+          "bucket": "b"
+        },
+        {
+          "text": "Chips",
+          "emoji": "🍟",
+          "bucket": "b"
+        },
+        {
+          "text": "Ice cream",
+          "emoji": "🍦",
+          "bucket": "b"
+        }
+      ]
+    },
+    {
+      "id": "kind-or-unkind",
+      "emoji": "💛",
+      "title": "Kind or Unkind?",
+      "level": 2,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "question": "Is this kind or unkind?",
+      "buckets": [
+        {
+          "id": "a",
+          "label": "Kind",
+          "emoji": "💛"
+        },
+        {
+          "id": "b",
+          "label": "Unkind",
+          "emoji": "💔"
+        }
+      ],
+      "items": [
+        {
+          "text": "Sharing your toys",
+          "emoji": "🧸",
+          "bucket": "a"
+        },
+        {
+          "text": "Helping a friend up",
+          "emoji": "🤝",
+          "bucket": "a"
+        },
+        {
+          "text": "Saying thank you",
+          "emoji": "🙏",
+          "bucket": "a"
+        },
+        {
+          "text": "Listening to a friend",
+          "emoji": "👂",
+          "bucket": "a"
+        },
+        {
+          "text": "Inviting someone to play",
+          "emoji": "🎈",
+          "bucket": "a"
+        },
+        {
+          "text": "Calling names",
+          "emoji": "😠",
+          "bucket": "b"
+        },
+        {
+          "text": "Laughing when someone falls",
+          "emoji": "😆",
+          "bucket": "b"
+        },
+        {
+          "text": "Leaving someone out",
+          "emoji": "🚪",
+          "bucket": "b"
+        },
+        {
+          "text": "Pushing in line",
+          "emoji": "🏃",
+          "bucket": "b"
+        },
+        {
+          "text": "Taking things without asking",
+          "emoji": "✋",
+          "bucket": "b"
+        }
+      ]
+    },
+    {
+      "id": "emergency-or-not",
+      "emoji": "🚨",
+      "title": "Emergency or Not?",
+      "level": 2,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "question": "Should you call the emergency number?",
+      "buckets": [
+        {
+          "id": "a",
+          "label": "Emergency",
+          "emoji": "🚨"
+        },
+        {
+          "id": "b",
+          "label": "Not an emergency",
+          "emoji": "🙂"
+        }
+      ],
+      "items": [
+        {
+          "text": "A fire at home",
+          "emoji": "🔥",
+          "bucket": "a"
+        },
+        {
+          "text": "Someone is hurt badly and won't wake up",
+          "emoji": "🤕",
+          "bucket": "a"
+        },
+        {
+          "text": "Someone is breaking in",
+          "emoji": "🚪",
+          "bucket": "a"
+        },
+        {
+          "text": "Smoke fills the house",
+          "emoji": "💨",
+          "bucket": "a"
+        },
+        {
+          "text": "A person can't breathe",
+          "emoji": "😮",
+          "bucket": "a"
+        },
+        {
+          "text": "Losing a sock",
+          "emoji": "🧦",
+          "bucket": "b"
+        },
+        {
+          "text": "Feeling bored",
+          "emoji": "🥱",
+          "bucket": "b"
+        },
+        {
+          "text": "Spilled juice",
+          "emoji": "🧃",
+          "bucket": "b"
+        },
+        {
+          "text": "A stubbed toe, but you are okay",
+          "emoji": "🦶",
+          "bucket": "b"
+        },
+        {
+          "text": "Wanting to ask the operator a question",
+          "emoji": "❓",
+          "bucket": "b"
+        }
+      ]
+    },
+    {
+      "id": "needs-wants",
+      "emoji": "🏠",
+      "title": "Needs or Wants?",
+      "level": 3,
+      "bands": [
+        "4-7",
+        "8-12"
+      ],
+      "question": "Is this a need or a want?",
+      "buckets": [
+        {
+          "id": "a",
+          "label": "Need",
+          "emoji": "🏠"
+        },
+        {
+          "id": "b",
+          "label": "Want",
+          "emoji": "🧸"
+        }
+      ],
+      "items": [
+        {
+          "text": "Healthy food",
+          "emoji": "🥗",
+          "bucket": "a"
+        },
+        {
+          "text": "Clean water",
+          "emoji": "💧",
+          "bucket": "a"
+        },
+        {
+          "text": "A safe home",
+          "emoji": "🏠",
+          "bucket": "a"
+        },
+        {
+          "text": "A warm coat in winter",
+          "emoji": "🧥",
+          "bucket": "a"
+        },
+        {
+          "text": "A visit to the doctor when sick",
+          "emoji": "🩺",
+          "bucket": "a"
+        },
+        {
+          "text": "A new toy",
+          "emoji": "🧸",
+          "bucket": "b"
+        },
+        {
+          "text": "A video game",
+          "emoji": "🎮",
+          "bucket": "b"
+        },
+        {
+          "text": "Candy",
+          "emoji": "🍬",
+          "bucket": "b"
+        },
+        {
+          "text": "A fancy backpack",
+          "emoji": "🎒",
+          "bucket": "b"
+        },
+        {
+          "text": "A second dessert",
+          "emoji": "🍰",
+          "bucket": "b"
+        }
+      ]
+    },
+    {
+      "id": "private-or-share",
+      "emoji": "🔒",
+      "title": "Private or OK to Share?",
+      "level": 3,
+      "bands": [
+        "8-12"
+      ],
+      "question": "Is this private, or OK to share online?",
+      "buckets": [
+        {
+          "id": "a",
+          "label": "Keep private",
+          "emoji": "🔒"
+        },
+        {
+          "id": "b",
+          "label": "OK to share",
+          "emoji": "😊"
+        }
+      ],
+      "items": [
+        {
+          "text": "My home address",
+          "emoji": "🏠",
+          "bucket": "a"
+        },
+        {
+          "text": "My password",
+          "emoji": "🔑",
+          "bucket": "a"
+        },
+        {
+          "text": "My phone number",
+          "emoji": "📱",
+          "bucket": "a"
+        },
+        {
+          "text": "My school name",
+          "emoji": "🏫",
+          "bucket": "a"
+        },
+        {
+          "text": "A photo of my face",
+          "emoji": "📷",
+          "bucket": "a"
+        },
+        {
+          "text": "My favorite color",
+          "emoji": "🎨",
+          "bucket": "b"
+        },
+        {
+          "text": "A joke I like",
+          "emoji": "😂",
+          "bucket": "b"
+        },
+        {
+          "text": "My favorite animal",
+          "emoji": "🐘",
+          "bucket": "b"
+        },
+        {
+          "text": "A fact I learned",
+          "emoji": "💡",
+          "bucket": "b"
+        },
+        {
+          "text": "A drawing, without my name",
+          "emoji": "🖼️",
+          "bucket": "b"
+        }
+      ]
+    }
   ]
 }

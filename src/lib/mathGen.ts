@@ -9,7 +9,8 @@ export type Visual =
   | { kind: 'blocks'; numbers: number[] }
   | { kind: 'groups'; groups: number; each: number }
   | { kind: 'numberline'; start: number; hop: number; max: number }
-  | { kind: 'pizza'; slices: number; colored: number };
+  | { kind: 'pizza'; slices: number; colored: number }
+  | { kind: 'none' };
 
 export interface MathProblem {
   skill: MathSkill;
@@ -25,7 +26,8 @@ export const MAX_LEVEL = 5;
 type Rand = () => number;
 const int = (r: Rand, lo: number, hi: number) => lo + Math.floor(r() * (hi - lo + 1));
 
-export function makeProblem(skill: MathSkill, level: number, nChoices: number, r: Rand = Math.random): MathProblem {
+/** `cap` limits the biggest number shown (ages 4–7 never see numbers over 100). */
+export function makeProblem(skill: MathSkill, level: number, nChoices: number, r: Rand = Math.random, cap = Infinity): MathProblem {
   const L = Math.max(1, Math.min(MAX_LEVEL, level));
   switch (skill) {
     case 'counting': {
@@ -56,6 +58,42 @@ export function makeProblem(skill: MathSkill, level: number, nChoices: number, r
       const b = int(r, 1, max);
       const q = int(r, 1, max);
       return numeric(skill, L, `${b * q} ÷ ${b} = ?`, q, nChoices, r, { kind: 'groups', groups: b, each: q });
+    }
+    case 'comparing': {
+      const max = Math.min(cap, [10, 20, 100, 1000, 10000][L - 1]);
+      const a = int(r, 0, max);
+      let b = int(r, 0, max);
+      if (b === a) b = a === max ? a - 1 : a + 1;
+      // From level 2 on, sometimes ask for the smaller number.
+      const smaller = L >= 2 && r() < 0.5;
+      const answer = String(smaller ? Math.min(a, b) : Math.max(a, b));
+      return {
+        skill,
+        level: L,
+        prompt: `Which number is ${smaller ? 'smaller' : 'bigger'}?`,
+        answer,
+        choices: shuffle([String(a), String(b)], r),
+        visual: max <= 20 ? { kind: 'blocks', numbers: [a, b] } : { kind: 'none' },
+      };
+    }
+    case 'missing': {
+      const max = [5, 10, 20, 50, 100][L - 1];
+      const total = int(r, 2, max);
+      const part = int(r, 1, total - 1);
+      // Levels 4 and 5 also hide a number inside a subtraction.
+      const sub = L >= 4 && r() < 0.5;
+      const prompt = sub ? `${total} − ? = ${total - part}` : `${total - part} + ? = ${total}`;
+      return numeric(skill, L, prompt, part, nChoices, r, L <= 2 ? { kind: 'blocks', numbers: [total] } : { kind: 'none' });
+    }
+    case 'patterns': {
+      const steps = [[1], [2], [5, 10], [3, 4, 6], [3, 4, 6, 7]][L - 1];
+      const step = steps[int(r, 0, steps.length - 1)];
+      const start = int(r, 1, 10);
+      // Level 5 also has doubling patterns: 2, 4, 8, ?
+      const doubling = L === 5 && r() < 0.35;
+      const seq = Array.from({ length: 5 }, (_, i) => (doubling ? Math.max(1, start % 4 || 1) * 2 ** i : start + step * i));
+      const answer = seq[4];
+      return numeric(skill, L, `What comes next? ${seq.slice(0, 4).join(', ')}, ?`, answer, nChoices, r, { kind: 'none' });
     }
     case 'fractions': {
       const dens = [[2], [2, 4], [2, 3, 4], [3, 4, 6], [4, 6, 8]][L - 1];

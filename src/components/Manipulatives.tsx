@@ -14,6 +14,8 @@ export function Manipulative({ visual, width = 320 }: { visual: Visual; width?: 
       return <Groups groups={visual.groups} each={visual.each} width={width} />;
     case 'numberline':
       return <NumberLine start={visual.start} hop={visual.hop} max={visual.max} width={width} />;
+    case 'none':
+      return null;
     case 'pizza':
       return <Pizza slices={visual.slices} colored={visual.colored} size={Math.min(width, 220)} />;
   }

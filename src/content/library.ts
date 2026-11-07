@@ -42,6 +42,8 @@ export interface Scenario {
   emoji: string;
   title: string;
   bands: AgeBand[];
+  /** 1 = first steps, 2 = building skills, 3 = real-world challenges. */
+  level: number;
   prompt: string;
   choices: { text: string; safe: boolean; feedback: string }[];
   keyStep: string;
@@ -52,8 +54,23 @@ export interface Routine {
   emoji: string;
   title: string;
   seconds: number;
+  level: number;
+  bands: AgeBand[];
+  /** True when the steps have one right order (used by the Put It In Order game). */
+  ordered: boolean;
   steps: string[];
   tip: string;
+}
+
+export interface SortGame {
+  id: string;
+  emoji: string;
+  title: string;
+  level: number;
+  bands: AgeBand[];
+  question: string;
+  buckets: { id: 'a' | 'b'; label: string; emoji: string }[];
+  items: { text: string; emoji: string; bucket: 'a' | 'b' }[];
 }
 
 export interface Feeling {
@@ -80,6 +97,7 @@ export const cowrite = storiesJson.cowrite as {
 };
 export const scenarios = lifeJson.scenarios as Scenario[];
 export const routines = lifeJson.routines as Routine[];
+export const sortGames = lifeJson.games as SortGame[];
 export const feelings = lifeJson.feelings as Feeling[];
 export const calmTools = lifeJson.calmTools as CalmTool[];
 
