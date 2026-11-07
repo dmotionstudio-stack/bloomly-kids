@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "Bloomly Kids",
+    "slug": "bloomly-kids",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bloomly.kids",
+      "infoPlist": {}
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.bloomly.kids"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Bloom listens when you hold the talk button.",
+          "speechRecognitionPermission": "Bloom turns your words into text so it can answer you."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Pick a worksheet photo for Homework Helper.",
+          "cameraPermission": "Snap a photo of your worksheet for Homework Helper."
+        }
+      ]
+    ],
+    "scheme": "bloomlykids"
+  }
+}
