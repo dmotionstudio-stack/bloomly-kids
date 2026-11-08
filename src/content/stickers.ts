@@ -20,11 +20,7 @@ export type StickerId =
   | 'practice-call'
   | 'know-my-info'
   | 'clean-hands'
-  | 'calm-breath'
-  | 'life-level-2'
-  | 'life-level-3'
-  | 'game-sorter'
-  | 'order-master';
+  | 'calm-breath';
 
 export interface Sticker {
   id: StickerId;
@@ -51,10 +47,6 @@ export const STICKERS: Sticker[] = [
   { id: 'know-my-info', emoji: '🏠', name: 'I Know My Info', how: 'Win the “Know my info” game' },
   { id: 'clean-hands', emoji: '🧼', name: 'Healthy Habits', how: 'Finish a healthy habit' },
   { id: 'calm-breath', emoji: '🌸', name: 'Calm Breather', how: 'Try a calm-down tool' },
-  { id: 'life-level-2', emoji: '🌿', name: 'Safety Sprout', how: 'Open Level 2 in Life Skills' },
-  { id: 'life-level-3', emoji: '🌳', name: 'Safety Tree', how: 'Open Level 3 in Life Skills' },
-  { id: 'game-sorter', emoji: '🧩', name: 'Sorting Star', how: 'Finish a sorting game' },
-  { id: 'order-master', emoji: '🔢', name: 'Step Master', how: 'Put a routine in the right order' },
 ];
 
 export const stickerById = (id: StickerId) => STICKERS.find((s) => s.id === id)!;

@@ -23,8 +23,6 @@ export interface ParentSettings {
   /** A specific device voice the parent chose, or null to use the most natural one for the style. */
   voiceId: string | null;
   /** Use the studio (cloud) voice when a parent account is signed in. */
-  /** Open every Life Skills level right away (parents only). */
-  lifeUnlockAll: boolean;
   studioVoiceOn: boolean;
   /** A specific studio voice, or null for the default for the girl/boy choice. */
   studioVoiceId: string | null;
@@ -71,8 +69,6 @@ export interface Progress {
   /** Sticker book: when each sticker was earned. Never taken away. */
   stickers: Partial<Record<StickerId, string>>;
   mathTries: number;
-  /** Life Skills path: ids of finished scenarios, habits and games. */
-  lifeDone: string[];
 }
 
 export interface FlaggedMoment {
@@ -132,7 +128,6 @@ export function initialState(): AppState {
       voiceOn: true,
       voiceStyle: guide.voice.defaultStyle,
       voiceId: null,
-      lifeUnlockAll: false,
       studioVoiceOn: true,
       studioVoiceId: null,
     },
@@ -152,7 +147,6 @@ export function initialState(): AppState {
       creations: 0,
       stickers: {},
       mathTries: 0,
-      lifeDone: [],
     },
     flags: [],
     gallery: [],
