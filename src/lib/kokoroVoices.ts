@@ -16,6 +16,7 @@ export const KOKORO_VOICES: KokoroVoice[] = [
   { id: 'af_heart', label: 'Heart', gender: 'girl', accent: 'US', grade: 'A' },
   { id: 'af_bella', label: 'Bella', gender: 'girl', accent: 'US', grade: 'A-' },
   { id: 'af_nicole', label: 'Nicole', gender: 'girl', accent: 'US', grade: 'B-' },
+  { id: 'af_sarah', label: 'Sarah', gender: 'girl', accent: 'US', grade: 'C+' },
   { id: 'bf_emma', label: 'Emma', gender: 'girl', accent: 'UK', grade: 'B-' },
   { id: 'am_michael', label: 'Michael', gender: 'boy', accent: 'US', grade: 'C+' },
   { id: 'am_fenrir', label: 'Fenrir', gender: 'boy', accent: 'US', grade: 'C+' },
@@ -37,6 +38,9 @@ export const YOUNGER_LEVELS = [
 export function youngerPitch(level: number | undefined): number {
   return YOUNGER_LEVELS.find((l) => l.level === level)?.pitch ?? 1;
 }
+
+/** The voices in the phone build's US English model (react-native-executorch). */
+export const NATIVE_KOKORO_VOICES = ['af_heart', 'af_sarah', 'am_michael'];
 
 export const MODEL_REPO = 'onnx-community/Kokoro-82M-v1.0-ONNX';
 export const LOCAL_MODEL_BASE = '/kokoro-model/';

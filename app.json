@@ -43,7 +43,21 @@
         }
       ],
       "expo-font",
-      "expo-audio"
+      "expo-audio",
+      "react-native-blob-util",
+      "react-native-audio-api",
+      "@kesha-antonov/react-native-background-downloader",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          },
+          "ios": {
+            "deploymentTarget": "17.0"
+          }
+        }
+      ]
     ],
     "scheme": "bloomlykids"
   }

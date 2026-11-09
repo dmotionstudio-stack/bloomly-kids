@@ -9,7 +9,7 @@ import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { guide, type VoiceStyle } from '../character/persona';
 import { DEFAULT_CLOUD_VOICE } from './azureVoice';
-import { kokoroReady, kokoroSupported, loadKokoro, speakKokoro, stopKokoro } from './kokoroWeb';
+import { humanReady, humanSupported, loadHuman, speakHuman, stopHuman } from './human';
 import { DEFAULT_KOKORO_VOICE, youngerPitch } from './kokoroVoices';
 import { cloudVoiceAvailable, speakStudio, stopCloudVoice } from './cloudVoice';
 import { pickVoice, rankVoices, type RankedVoice, type SystemVoice } from './voicePick';
@@ -101,7 +101,7 @@ export function voiceSettings(style: VoiceStyle, band: AgeBand, bedtime = false,
 export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null; studioVoice?: string | null; humanVoice?: string | null; pitchLevel?: number }): void {
   Speech.stop();
   stopCloudVoice();
-  stopKokoro();
+  stopHuman();
   const wanted = o.studioVoice !== undefined ? o.studioVoice : studio;
   if (wanted) {
     const style = o.style ?? currentStyle;
@@ -119,16 +119,16 @@ export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle; voic
 /** The Kokoro human voice when it is chosen and ready; otherwise the device voice (and Kokoro starts loading). */
 function humanOrDevice(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null; humanVoice?: string | null; pitchLevel?: number }): void {
   const wanted = o.humanVoice !== undefined ? o.humanVoice : human;
-  if (wanted && kokoroSupported) {
+  if (wanted && humanSupported) {
     const style = o.style ?? currentStyle;
     const id = wanted === 'auto' ? DEFAULT_KOKORO_VOICE[style] : wanted;
-    if (kokoroReady()) {
+    if (humanReady()) {
       const speed = (o.bedtime ? 0.85 : 1) * (o.band === '4-7' ? 0.92 : 1);
-      speakKokoro(text, id, speed, o.onDone, youngerPitch(o.pitchLevel ?? younger)).catch(() => deviceSpeak(text, o));
+      speakHuman(text, id, speed, o.onDone, youngerPitch(o.pitchLevel ?? younger), o.onBoundary).catch(() => deviceSpeak(text, o));
       return;
     }
     // Not downloaded yet: speak now with the device voice and get the model ready for next time.
-    loadKokoro().catch(() => {});
+    loadHuman().catch(() => {});
   }
   deviceSpeak(text, o);
 }
@@ -156,7 +156,7 @@ function deviceSpeak(text: string, o: SpeakOptions & { style?: VoiceStyle; voice
 export function stopSpeaking(): void {
   Speech.stop();
   stopCloudVoice();
-  stopKokoro();
+  stopHuman();
 }
 
 /** Rate used for the read-along timer fallback, in words per minute. */

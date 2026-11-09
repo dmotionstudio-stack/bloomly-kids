@@ -10,7 +10,7 @@ const path = require('path');
 
 const REPO = 'onnx-community/Kokoro-82M-v1.0-ONNX';
 // Keep in sync with MODEL_FILES in src/lib/kokoroVoices.ts (a unit test checks this).
-const VOICES = ['af_heart', 'af_bella', 'af_nicole', 'bf_emma', 'am_michael', 'am_fenrir', 'am_puck', 'bm_george'];
+const VOICES = ['af_heart', 'af_bella', 'af_nicole', 'af_sarah', 'bf_emma', 'am_michael', 'am_fenrir', 'am_puck', 'bm_george'];
 const FILES = ['config.json', 'tokenizer.json', 'tokenizer_config.json', 'onnx/model_quantized.onnx', ...VOICES.map((v) => `voices/${v}.bin`)];
 
 async function run() {

@@ -120,6 +120,31 @@ supabase secrets set AI_API_URL=... AI_API_KEY=... AI_MODEL=...
 
 Then set the two `EXPO_PUBLIC_` variables. Parents create an account at consent time or in Grown-ups → Settings. While a parent is signed in, the AI requests go through `kid-chat`, and progress summaries and flagged moments sync.
 
+## Phone build (human voice on iOS and Android)
+
+On phones the human voice runs on the device with [react-native-executorch](https://www.npmjs.com/package/react-native-executorch) (Kokoro, MIT) and plays through react-native-audio-api. It is offline and private once the model is downloaded, and it reports when each word is spoken, so Story Time highlights words exactly. **It is written and builds, but has never been run on a real phone or emulator.**
+
+What it needs:
+- **A development build.** Expo Go cannot run it (it has custom native code). In Expo Go the app still works and uses the device voice.
+- iOS 17+ or Android 13+ (the app config already sets iOS 17.0 and Android minSdk 26), and the New Architecture (the default in Expo SDK 58).
+- The library's native files, which npm skipped on install. Approve and fetch them once (only the text-to-speech parts are downloaded, set in `package.json`):
+
+```bash
+npm install-scripts approve react-native-executorch
+npm install
+```
+
+Then build and run a development build, either locally (needs Xcode on a Mac, or Android Studio) or in the cloud with EAS (needs an Expo account, which has not been created):
+
+```bash
+npx expo prebuild
+npx expo run:android
+npx expo run:ios
+npx expo start --dev-client
+```
+
+In Settings → Bloom's voice, turn on **Human voice**. The first time it downloads the model (a few hundred MB, use Wi-Fi). The phone engine has three voices (Heart, Sarah and Michael) and supports the same "Younger sound" setting. Metro picks `kokoroNative.native.ts` on phones and a stub on the web, so the web build never loads the native libraries.
+
 ## Open TODOs before launch
 
 Search the code for `TODO(` to find each one in place.
@@ -139,7 +164,7 @@ Search the code for `TODO(` to find each one in place.
   - Adapt `moderate()` in `kid-chat` to the chosen moderation API.
   - Add per-parent rate limiting.
 - [ ] **Studio voice (Azure).** Create an Azure AI Speech resource (about $15 per million characters, with a free monthly allowance; check Azure's pricing page), set the two secrets and deploy `speak`. Then a signed-in parent can switch the studio voice on in Settings (young voice Ana, Maisie, and natural adult voices). Notes: the audio has no word timings, so Story Time highlighting uses its estimated timer with the studio voice (word-exact highlighting needs Azure's streaming SDK); only Bloom's reply text is sent to Azure, never the child's words; add per-parent rate limiting and consider caching audio for fixed text such as stories and greetings.
-- [ ] **Human voice (Kokoro, web prototype, untested).** `src/lib/kokoroWeb.ts` can run the open Kokoro-82M voice in the browser (Settings → Bloom's voice → Human voice, off by default). The model download was confirmed to complete in a browser on 2026-11-08 (reported by the product owner); how it sounds is still being judged, and the automated checks have not run it. The library and runtime are pinned npm packages copied into `public/` by `scripts/copy-voice-assets.js` (no CDN, no Metro bundling: bundling onnxruntime breaks the Metro build), and only the model weights come from Hugging Face. The model weights can be self-hosted too: run `npm run fetch:voice-model` (about 95 MB, gitignored) to copy them into `public/kokoro-model`, and the app uses those first and falls back to Hugging Face if they are missing. Still to do before relying on it: listen to every voice, and add a phone runtime. Phones need a different runtime (react-native-executorch or onnxruntime-react-native in a development build). Kokoro has no child voices.
+- [ ] **Human voice (Kokoro, web prototype, untested).** `src/lib/kokoroWeb.ts` can run the open Kokoro-82M voice in the browser (Settings → Bloom's voice → Human voice, off by default). The model download was confirmed to complete in a browser on 2026-11-08 (reported by the product owner); how it sounds is still being judged, and the automated checks have not run it. The library and runtime are pinned npm packages copied into `public/` by `scripts/copy-voice-assets.js` (no CDN, no Metro bundling: bundling onnxruntime breaks the Metro build), and only the model weights come from Hugging Face. The model weights can be self-hosted too: run `npm run fetch:voice-model` (about 95 MB, gitignored) to copy them into `public/kokoro-model`, and the app uses those first and falls back to Hugging Face if they are missing. Still to do before relying on it: listen to every voice, and run the phone runtime on a real device (see Phone build above). Phones need a different runtime (react-native-executorch or onnxruntime-react-native in a development build). Kokoro has no child voices.
 - [ ] **Bloom's custom voice.** See [docs/bloom-voice-brief.md](docs/bloom-voice-brief.md): the voice described in words, prompts for voice-design tools, a 20-line audition script, a scorecard, and a production plan. Nothing has been generated or recorded yet; the open questions are listed there.
 - [ ] **Young kid voices.** Real child voices barely exist: Azure's Ana (US) and Maisie (UK), both girls, which Microsoft Edge also lists as Natural device voices. There is no open child text-to-speech model worth using, and no child boy voice in the common libraries. Settings has a gentle "Younger sound" lift (up to 20% higher pitch) for the human and device voices, and lists real kid voices found on the device. A custom child voice would need recordings from a consenting child with a parent's written permission, which is a legal and ethical decision, not a technical one.
 - [ ] **Image generation.** "Make a picture" currently builds a scene from curated emoji. A real image model needs a prompt word-filter plus an image safety check behind the Edge Function.

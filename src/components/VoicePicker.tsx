@@ -8,8 +8,8 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { guide, type VoiceStyle } from '../character/persona';
 import { CLOUD_VOICES, DEFAULT_CLOUD_VOICE } from '../lib/azureVoice';
 import { isCloudConfigured } from '../lib/supabase';
-import { kokoroSupported, loadKokoro, retryKokoro, useKokoroStatus } from '../lib/kokoroWeb';
-import { DEFAULT_KOKORO_VOICE, KOKORO_VOICES, YOUNGER_LEVELS } from '../lib/kokoroVoices';
+import { humanOnWeb, humanSupported, loadHuman, retryHuman as retryHumanEngine, useHumanStatus } from '../lib/human';
+import { DEFAULT_KOKORO_VOICE, KOKORO_VOICES, NATIVE_KOKORO_VOICES, YOUNGER_LEVELS } from '../lib/kokoroVoices';
 import { speak, useVoices } from '../lib/voice';
 import { pickVoice } from '../lib/voicePick';
 import type { AgeBand } from '../safety/types';
@@ -53,15 +53,16 @@ export function VoicePicker({
   const studioList = CLOUD_VOICES.filter((v) => v.gender === style);
   const studioActive = isCloudConfigured && studioOn;
 
-  const kokoro = useKokoroStatus();
-  const humanList = KOKORO_VOICES.filter((v) => v.gender === style);
+  const kokoro = useHumanStatus();
+  // The phone engine ships fewer voices than the browser one.
+  const humanList = KOKORO_VOICES.filter((v) => v.gender === style && (humanOnWeb || NATIVE_KOKORO_VOICES.includes(v.id)));
 
   /** Choose a human voice (or null for off), get the model ready, then play a sample. */
   async function chooseHuman(id: string | null) {
     onHumanChange(id);
     if (!id) return speak(SAMPLE, { band, style, voiceId: voiceId, studioVoice: null, humanVoice: null });
     try {
-      await loadKokoro();
+      await loadHuman();
       speak(SAMPLE, { band, style, studioVoice: null, humanVoice: id });
     } catch {
       /* the status line explains what went wrong */
@@ -70,7 +71,7 @@ export function VoicePicker({
 
   async function retryHuman() {
     try {
-      await retryKokoro();
+      await retryHumanEngine();
       speak(SAMPLE, { band, style, studioVoice: null, humanVoice: humanVoice ?? 'auto' });
     } catch {
       /* the status line explains what went wrong */
@@ -160,12 +161,12 @@ export function VoicePicker({
         </View>
       ) : null}
 
-      {kokoroSupported ? (
+      {humanSupported ? (
         <View style={{ gap: 8 }}>
-          <Text style={s.title}>🧪 Human voice (beta, runs in this browser)</Text>
+          <Text style={s.title}>🧪 Human voice (beta, runs on this {humanOnWeb ? 'browser' : 'phone'})</Text>
           <Row
             title={`Human voice: ${humanVoice ? 'on' : 'off'}`}
-            detail={humanVoice ? 'More natural than the built-in voices. Works offline once downloaded.' : 'First use downloads about 90 MB, once. Nothing you type or hear leaves this device.'}
+            detail={humanVoice ? 'More natural than the built-in voices. Works offline once downloaded.' : `First use downloads ${humanOnWeb ? 'about 90 MB' : 'a few hundred MB (use Wi-Fi)'}, once. Nothing you type or hear leaves this device.`}
             selected={Boolean(humanVoice)}
             onPress={() => chooseHuman(humanVoice ? null : DEFAULT_KOKORO_VOICE[style])}
           />
