@@ -38,6 +38,40 @@ export function youngerPitch(level: number | undefined): number {
   return YOUNGER_LEVELS.find((l) => l.level === level)?.pitch ?? 1;
 }
 
+export const MODEL_REPO = 'onnx-community/Kokoro-82M-v1.0-ONNX';
+export const LOCAL_MODEL_BASE = '/kokoro-model/';
+
+/**
+ * Maps a Hugging Face URL for the Kokoro model files to the copy served by this
+ * app (public/kokoro-model), or null for any other URL. The loader tries the
+ * local copy first and falls back to Hugging Face if it isn't there.
+ */
+export function localModelUrl(url: string, base = LOCAL_MODEL_BASE): string | null {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  if (u.hostname !== 'huggingface.co') return null;
+  const prefix = `/${MODEL_REPO}/resolve/`;
+  if (!u.pathname.startsWith(prefix)) return null;
+  // After the prefix comes the revision (such as "main"), then the file path.
+  const rest = u.pathname.slice(prefix.length).split('/');
+  const file = rest.slice(1).join('/');
+  if (!file || rest.includes('..') || rest.includes('.')) return null;
+  return base + file;
+}
+
+/** The files the browser needs, relative to the model repo. */
+export const MODEL_FILES = [
+  'config.json',
+  'tokenizer.json',
+  'tokenizer_config.json',
+  'onnx/model_quantized.onnx',
+  ...KOKORO_VOICES.map((v) => `voices/${v.id}.bin`),
+];
+
 export const DEFAULT_KOKORO_VOICE: Record<'girl' | 'boy', string> = { girl: 'af_heart', boy: 'am_michael' };
 
 export const kokoroVoiceById = (id: string | null | undefined) => KOKORO_VOICES.find((v) => v.id === id) ?? null;

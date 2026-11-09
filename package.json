@@ -46,7 +46,8 @@
     "typecheck": "tsc --noEmit",
     "sync:edge": "node scripts/sync-edge-safety.js",
     "postinstall": "node scripts/copy-voice-assets.js",
-    "copy:voice": "node scripts/copy-voice-assets.js"
+    "copy:voice": "node scripts/copy-voice-assets.js",
+    "fetch:voice-model": "node scripts/fetch-voice-model.js"
   },
   "private": true,
   "jest": {

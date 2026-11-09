@@ -13,10 +13,10 @@
  */
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
-import { chunkText } from './kokoroVoices';
+import { chunkText, localModelUrl, MODEL_REPO } from './kokoroVoices';
 
 const LIB_URL = '/kokoro/kokoro.web.js';
-const MODEL_ID = 'onnx-community/Kokoro-82M-v1.0-ONNX';
+const MODEL_ID = MODEL_REPO;
 
 type RawAudio = { toBlob: () => Blob };
 type Tts = { generate: (text: string, o: { voice: string; speed?: number }) => Promise<RawAudio> };
@@ -71,6 +71,32 @@ export function retryKokoro(): Promise<Tts> {
 
 export const kokoroReady = () => tts !== null;
 
+/**
+ * Serve the model files from this app when they are there (public/kokoro-model,
+ * see scripts/fetch-voice-model.js), and fall back to Hugging Face when they are
+ * not. The dev server answers unknown paths with the home page and a 200, so a
+ * local reply only counts if it isn't HTML. Installed before the library loads.
+ */
+function installModelShim() {
+  const g = globalThis as unknown as { fetch: typeof fetch; __bloomModelShim?: boolean };
+  if (g.__bloomModelShim) return;
+  g.__bloomModelShim = true;
+  const original = g.fetch.bind(globalThis);
+  g.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    const local = localModelUrl(url);
+    if (local) {
+      try {
+        const res = await original(local, init);
+        if (res.ok && !(res.headers.get('content-type') ?? '').includes('text/html')) return res;
+      } catch {
+        /* not available locally: use Hugging Face */
+      }
+    }
+    return original(input, init);
+  };
+}
+
 /** Download and start the model. Safe to call many times. */
 export function loadKokoro(): Promise<Tts> {
   if (!kokoroSupported) return Promise.reject(new Error('Kokoro prototype is web only'));
@@ -80,6 +106,7 @@ export function loadKokoro(): Promise<Tts> {
   setStatus({ state: 'loading', progress: 0, phase: 'download', message: 'Contacting Hugging Face for the voice…' });
   loading = (async () => {
     try {
+      installModelShim();
       // A runtime import of our own file, which Metro does not try to bundle.
       const lib = await (new Function('u', 'return import(u)') as (u: string) => Promise<{ KokoroTTS: any; env: { wasmPaths: string } }>)(LIB_URL);
       // Use the wasm files served by this app, not a CDN.

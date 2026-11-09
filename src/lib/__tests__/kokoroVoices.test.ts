@@ -1,4 +1,4 @@
-import { chunkText, DEFAULT_KOKORO_VOICE, kokoroVoiceById, KOKORO_VOICES, youngerPitch, YOUNGER_LEVELS } from '../kokoroVoices';
+import { chunkText, DEFAULT_KOKORO_VOICE, kokoroVoiceById, KOKORO_VOICES, localModelUrl, MODEL_FILES, youngerPitch, YOUNGER_LEVELS } from '../kokoroVoices';
 
 describe('Kokoro voices', () => {
   it('offers girl and boy voices, and the defaults exist with the right gender', () => {
@@ -7,6 +7,33 @@ describe('Kokoro voices', () => {
     expect(kokoroVoiceById(DEFAULT_KOKORO_VOICE.girl)?.gender).toBe('girl');
     expect(kokoroVoiceById(DEFAULT_KOKORO_VOICE.boy)?.gender).toBe('boy');
     expect(kokoroVoiceById('not_a_voice')).toBeNull();
+  });
+});
+
+describe('local model files', () => {
+  const hf = 'https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/';
+  it('maps the model repo to local files', () => {
+    expect(localModelUrl(hf + 'config.json')).toBe('/kokoro-model/config.json');
+    expect(localModelUrl(hf + 'onnx/model_quantized.onnx')).toBe('/kokoro-model/onnx/model_quantized.onnx');
+    expect(localModelUrl(hf + 'voices/af_heart.bin?download=true')).toBe('/kokoro-model/voices/af_heart.bin');
+  });
+
+  it('leaves every other URL alone and rejects path tricks', () => {
+    expect(localModelUrl('https://example.com/x.onnx')).toBeNull();
+    expect(localModelUrl('https://huggingface.co/other/model/resolve/main/config.json')).toBeNull();
+    expect(localModelUrl('not a url')).toBeNull();
+    expect(localModelUrl(hf + '../../secret')).toBeNull();
+  });
+
+  it('keeps the download script in sync with the file list', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { FILES } = require('../../../scripts/fetch-voice-model.js') as { FILES: string[] };
+    expect(FILES).toEqual(MODEL_FILES);
+  });
+
+  it('lists the files and every voice the app offers', () => {
+    expect(MODEL_FILES).toContain('onnx/model_quantized.onnx');
+    for (const v of KOKORO_VOICES) expect(MODEL_FILES).toContain(`voices/${v.id}.bin`);
   });
 });
 
