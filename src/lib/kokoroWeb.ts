@@ -2,20 +2,20 @@
  * PROTOTYPE: a human-sounding voice from Kokoro-82M running entirely in the
  * browser (no server, no key, no text leaves the device). Web only for now.
  *
- * The library is loaded on demand from a CDN, pinned to an exact version, so
- * it is not part of the app bundle. The first use downloads the model
- * (~90 MB quantized) from Hugging Face once; the browser then caches it.
+ * kokoro-js is a pinned npm dependency. Its prebuilt browser file and the
+ * onnxruntime wasm files are copied into public/ (scripts/copy-voice-assets.js)
+ * and imported from this same app only when the parent turns the voice on, so
+ * no code comes from a CDN and Metro never bundles it. The first use downloads the model weights (~90 MB quantized) from Hugging Face
+ * once; the browser then caches them.
  *
- * TODO(production): bundle kokoro-js with the app (and self-host the model
- * files) instead of loading code from a CDN, which a children's app should
- * not do. On phones, use react-native-executorch or onnxruntime-react-native
+ * TODO(production): self-host the model weights too. On phones, use react-native-executorch or onnxruntime-react-native
  * with the ExecuTorch/ONNX builds of Kokoro (needs a development build).
  */
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { chunkText } from './kokoroVoices';
 
-const LIB_URL = 'https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm';
+const LIB_URL = '/kokoro/kokoro.web.js';
 const MODEL_ID = 'onnx-community/Kokoro-82M-v1.0-ONNX';
 
 type RawAudio = { toBlob: () => Blob };
@@ -58,8 +58,10 @@ export function loadKokoro(): Promise<Tts> {
   setStatus({ state: 'loading', progress: 0, message: 'Getting Bloom’s human voice ready…' });
   loading = (async () => {
     try {
-      // A runtime import, so Metro does not try to bundle the library.
-      const lib = await (new Function('u', 'return import(u)') as (u: string) => Promise<{ KokoroTTS: any }>)(LIB_URL);
+      // A runtime import of our own file, which Metro does not try to bundle.
+      const lib = await (new Function('u', 'return import(u)') as (u: string) => Promise<{ KokoroTTS: any; env: { wasmPaths: string } }>)(LIB_URL);
+      // Use the wasm files served by this app, not a CDN.
+      lib.env.wasmPaths = '/ort/';
       const files = new Map<string, { loaded: number; total: number }>();
       const model: Tts = await lib.KokoroTTS.from_pretrained(MODEL_ID, {
         dtype: 'q8',
@@ -79,7 +81,8 @@ export function loadKokoro(): Promise<Tts> {
       return model;
     } catch (e) {
       loading = null;
-      setStatus({ state: 'error', message: `Couldn’t load the human voice: ${(e as Error).message}` });
+      console.warn('Human voice failed to load', e);
+      setStatus({ state: 'error', message: `Couldn’t load the human voice: ${(e as Error)?.message ?? String(e)}` });
       throw e;
     }
   })();

@@ -128,6 +128,9 @@ export function VoicePicker({
             </View>
           )}
           {kokoro.state === 'error' && <Text style={[s.detail, { color: colors.danger }]}>{kokoro.message}</Text>}
+          <Text accessibilityLiveRegion="polite" style={s.detail}>
+            Status: {kokoro.state === 'idle' ? 'not loaded yet' : kokoro.state === 'ready' ? 'ready ✅ (tap a voice to hear it)' : kokoro.state === 'loading' ? 'downloading…' : 'problem, see the message above'}
+          </Text>
           {humanVoice &&
             humanList.map((v) => (
               <Row
