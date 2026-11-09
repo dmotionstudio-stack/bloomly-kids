@@ -8,7 +8,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { guide, type VoiceStyle } from '../character/persona';
 import { CLOUD_VOICES, DEFAULT_CLOUD_VOICE } from '../lib/azureVoice';
 import { isCloudConfigured } from '../lib/supabase';
-import { kokoroSupported, loadKokoro, useKokoroStatus } from '../lib/kokoroWeb';
+import { kokoroSupported, loadKokoro, retryKokoro, useKokoroStatus } from '../lib/kokoroWeb';
 import { DEFAULT_KOKORO_VOICE, KOKORO_VOICES } from '../lib/kokoroVoices';
 import { speak, useVoices } from '../lib/voice';
 import { pickVoice } from '../lib/voicePick';
@@ -59,6 +59,15 @@ export function VoicePicker({
     try {
       await loadKokoro();
       speak(SAMPLE, { band, style, studioVoice: null, humanVoice: id });
+    } catch {
+      /* the status line explains what went wrong */
+    }
+  }
+
+  async function retryHuman() {
+    try {
+      await retryKokoro();
+      speak(SAMPLE, { band, style, studioVoice: null, humanVoice: humanVoice ?? 'auto' });
     } catch {
       /* the status line explains what went wrong */
     }
@@ -127,7 +136,14 @@ export function VoicePicker({
               </View>
             </View>
           )}
+          {kokoro.state === 'loading' && kokoro.stalled && (
+            <Text style={[s.detail, { color: colors.danger }]}>No progress for a while. Your connection may be slow or blocked. You can try again or cancel.</Text>
+          )}
           {kokoro.state === 'error' && <Text style={[s.detail, { color: colors.danger }]}>{kokoro.message}</Text>}
+          {(kokoro.state === 'error' || kokoro.stalled) && (
+            <Row title="Try again" detail="Starts the download over" selected={false} onPress={retryHuman} />
+          )}
+          {kokoro.state === 'loading' && <Row title="Cancel" detail="Turn the human voice off" selected={false} onPress={() => onHumanChange(null)} />}
           <Text accessibilityLiveRegion="polite" style={s.detail}>
             Status: {kokoro.state === 'idle' ? 'not loaded yet' : kokoro.state === 'ready' ? 'ready ✅ (tap a voice to hear it)' : kokoro.state === 'loading' ? 'downloading…' : 'problem, see the message above'}
           </Text>

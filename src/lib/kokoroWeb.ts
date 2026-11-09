@@ -21,31 +21,52 @@ const MODEL_ID = 'onnx-community/Kokoro-82M-v1.0-ONNX';
 type RawAudio = { toBlob: () => Blob };
 type Tts = { generate: (text: string, o: { voice: string; speed?: number }) => Promise<RawAudio> };
 
-export type KokoroStatus = { state: 'idle' | 'loading' | 'ready' | 'error'; progress: number; message: string };
+export type KokoroStatus = {
+  state: 'idle' | 'loading' | 'ready' | 'error';
+  progress: number;
+  message: string;
+  /** 'download' while files are coming in, 'starting' once they're all here and the voice is warming up. */
+  phase: 'download' | 'starting';
+  /** When the status last changed, used to notice a stalled download. */
+  updatedAt: number;
+};
+
+/** No progress for this long during the download counts as stalled. */
+export const STALL_MS = 45000;
 
 export const kokoroSupported = Platform.OS === 'web';
 
-let status: KokoroStatus = { state: 'idle', progress: 0, message: '' };
+let status: KokoroStatus = { state: 'idle', progress: 0, message: '', phase: 'download', updatedAt: Date.now() };
+let attempt = 0;
 let loading: Promise<Tts> | null = null;
 let tts: Tts | null = null;
 const listeners = new Set<() => void>();
 
 function setStatus(next: Partial<KokoroStatus>) {
-  status = { ...status, ...next };
+  status = { ...status, ...next, updatedAt: Date.now() };
   listeners.forEach((l) => l());
 }
 
-export function useKokoroStatus(): KokoroStatus {
+export function useKokoroStatus(): KokoroStatus & { stalled: boolean } {
   const [s, setS] = useState(status);
+  const [now, setNow] = useState(Date.now());
   useEffect(() => {
     const update = () => setS(status);
     listeners.add(update);
     update();
+    const tick = setInterval(() => setNow(Date.now()), 5000);
     return () => {
       listeners.delete(update);
+      clearInterval(tick);
     };
   }, []);
-  return s;
+  return { ...s, stalled: s.state === 'loading' && s.phase === 'download' && now - s.updatedAt > STALL_MS };
+}
+
+/** Start over after an error or a stalled download. */
+export function retryKokoro(): Promise<Tts> {
+  if (!tts) loading = null;
+  return loadKokoro();
 }
 
 export const kokoroReady = () => tts !== null;
@@ -55,7 +76,8 @@ export function loadKokoro(): Promise<Tts> {
   if (!kokoroSupported) return Promise.reject(new Error('Kokoro prototype is web only'));
   if (tts) return Promise.resolve(tts);
   if (loading) return loading;
-  setStatus({ state: 'loading', progress: 0, message: 'Getting Bloom’s human voice ready…' });
+  const mine = ++attempt;
+  setStatus({ state: 'loading', progress: 0, phase: 'download', message: 'Contacting Hugging Face for the voice…' });
   loading = (async () => {
     try {
       // A runtime import of our own file, which Metro does not try to bundle.
@@ -67,22 +89,28 @@ export function loadKokoro(): Promise<Tts> {
         dtype: 'q8',
         device: 'wasm',
         progress_callback: (p: { status?: string; file?: string; loaded?: number; total?: number }) => {
+          if (mine !== attempt) return;
           if (p.status === 'progress' && p.file && p.total) {
             files.set(p.file, { loaded: p.loaded ?? 0, total: p.total });
             let loaded = 0;
             let total = 0;
             files.forEach((f) => ((loaded += f.loaded), (total += f.total)));
-            setStatus({ progress: total ? loaded / total : 0, message: `Downloading the voice (${Math.round(loaded / 1e6)} of ${Math.round(total / 1e6)} MB)…` });
+            const finished = total > 0 && loaded >= total * 0.999;
+            setStatus(
+              finished
+                ? { progress: 1, phase: 'starting', message: 'Download finished. Starting the voice (this can take up to 30 seconds)…' }
+                : { progress: total ? loaded / total : 0, phase: 'download', message: `Downloading the voice (${Math.round(loaded / 1e6)} of ${Math.round(total / 1e6)} MB). The first time takes a minute or two; keep this tab open.` },
+            );
           }
         },
       });
       tts = model;
-      setStatus({ state: 'ready', progress: 1, message: 'Human voice ready' });
+      setStatus({ state: 'ready', progress: 1, phase: 'starting', message: 'Human voice ready' });
       return model;
     } catch (e) {
-      loading = null;
+      if (mine === attempt) loading = null;
       console.warn('Human voice failed to load', e);
-      setStatus({ state: 'error', message: `Couldn’t load the human voice: ${(e as Error)?.message ?? String(e)}` });
+      if (mine === attempt) setStatus({ state: 'error', message: `Couldn’t load the human voice: ${(e as Error)?.message ?? String(e)}` });
       throw e;
     }
   })();
