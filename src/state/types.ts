@@ -25,6 +25,8 @@ export interface ParentSettings {
   /** Use the studio (cloud) voice when a parent account is signed in. */
   /** Web prototype: a Kokoro human voice id, 'auto', or null for off. */
   humanVoice: string | null;
+  /** 0 natural, 1 a bit younger, 2 young kid: a gentle pitch lift on the human and device voices. */
+  youngerVoice: number;
   studioVoiceOn: boolean;
   /** A specific studio voice, or null for the default for the girl/boy choice. */
   studioVoiceId: string | null;
@@ -131,6 +133,7 @@ export function initialState(): AppState {
       voiceStyle: guide.voice.defaultStyle,
       voiceId: null,
       humanVoice: null,
+      youngerVoice: 0,
       studioVoiceOn: true,
       studioVoiceId: null,
     },

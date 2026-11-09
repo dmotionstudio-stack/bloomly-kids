@@ -9,7 +9,7 @@ import { guide, type VoiceStyle } from '../character/persona';
 import { CLOUD_VOICES, DEFAULT_CLOUD_VOICE } from '../lib/azureVoice';
 import { isCloudConfigured } from '../lib/supabase';
 import { kokoroSupported, loadKokoro, retryKokoro, useKokoroStatus } from '../lib/kokoroWeb';
-import { DEFAULT_KOKORO_VOICE, KOKORO_VOICES } from '../lib/kokoroVoices';
+import { DEFAULT_KOKORO_VOICE, KOKORO_VOICES, YOUNGER_LEVELS } from '../lib/kokoroVoices';
 import { speak, useVoices } from '../lib/voice';
 import { pickVoice } from '../lib/voicePick';
 import type { AgeBand } from '../safety/types';
@@ -28,6 +28,8 @@ export function VoicePicker({
   onStudioChange,
   humanVoice,
   onHumanChange,
+  youngerVoice,
+  onYoungerChange,
 }: {
   style: VoiceStyle;
   voiceId: string | null;
@@ -38,6 +40,8 @@ export function VoicePicker({
   onStudioChange: (on: boolean, id: string | null) => void;
   humanVoice: string | null;
   onHumanChange: (id: string | null) => void;
+  youngerVoice: number;
+  onYoungerChange: (level: number) => void;
 }) {
   const all = useVoices();
   const matching = all.filter((v) => v.gender === style || (v.gender === 'unknown' && v.natural));
@@ -73,7 +77,17 @@ export function VoicePicker({
     }
   }
 
+  const kidVoices = all.filter((v) => v.child);
+
+  function chooseYounger(level: number) {
+    onYoungerChange(level);
+    // Speak the sample at the new level right away.
+    speak(SAMPLE, { band, style, studioVoice: null, humanVoice: humanVoice ?? null, pitchLevel: level });
+  }
+
   function choose(nextStyle: VoiceStyle, id: string | null) {
+    // Picking a device voice means you want to hear that one, not the human voice.
+    if (id !== null && humanVoice) onHumanChange(null);
     onChange(nextStyle, id);
     // Picking a device voice means you want to hear that one.
     speak(SAMPLE, { band, style: nextStyle, voiceId: id, studioVoice: null, humanVoice: null });
@@ -95,6 +109,33 @@ export function VoicePicker({
             onPress={() => (studioActive ? (onChange(v, null), chooseStudio(true, null, v)) : choose(v, null))}
           />
         ))}
+      </View>
+
+      <View style={{ gap: 8 }}>
+        <Text style={s.title}>🧒 Younger sound</Text>
+        <View style={styles.row}>
+          {YOUNGER_LEVELS.map((l) => (
+            <Chip key={l.level} label={l.label} selected={(youngerVoice ?? 0) === l.level} onPress={() => chooseYounger(l.level)} />
+          ))}
+        </View>
+        <Text style={s.detail}>Gently lifts the pitch of the human voice and the device voices. Kept small so it doesn’t sound like a robot or a cartoon.</Text>
+      </View>
+
+      <View style={{ gap: 8 }}>
+        <Text style={s.title}>👧 Real kid voices on this device</Text>
+        {kidVoices.length ? (
+          kidVoices.map((v) => (
+            <Row
+              key={v.identifier}
+              title={`${v.label} (young ${v.gender === 'boy' ? 'boy' : 'girl'})`}
+              detail={`A real child-sounding voice · ${v.language}`}
+              selected={voiceId === v.identifier}
+              onPress={() => choose(v.gender === 'boy' ? 'boy' : 'girl', v.identifier)}
+            />
+          ))
+        ) : (
+          <Text style={s.detail}>None found on this device. Microsoft Edge on Windows has a young girl voice called Ana. There are no child boy voices in the common voice libraries, so for a boy use “Younger sound” on a boy voice.</Text>
+        )}
       </View>
 
       {isCloudConfigured ? (

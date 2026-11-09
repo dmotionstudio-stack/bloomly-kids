@@ -10,7 +10,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { guide, type VoiceStyle } from '../character/persona';
 import { DEFAULT_CLOUD_VOICE } from './azureVoice';
 import { kokoroReady, kokoroSupported, loadKokoro, speakKokoro, stopKokoro } from './kokoroWeb';
-import { DEFAULT_KOKORO_VOICE } from './kokoroVoices';
+import { DEFAULT_KOKORO_VOICE, youngerPitch } from './kokoroVoices';
 import { cloudVoiceAvailable, speakStudio, stopCloudVoice } from './cloudVoice';
 import { pickVoice, rankVoices, type RankedVoice, type SystemVoice } from './voicePick';
 import type { AgeBand } from '../safety/types';
@@ -34,6 +34,12 @@ let studio: string | null = null;
 
 /** human: null = off, 'auto' = default Kokoro voice for the style, or a specific Kokoro voice id (web prototype). */
 let human: string | null = null;
+/** 0 = natural, 1 = a bit younger, 2 = young kid (gentle pitch lift). */
+let younger = 0;
+
+export function setYoungerVoice(level: number): void {
+  younger = level;
+}
 
 export function setVoiceStyle(style: VoiceStyle, voiceId: string | null = null, studioVoice: string | null = null, humanVoice: string | null = null): void {
   currentStyle = style;
@@ -92,7 +98,7 @@ export function voiceSettings(style: VoiceStyle, band: AgeBand, bedtime = false,
   };
 }
 
-export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null; studioVoice?: string | null; humanVoice?: string | null }): void {
+export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null; studioVoice?: string | null; humanVoice?: string | null; pitchLevel?: number }): void {
   Speech.stop();
   stopCloudVoice();
   stopKokoro();
@@ -111,14 +117,14 @@ export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle; voic
 }
 
 /** The Kokoro human voice when it is chosen and ready; otherwise the device voice (and Kokoro starts loading). */
-function humanOrDevice(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null; humanVoice?: string | null }): void {
+function humanOrDevice(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null; humanVoice?: string | null; pitchLevel?: number }): void {
   const wanted = o.humanVoice !== undefined ? o.humanVoice : human;
   if (wanted && kokoroSupported) {
     const style = o.style ?? currentStyle;
     const id = wanted === 'auto' ? DEFAULT_KOKORO_VOICE[style] : wanted;
     if (kokoroReady()) {
       const speed = (o.bedtime ? 0.85 : 1) * (o.band === '4-7' ? 0.92 : 1);
-      speakKokoro(text, id, speed, o.onDone).catch(() => deviceSpeak(text, o));
+      speakKokoro(text, id, speed, o.onDone, youngerPitch(o.pitchLevel ?? younger)).catch(() => deviceSpeak(text, o));
       return;
     }
     // Not downloaded yet: speak now with the device voice and get the model ready for next time.
@@ -127,11 +133,11 @@ function humanOrDevice(text: string, o: SpeakOptions & { style?: VoiceStyle; voi
   deviceSpeak(text, o);
 }
 
-function deviceSpeak(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null }): void {
+function deviceSpeak(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null; pitchLevel?: number }): void {
   Speech.stop();
   const v = voiceSettings(o.style ?? currentStyle, o.band, o.bedtime, o.voiceId !== undefined ? o.voiceId : currentVoiceId);
   Speech.speak(text, {
-    pitch: v.pitch,
+    pitch: Math.min(2, v.pitch * youngerPitch(o.pitchLevel ?? younger)),
     rate: v.rate,
     voice: v.voice,
     language: 'en-US',

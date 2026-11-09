@@ -129,11 +129,18 @@ export function stopKokoro(): void {
   }
 }
 
-function play(blob: Blob, mine: number): Promise<void> {
+function play(blob: Blob, mine: number, pitch = 1): Promise<void> {
   return new Promise((resolve) => {
     if (mine !== token) return resolve();
     const url = URL.createObjectURL(blob);
     const audio = new Audio(url);
+    if (pitch !== 1) {
+      const a = audio as HTMLAudioElement & { webkitPreservesPitch?: boolean; mozPreservesPitch?: boolean };
+      a.preservesPitch = false;
+      a.webkitPreservesPitch = false;
+      a.mozPreservesPitch = false;
+      a.playbackRate = pitch;
+    }
     current = audio;
     const done = () => {
       URL.revokeObjectURL(url);
@@ -150,18 +157,21 @@ function play(blob: Blob, mine: number): Promise<void> {
  * be ready; call loadKokoro() first. Generates the next sentence while the
  * current one plays, so there is little gap.
  */
-export async function speakKokoro(text: string, voice: string, speed = 1, onDone?: () => void): Promise<void> {
+export async function speakKokoro(text: string, voice: string, speed = 1, onDone?: () => void, pitch = 1): Promise<void> {
   const model = await loadKokoro();
   stopKokoro();
   const mine = token;
   const chunks = chunkText(text);
+  // Pitch is lifted by playing faster with pitch preservation off; generating
+  // slower by the same amount keeps the final speaking speed unchanged.
+  speed = speed / pitch;
   try {
     let next: Promise<RawAudio> | null = chunks.length ? model.generate(chunks[0], { voice, speed }) : null;
     for (let i = 0; i < chunks.length; i++) {
       const audio = await next!;
       if (mine !== token) return;
       next = i + 1 < chunks.length ? model.generate(chunks[i + 1], { voice, speed }) : null;
-      await play(audio.toBlob(), mine);
+      await play(audio.toBlob(), mine, pitch);
       if (mine !== token) return;
     }
     onDone?.();

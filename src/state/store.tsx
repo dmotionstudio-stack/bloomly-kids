@@ -6,7 +6,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { syncFlag, syncProgressEvent } from '../lib/sync';
-import { setVoiceStyle } from '../lib/voice';
+import { setVoiceStyle, setYoungerVoice } from '../lib/voice';
 import { redact } from '../safety/inputFilter';
 import type { RedirectCategory, Room } from '../safety/types';
 import { initialState, todayKey, type AppState, type FlaggedMoment, type Progress } from './types';
@@ -65,6 +65,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setVoiceStyle(state.settings.voiceStyle, state.settings.voiceId ?? null, state.settings.studioVoiceOn === false ? null : (state.settings.studioVoiceId ?? 'auto'), state.settings.humanVoice ?? null);
   }, [state.settings.voiceStyle, state.settings.voiceId, state.settings.studioVoiceOn, state.settings.studioVoiceId, state.settings.humanVoice]);
+
+  useEffect(() => {
+    setYoungerVoice(state.settings.youngerVoice ?? 0);
+  }, [state.settings.youngerVoice]);
 
   useEffect(() => {
     if (!loaded.current) return;

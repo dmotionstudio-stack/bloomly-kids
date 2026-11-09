@@ -23,6 +23,21 @@ export const KOKORO_VOICES: KokoroVoice[] = [
   { id: 'bm_george', label: 'George', gender: 'boy', accent: 'UK', grade: 'C' },
 ];
 
+/**
+ * "Younger sound" levels: how much to lift a voice's pitch. Kept gentle on
+ * purpose (pushing pitch far makes speech sound like a chipmunk or a robot).
+ * 0 = the voice as it is, 1 = a little younger, 2 = young kid.
+ */
+export const YOUNGER_LEVELS = [
+  { level: 0, label: 'Natural', pitch: 1 },
+  { level: 1, label: 'A bit younger', pitch: 1.1 },
+  { level: 2, label: 'Young kid', pitch: 1.2 },
+] as const;
+
+export function youngerPitch(level: number | undefined): number {
+  return YOUNGER_LEVELS.find((l) => l.level === level)?.pitch ?? 1;
+}
+
 export const DEFAULT_KOKORO_VOICE: Record<'girl' | 'boy', string> = { girl: 'af_heart', boy: 'am_michael' };
 
 export const kokoroVoiceById = (id: string | null | undefined) => KOKORO_VOICES.find((v) => v.id === id) ?? null;

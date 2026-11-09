@@ -371,6 +371,8 @@ function SettingsTab() {
           onStudioChange={(studioVoiceOn, studioVoiceId) => set({ studioVoiceOn, studioVoiceId })}
           humanVoice={state.settings.humanVoice ?? null}
           onHumanChange={(humanVoice) => set({ humanVoice })}
+          youngerVoice={state.settings.youngerVoice ?? 0}
+          onYoungerChange={(youngerVoice) => set({ youngerVoice })}
         />
         <P>Helpline region</P>
         <View style={styles.row}>
