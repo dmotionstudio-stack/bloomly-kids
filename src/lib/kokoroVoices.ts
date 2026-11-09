@@ -1,0 +1,58 @@
+/**
+ * Kokoro-82M voices (Apache-2.0, runs on the device). Grades are the model
+ * author's own estimate of voice quality (A best). There are no child voices:
+ * these are warm young-adult voices, which still suit a friendly guide.
+ * Pure data and text helpers, so they are unit-tested.
+ */
+export interface KokoroVoice {
+  id: string;
+  label: string;
+  gender: 'girl' | 'boy';
+  accent: 'US' | 'UK';
+  grade: string;
+}
+
+export const KOKORO_VOICES: KokoroVoice[] = [
+  { id: 'af_heart', label: 'Heart', gender: 'girl', accent: 'US', grade: 'A' },
+  { id: 'af_bella', label: 'Bella', gender: 'girl', accent: 'US', grade: 'A-' },
+  { id: 'af_nicole', label: 'Nicole', gender: 'girl', accent: 'US', grade: 'B-' },
+  { id: 'bf_emma', label: 'Emma', gender: 'girl', accent: 'UK', grade: 'B-' },
+  { id: 'am_michael', label: 'Michael', gender: 'boy', accent: 'US', grade: 'C+' },
+  { id: 'am_fenrir', label: 'Fenrir', gender: 'boy', accent: 'US', grade: 'C+' },
+  { id: 'am_puck', label: 'Puck', gender: 'boy', accent: 'US', grade: 'C+' },
+  { id: 'bm_george', label: 'George', gender: 'boy', accent: 'UK', grade: 'C' },
+];
+
+export const DEFAULT_KOKORO_VOICE: Record<'girl' | 'boy', string> = { girl: 'af_heart', boy: 'am_michael' };
+
+export const kokoroVoiceById = (id: string | null | undefined) => KOKORO_VOICES.find((v) => v.id === id) ?? null;
+
+/**
+ * Split text into sentence groups of at most `max` characters. Kokoro sounds
+ * best on short-to-medium passages and rushes on very long ones.
+ */
+export function chunkText(text: string, max = 220): string[] {
+  const sentences = text.replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) ?? [];
+  const chunks: string[] = [];
+  let cur = '';
+  const push = () => {
+    if (cur.trim()) chunks.push(cur.trim());
+    cur = '';
+  };
+  for (const raw of sentences) {
+    let s = raw.trim();
+    // A single very long sentence is cut at the last space before the limit.
+    while (s.length > max) {
+      const cut = s.lastIndexOf(' ', max);
+      const at = cut > 40 ? cut : max;
+      if (cur) push();
+      chunks.push(s.slice(0, at).trim());
+      s = s.slice(at).trim();
+    }
+    if (!s) continue;
+    if ((cur + ' ' + s).trim().length > max) push();
+    cur = (cur + ' ' + s).trim();
+  }
+  push();
+  return chunks;
+}

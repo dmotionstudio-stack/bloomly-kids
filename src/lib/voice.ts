@@ -9,6 +9,8 @@ import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { guide, type VoiceStyle } from '../character/persona';
 import { DEFAULT_CLOUD_VOICE } from './azureVoice';
+import { kokoroReady, kokoroSupported, loadKokoro, speakKokoro, stopKokoro } from './kokoroWeb';
+import { DEFAULT_KOKORO_VOICE } from './kokoroVoices';
 import { cloudVoiceAvailable, speakStudio, stopCloudVoice } from './cloudVoice';
 import { pickVoice, rankVoices, type RankedVoice, type SystemVoice } from './voicePick';
 import type { AgeBand } from '../safety/types';
@@ -30,10 +32,14 @@ const listeners = new Set<() => void>();
 /** studio: null = studio voice off, 'auto' = default for the style, or a specific studio voice id. */
 let studio: string | null = null;
 
-export function setVoiceStyle(style: VoiceStyle, voiceId: string | null = null, studioVoice: string | null = null): void {
+/** human: null = off, 'auto' = default Kokoro voice for the style, or a specific Kokoro voice id (web prototype). */
+let human: string | null = null;
+
+export function setVoiceStyle(style: VoiceStyle, voiceId: string | null = null, studioVoice: string | null = null, humanVoice: string | null = null): void {
   currentStyle = style;
   currentVoiceId = voiceId;
   studio = studioVoice;
+  human = humanVoice;
 }
 
 async function loadVoices(): Promise<void> {
@@ -86,9 +92,10 @@ export function voiceSettings(style: VoiceStyle, band: AgeBand, bedtime = false,
   };
 }
 
-export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null; studioVoice?: string | null }): void {
+export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null; studioVoice?: string | null; humanVoice?: string | null }): void {
   Speech.stop();
   stopCloudVoice();
+  stopKokoro();
   const wanted = o.studioVoice !== undefined ? o.studioVoice : studio;
   if (wanted) {
     const style = o.style ?? currentStyle;
@@ -97,8 +104,25 @@ export function speak(text: string, o: SpeakOptions & { style?: VoiceStyle; voic
     cloudVoiceAvailable()
       .then((ok) => (ok ? speakStudio(text, id, rate, o.onDone) : Promise.reject(new Error('studio voice unavailable'))))
       // Not signed in, offline or the service is down: use the device voice instead.
-      .catch(() => deviceSpeak(text, o));
+      .catch(() => humanOrDevice(text, o));
     return;
+  }
+  humanOrDevice(text, o);
+}
+
+/** The Kokoro human voice when it is chosen and ready; otherwise the device voice (and Kokoro starts loading). */
+function humanOrDevice(text: string, o: SpeakOptions & { style?: VoiceStyle; voiceId?: string | null; humanVoice?: string | null }): void {
+  const wanted = o.humanVoice !== undefined ? o.humanVoice : human;
+  if (wanted && kokoroSupported) {
+    const style = o.style ?? currentStyle;
+    const id = wanted === 'auto' ? DEFAULT_KOKORO_VOICE[style] : wanted;
+    if (kokoroReady()) {
+      const speed = (o.bedtime ? 0.85 : 1) * (o.band === '4-7' ? 0.92 : 1);
+      speakKokoro(text, id, speed, o.onDone).catch(() => deviceSpeak(text, o));
+      return;
+    }
+    // Not downloaded yet: speak now with the device voice and get the model ready for next time.
+    loadKokoro().catch(() => {});
   }
   deviceSpeak(text, o);
 }
@@ -126,6 +150,7 @@ function deviceSpeak(text: string, o: SpeakOptions & { style?: VoiceStyle; voice
 export function stopSpeaking(): void {
   Speech.stop();
   stopCloudVoice();
+  stopKokoro();
 }
 
 /** Rate used for the read-along timer fallback, in words per minute. */

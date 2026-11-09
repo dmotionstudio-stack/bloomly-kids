@@ -8,6 +8,8 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { guide, type VoiceStyle } from '../character/persona';
 import { CLOUD_VOICES, DEFAULT_CLOUD_VOICE } from '../lib/azureVoice';
 import { isCloudConfigured } from '../lib/supabase';
+import { kokoroSupported, loadKokoro, useKokoroStatus } from '../lib/kokoroWeb';
+import { DEFAULT_KOKORO_VOICE, KOKORO_VOICES } from '../lib/kokoroVoices';
 import { speak, useVoices } from '../lib/voice';
 import { pickVoice } from '../lib/voicePick';
 import type { AgeBand } from '../safety/types';
@@ -24,6 +26,8 @@ export function VoicePicker({
   studioOn,
   studioVoiceId,
   onStudioChange,
+  humanVoice,
+  onHumanChange,
 }: {
   style: VoiceStyle;
   voiceId: string | null;
@@ -32,6 +36,8 @@ export function VoicePicker({
   studioOn: boolean;
   studioVoiceId: string | null;
   onStudioChange: (on: boolean, id: string | null) => void;
+  humanVoice: string | null;
+  onHumanChange: (id: string | null) => void;
 }) {
   const all = useVoices();
   const matching = all.filter((v) => v.gender === style || (v.gender === 'unknown' && v.natural));
@@ -43,10 +49,25 @@ export function VoicePicker({
   const studioList = CLOUD_VOICES.filter((v) => v.gender === style);
   const studioActive = isCloudConfigured && studioOn;
 
+  const kokoro = useKokoroStatus();
+  const humanList = KOKORO_VOICES.filter((v) => v.gender === style);
+
+  /** Choose a human voice (or null for off), get the model ready, then play a sample. */
+  async function chooseHuman(id: string | null) {
+    onHumanChange(id);
+    if (!id) return speak(SAMPLE, { band, style, voiceId: voiceId, studioVoice: null, humanVoice: null });
+    try {
+      await loadKokoro();
+      speak(SAMPLE, { band, style, studioVoice: null, humanVoice: id });
+    } catch {
+      /* the status line explains what went wrong */
+    }
+  }
+
   function choose(nextStyle: VoiceStyle, id: string | null) {
     onChange(nextStyle, id);
     // Picking a device voice means you want to hear that one.
-    speak(SAMPLE, { band, style: nextStyle, voiceId: id, studioVoice: null });
+    speak(SAMPLE, { band, style: nextStyle, voiceId: id, studioVoice: null, humanVoice: null });
   }
 
   function chooseStudio(on: boolean, id: string | null, nextStyle: VoiceStyle = style) {
@@ -84,6 +105,37 @@ export function VoicePicker({
                 detail={[v.child ? '🧒 young voice' : 'Natural', v.locale].join(' · ')}
                 selected={(studioVoiceId ?? DEFAULT_CLOUD_VOICE[style]) === v.id}
                 onPress={() => chooseStudio(true, v.id)}
+              />
+            ))}
+        </View>
+      ) : null}
+
+      {kokoroSupported ? (
+        <View style={{ gap: 8 }}>
+          <Text style={s.title}>🧪 Human voice (beta, runs in this browser)</Text>
+          <Row
+            title={`Human voice: ${humanVoice ? 'on' : 'off'}`}
+            detail={humanVoice ? 'More natural than the built-in voices. Works offline once downloaded.' : 'First use downloads about 90 MB, once. Nothing you type or hear leaves this device.'}
+            selected={Boolean(humanVoice)}
+            onPress={() => chooseHuman(humanVoice ? null : DEFAULT_KOKORO_VOICE[style])}
+          />
+          {kokoro.state === 'loading' && (
+            <View accessibilityLiveRegion="polite" style={{ gap: 4 }}>
+              <Text style={s.detail}>{kokoro.message}</Text>
+              <View style={{ height: 10, borderRadius: 5, backgroundColor: '#EADFCB', overflow: 'hidden' }}>
+                <View style={{ height: 10, width: `${Math.round(kokoro.progress * 100)}%`, backgroundColor: colors.primary }} />
+              </View>
+            </View>
+          )}
+          {kokoro.state === 'error' && <Text style={[s.detail, { color: colors.danger }]}>{kokoro.message}</Text>}
+          {humanVoice &&
+            humanList.map((v) => (
+              <Row
+                key={v.id}
+                title={`${v.label}${v.accent === 'UK' ? ' (UK)' : ''}`}
+                detail={`Voice quality grade ${v.grade} · warm young-adult voice, not a child`}
+                selected={(humanVoice === 'auto' ? DEFAULT_KOKORO_VOICE[style] : humanVoice) === v.id}
+                onPress={() => chooseHuman(v.id)}
               />
             ))}
         </View>

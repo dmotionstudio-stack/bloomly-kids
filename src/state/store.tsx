@@ -63,8 +63,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    setVoiceStyle(state.settings.voiceStyle, state.settings.voiceId ?? null, state.settings.studioVoiceOn === false ? null : (state.settings.studioVoiceId ?? 'auto'));
-  }, [state.settings.voiceStyle, state.settings.voiceId, state.settings.studioVoiceOn, state.settings.studioVoiceId]);
+    setVoiceStyle(state.settings.voiceStyle, state.settings.voiceId ?? null, state.settings.studioVoiceOn === false ? null : (state.settings.studioVoiceId ?? 'auto'), state.settings.humanVoice ?? null);
+  }, [state.settings.voiceStyle, state.settings.voiceId, state.settings.studioVoiceOn, state.settings.studioVoiceId, state.settings.humanVoice]);
 
   useEffect(() => {
     if (!loaded.current) return;
