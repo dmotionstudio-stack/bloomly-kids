@@ -1,0 +1,136 @@
+{
+  "_about": "Curated knowledge for the Homework Helper coach: a small grammar lexicon, science concept cards, and geography items. The coach uses it to CHECK a child's own answer and to build hints; it never states the answer first. TODO(educator-review): have a teacher review the lists, clues and misconception nudges.",
+  "grammar": {
+    "nouns": ["dog", "cat", "bird", "fish", "frog", "horse", "cow", "pig", "duck", "bear", "lion", "tiger", "rabbit", "boy", "girl", "teacher", "friend", "mom", "dad", "baby", "child", "man", "woman", "kid", "farmer", "doctor", "park", "school", "house", "garden", "street", "city", "town", "forest", "river", "lake", "sea", "ocean", "mountain", "beach", "tree", "flower", "grass", "sun", "moon", "star", "cloud", "rain", "snow", "wind", "ball", "book", "toy", "kite", "hat", "shoe", "cake", "apple", "bread", "milk", "table", "chair", "door", "window", "car", "bus", "train", "boat", "plane", "bike", "robot", "pencil", "paper", "box", "bag", "story", "song", "game", "picture", "morning", "night", "day", "summer", "winter"],
+    "verbs": ["run", "jump", "walk", "swim", "fly", "climb", "play", "eat", "drink", "sleep", "read", "write", "draw", "paint", "sing", "dance", "laugh", "cry", "smile", "talk", "shout", "whisper", "look", "see", "watch", "listen", "hear", "think", "know", "learn", "help", "carry", "throw", "catch", "kick", "push", "pull", "open", "close", "build", "make", "cook", "bake", "wash", "clean", "grow", "plant", "ride", "drive", "sit", "stand", "hop", "skip", "bark", "meow", "chase", "find", "give", "take", "love", "like", "want", "need", "go", "come"],
+    "adjectives": ["big", "small", "tiny", "huge", "little", "tall", "short", "long", "red", "blue", "green", "yellow", "orange", "purple", "pink", "black", "white", "brown", "happy", "sad", "angry", "brave", "kind", "funny", "silly", "shy", "soft", "hard", "loud", "quiet", "bright", "dark", "cold", "hot", "warm", "cool", "old", "new", "young", "fast", "slow", "sweet", "sour", "shiny", "fluffy", "beautiful", "clean", "dirty", "tasty", "heavy", "light"],
+    "adverbs": ["quickly", "slowly", "loudly", "quietly", "happily", "sadly", "carefully", "softly", "gently", "bravely", "kindly", "easily", "well", "fast", "hard", "late", "early", "always", "never", "often", "sometimes", "soon", "now", "here", "there", "very", "too", "really"],
+    "pronouns": ["i", "you", "he", "she", "it", "we", "they", "me", "him", "her", "us", "them", "my", "your", "his", "its", "our", "their"],
+    "irregularPlurals": { "child": "children", "man": "men", "woman": "women", "foot": "feet", "tooth": "teeth", "mouse": "mice", "goose": "geese", "person": "people", "sheep": "sheep", "fish": "fish", "ox": "oxen", "deer": "deer", "leaf": "leaves", "wolf": "wolves", "knife": "knives", "life": "lives", "loaf": "loaves", "half": "halves", "shelf": "shelves", "wife": "wives" },
+    "irregularPast": { "go": "went", "run": "ran", "eat": "ate", "see": "saw", "come": "came", "give": "gave", "take": "took", "make": "made", "write": "wrote", "swim": "swam", "sing": "sang", "drink": "drank", "fly": "flew", "know": "knew", "grow": "grew", "draw": "drew", "begin": "began", "break": "broke", "buy": "bought", "catch": "caught", "think": "thought", "bring": "brought", "teach": "taught", "sit": "sat", "stand": "stood", "get": "got", "have": "had", "do": "did", "say": "said", "tell": "told", "find": "found", "feel": "felt", "keep": "kept", "leave": "left", "sleep": "slept", "hold": "held", "build": "built", "lose": "lost", "win": "won", "hear": "heard", "read": "read", "put": "put", "cut": "cut", "ride": "rode", "throw": "threw", "wear": "wore", "sell": "sold", "fall": "fell" }
+  },
+  "science": [
+    {
+      "id": "water-cycle", "title": "the water cycle",
+      "match": ["water cycle", "evaporat", "condensation", "precipitation", "why does it rain", "where does rain come from", "rain come from", "where do puddles go", "puddle"],
+      "questions": ["What do you think happens to a puddle after the sun comes out?", "What might the sun do to the water in the sea or a puddle?", "What happens to warm, wet air when it rises up high where it is cold?"],
+      "need": 3,
+      "ideas": [
+        { "id": "evaporation", "any": ["evaporat", "vapor", "vapour", "heat", "sun", "warm", "gas", "dries", "rises"], "praise": "Yes! The sun's heat turns water into an invisible gas called water vapor.", "nudge": "What do you think the sun's heat does to liquid water?" },
+        { "id": "condensation", "any": ["condens", "cloud", "cool", "cold", "droplet", "tiny drops"], "praise": "Right! When the vapor rises and cools, it turns back into tiny drops that make clouds.", "nudge": "What happens to the warm water vapor when it rises into cold air?" },
+        { "id": "precipitation", "any": ["rain", "snow", "precip", "fall", "hail", "heavy"], "praise": "Exactly! When the drops get big and heavy, they fall as rain or snow.", "nudge": "When the tiny drops in a cloud join together and get heavy, what happens?" }
+      ],
+      "misconceptions": [{ "any": ["disappear", "vanish", "magic", "gone"], "nudge": "Water cannot just vanish. If it is not in the puddle any more, where could it have gone?" }],
+      "hints": ["Think of it as a journey: water goes up, forms clouds, and comes back down.", "Three words can help: evaporation, condensation and precipitation. Which one happens first?", "Try drawing the journey as a circle with the sun, a cloud and the sea."]
+    },
+    {
+      "id": "photosynthesis", "title": "how plants make food",
+      "match": ["photosynthesis", "plants make food", "plants need sunlight", "why do plants need", "how do plants grow", "plants eat", "what do plants need"],
+      "questions": ["What do you think a plant needs to stay alive and grow?", "Where on a plant do you think the sunlight is caught?", "What do plants give out that we need to breathe?"],
+      "need": 3,
+      "ideas": [
+        { "id": "light", "any": ["sun", "light"], "praise": "Yes! Plants use energy from sunlight.", "nudge": "Think about where a plant on a windowsill leans. What is it reaching for?" },
+        { "id": "water-air", "any": ["water", "air", "carbon dioxide", "co2", "roots", "soil"], "praise": "Right! Plants take in water through their roots and carbon dioxide from the air.", "nudge": "What do roots take in, and what does a plant take in from the air?" },
+        { "id": "oxygen-sugar", "any": ["oxygen", "sugar", "food", "energy", "glucose"], "praise": "Exactly! Plants make sugar for food and give out oxygen.", "nudge": "After a plant mixes sunlight, water and air, what does it make, and what does it give out for us?" }
+      ],
+      "misconceptions": [{ "any": ["eat dirt", "eat soil", "food from the soil", "eat the soil"], "nudge": "Soil gives plants water and minerals, but plants make their own food. What ingredients do the leaves use?" }],
+      "hints": ["Plants are like tiny kitchens. They need ingredients and an energy source.", "The ingredients are water and something from the air. The energy comes from the sky.", "The leaves do the cooking. What comes out the other side?"]
+    },
+    {
+      "id": "states-of-matter", "title": "solids, liquids and gases",
+      "match": ["states of matter", "solid", "liquid", "gas", "melting", "freezing", "boiling", "ice melt", "why does ice"],
+      "questions": ["What happens to an ice cube left on a warm plate?", "What happens if you keep heating that water until it bubbles?", "How are the tiny particles different in an ice cube and in steam?"],
+      "need": 3,
+      "ideas": [
+        { "id": "melting", "any": ["melt", "liquid", "water", "warm", "heat"], "praise": "Yes! Heat makes a solid melt into a liquid.", "nudge": "What does the warm plate do to the ice?" },
+        { "id": "boiling", "any": ["boil", "steam", "gas", "vapor", "vapour", "evaporat", "bubble"], "praise": "Right! More heat turns a liquid into a gas.", "nudge": "If you keep heating the water, what does it turn into?" },
+        { "id": "particles", "any": ["particle", "atom", "molecule", "move", "spread", "close", "far", "tight"], "praise": "Exactly! Particles are packed close in solids and fly far apart in gases.", "nudge": "Picture the tiny pieces: how close together and how much do they move in a solid, a liquid, a gas?" }
+      ],
+      "misconceptions": [],
+      "hints": ["Heating and cooling can change something from one state to another.", "Solid, liquid, gas: put them in order from coldest to hottest.", "Think about what the tiny particles are doing in each state."]
+    },
+    {
+      "id": "gravity", "title": "gravity",
+      "match": ["gravity", "why do things fall", "why does it fall", "what goes up", "falls down"],
+      "questions": ["When you let go of a ball, which way does it go? Why do you think so?", "Do you think a heavy ball and a light ball fall the same way when there is no air?", "Why does the Moon stay near Earth instead of drifting away?"],
+      "need": 2,
+      "ideas": [
+        { "id": "pull", "any": ["pull", "attract", "force", "earth", "ground"], "praise": "Yes! Gravity is a force that pulls things toward the center of the Earth.", "nudge": "Something is tugging the ball toward the ground. What do you call an invisible push or pull?" },
+        { "id": "mass", "any": ["mass", "big", "heavy", "bigger", "stronger", "moon", "orbit", "planet"], "praise": "Right! The bigger the object, the stronger its gravity, which is why Earth holds the Moon.", "nudge": "Which is bigger, the Earth or the Moon? How might that change the pull?" }
+      ],
+      "misconceptions": [{ "any": ["no gravity in space", "space has no gravity"], "nudge": "Astronauts float because they are falling around the Earth all the time. Is Earth's pull still there?" }],
+      "hints": ["Gravity is a force. What do forces do to objects?", "Think about what pulls and what is being pulled.", "Compare the sizes of the Earth and the thing falling."]
+    },
+    {
+      "id": "seasons", "title": "the seasons",
+      "match": ["season", "why is it summer", "why is it winter", "why is it hot in summer", "why is it cold in winter"],
+      "questions": ["What do you notice about the days in summer compared with winter?", "Do you think it is summer everywhere on Earth at the same time?", "What do you know about how the Earth is positioned as it moves around the Sun?"],
+      "need": 2,
+      "ideas": [
+        { "id": "tilt", "any": ["tilt", "angle", "lean", "axis", "slant"], "praise": "Yes! The Earth is tilted, so different parts lean toward the Sun at different times.", "nudge": "The Earth does not spin straight up and down. What is different about how it is standing?" },
+        { "id": "sunlight", "any": ["sunlight", "daylight", "longer days", "direct", "more light", "hours", "closer to the sun's rays"], "praise": "Right! The part leaning toward the Sun gets more direct sunlight and longer days, so it is warmer.", "nudge": "When one part of the Earth leans toward the Sun, how does the sunlight there change?" }
+      ],
+      "misconceptions": [{ "any": ["closer to the sun", "closer to sun", "farther from the sun", "further from the sun", "far from the sun"], "nudge": "Good idea to check! If distance caused seasons, would it be summer everywhere at once? What happens in Australia when it is winter here?" }],
+      "hints": ["The seasons are not caused by how far we are from the Sun.", "Think about the Earth's position as it travels around the Sun.", "Imagine holding a tilted ball near a lamp. What parts get more light?"]
+    },
+    {
+      "id": "food-chain", "title": "food chains",
+      "match": ["food chain", "food web", "producer", "consumer", "predator", "prey", "what does a"],
+      "questions": ["Where does the first living thing in a food chain get its energy?", "What do animals that eat plants get from them?", "What happens to the energy when a bigger animal eats a smaller one?"],
+      "need": 3,
+      "ideas": [
+        { "id": "producer", "any": ["sun", "plant", "producer", "photosynth", "grass", "algae"], "praise": "Yes! Plants are producers: they make food using the Sun's energy.", "nudge": "Which living things can make their own food from sunlight?" },
+        { "id": "consumer", "any": ["herbivore", "eat plants", "consumer", "rabbit", "primary", "grazer"], "praise": "Right! Animals that eat plants are consumers who get energy from the plants.", "nudge": "What do we call animals that eat plants, and what do they get from them?" },
+        { "id": "energy-passes", "any": ["pass", "energy", "predator", "carnivore", "eaten", "next"], "praise": "Exactly! Energy is passed along each step of the chain.", "nudge": "When a fox eats a rabbit, what travels from the rabbit to the fox?" }
+      ],
+      "misconceptions": [],
+      "hints": ["A food chain shows who eats whom, and where the energy goes.", "Start with the Sun and the plants, then follow the arrows.", "Each arrow means: energy goes from this living thing to that one."]
+    },
+    {
+      "id": "magnets", "title": "magnets",
+      "match": ["magnet", "magnetic", "why do magnets", "north pole", "south pole"],
+      "questions": ["What happens when you bring two magnets close together? Does it always do the same thing?", "What kinds of objects do you think a magnet can pick up?", "What do you think happens if you put the north poles of two magnets together?"],
+      "need": 2,
+      "ideas": [
+        { "id": "poles", "any": ["pole", "north", "south", "opposite", "same", "attract", "repel", "push", "pull"], "praise": "Yes! Opposite poles attract and the same poles repel.", "nudge": "Magnets have two ends with names. What happens when the ends are the same, and when they are different?" },
+        { "id": "materials", "any": ["iron", "steel", "metal", "nickel", "paper clip", "paperclip", "magnetic"], "praise": "Right! Magnets attract certain metals like iron and steel, but not wood or plastic.", "nudge": "Try thinking about a paper clip, a coin, and a wooden spoon. Which might stick, and what are they made of?" }
+      ],
+      "misconceptions": [{ "any": ["all metals", "every metal", "all metal"], "nudge": "Interesting thought! Would a magnet pick up an aluminium can? What could you test?" }],
+      "hints": ["Magnets have two ends called poles.", "Ask: do the ends push away or pull together?", "Test a few objects around you and sort them into sticks and does not stick."]
+    },
+    {
+      "id": "moon-phases", "title": "phases of the Moon",
+      "match": ["moon phase", "phases of the moon", "why does the moon change", "crescent", "full moon", "new moon", "moon shape"],
+      "questions": ["Does the Moon make its own light? What do you think we see?", "As the Moon travels around the Earth, which side of it faces the Sun?", "Why do we see only part of the lit side on some nights?"],
+      "need": 2,
+      "ideas": [
+        { "id": "reflect", "any": ["reflect", "bounce", "sun's light", "sunlight", "does not make", "doesn't make", "no light of its own"], "praise": "Yes! The Moon does not make light. It reflects sunlight.", "nudge": "If the Moon has no light of its own, where does its glow come from?" },
+        { "id": "orbit", "any": ["orbit", "go around", "goes around", "circle", "move", "angle", "position", "half"], "praise": "Right! As the Moon orbits the Earth, we see different amounts of its sunlit half.", "nudge": "The Moon travels around us. How does that change how much of its sunny half we can see?" }
+      ],
+      "misconceptions": [{ "any": ["earth's shadow", "earths shadow", "shadow of the earth"], "nudge": "Good thinking about shadows! But Earth's shadow only covers the Moon during an eclipse. What else could change the shape we see?" }],
+      "hints": ["The Moon shines because of the Sun.", "Half of the Moon is always lit. The question is how much of that half we can see.", "Think of the Moon moving around us over about a month."]
+    }
+  ],
+  "geography": [
+    { "place": "France", "capital": "Paris", "continent": "Europe", "capitalClues": ["It is a famous city in the north of the country.", "A river called the Seine flows through it.", "A tall iron tower stands there."], "continentClues": ["It is on the same continent as Spain and Italy.", "It is a large continent with many countries close together.", "It is east of the Atlantic Ocean."] },
+    { "place": "Italy", "capital": "Rome", "continent": "Europe", "capitalClues": ["The capital is on the west side of the country, not far from the sea.", "It was the center of an ancient empire.", "The Colosseum is there."], "continentClues": ["The country is shaped like a boot.", "It sticks out into the Mediterranean Sea.", "Its neighbors include France and Switzerland."] },
+    { "place": "Spain", "capital": "Madrid", "continent": "Europe", "capitalClues": ["The capital is right in the middle of the country.", "It is far from the coast.", "Its name starts with the letter M."], "continentClues": ["It shares a peninsula with Portugal.", "Africa is just across a narrow strait to the south.", "It is on the southwest edge of this continent."] },
+    { "place": "Germany", "capital": "Berlin", "continent": "Europe", "capitalClues": ["The capital is in the northeast part of the country.", "A famous wall once divided it into two parts.", "Its name starts with the letter B."], "continentClues": ["It is in the middle of this continent.", "France and Poland are its neighbors.", "It is north of the Alps."] },
+    { "place": "United Kingdom", "capital": "London", "continent": "Europe", "capitalClues": ["The capital is in the south of England.", "The River Thames flows through it.", "Big Ben is a famous clock tower there."], "continentClues": ["It is a group of islands.", "France is across a narrow sea to the south east.", "It is in northwestern parts of this continent."] },
+    { "place": "Greece", "capital": "Athens", "continent": "Europe", "capitalClues": ["The capital is near the southern coast.", "It is named after an ancient goddess of wisdom.", "The ancient Parthenon stands there."], "continentClues": ["It has thousands of islands.", "It is in the southeast of this continent.", "The Aegean Sea touches it."] },
+    { "place": "Egypt", "capital": "Cairo", "continent": "Africa", "capitalClues": ["The capital is in the north, near a big river.", "It sits by the Nile.", "The pyramids are close by."], "continentClues": ["Much of it is hot desert.", "It touches the Red Sea and the Mediterranean Sea.", "It is in the northeast corner of this continent."] },
+    { "place": "Kenya", "capital": "Nairobi", "continent": "Africa", "capitalClues": ["The capital is in the south of the country, in the highlands.", "Its name starts with the letter N.", "Wildlife parks are close by."], "continentClues": ["The equator crosses it.", "The Indian Ocean touches its east side.", "It is famous for safaris."] },
+    { "place": "Morocco", "capital": "Rabat", "continent": "Africa", "capitalClues": ["The capital is on the Atlantic coast.", "Its name starts with the letter R.", "It is not the biggest city, Casablanca is bigger."], "continentClues": ["It is in the northwest corner of this continent.", "Spain is just across a narrow strait.", "The Sahara Desert lies to the south east."] },
+    { "place": "Japan", "capital": "Tokyo", "continent": "Asia", "capitalClues": ["The capital is on the biggest island, on the east coast.", "It is one of the biggest cities in the world.", "Its name starts with the letter T."], "continentClues": ["It is a chain of islands in the Pacific Ocean.", "It is east of China and Korea.", "It is called the Land of the Rising Sun."] },
+    { "place": "China", "capital": "Beijing", "continent": "Asia", "capitalClues": ["The capital is in the north-east of the country.", "The Forbidden City is there.", "Its name starts with the letter B."], "continentClues": ["It has the most people of nearly any country.", "The Great Wall is there.", "India and Mongolia are neighbors."] },
+    { "place": "India", "capital": "New Delhi", "continent": "Asia", "capitalClues": ["The capital is in the north of the country.", "Its name starts with the word New.", "It is near the Yamuna river."], "continentClues": ["It hangs down into the Indian Ocean.", "The Himalaya mountains are on its northern edge.", "Pakistan and Bangladesh are neighbors."] },
+    { "place": "Thailand", "capital": "Bangkok", "continent": "Asia", "capitalClues": ["The capital is near the Gulf of Thailand.", "It sits on the Chao Phraya River.", "Its name starts with the letter B."], "continentClues": ["It is in the southeast part of this continent.", "Cambodia and Myanmar are neighbors.", "It has famous beaches and elephants."] },
+    { "place": "Canada", "capital": "Ottawa", "continent": "North America", "capitalClues": ["The capital is in the southeast, near the border with the USA.", "It is not Toronto, Vancouver or Montreal.", "Its name starts with the letter O."], "continentClues": ["It is the second-largest country in the world.", "The United States is its only land neighbor.", "It touches three oceans: Atlantic, Pacific and Arctic."] },
+    { "place": "Mexico", "capital": "Mexico City", "continent": "North America", "capitalClues": ["The capital is in the middle of the country, high up.", "It has the same name as the country.", "It was built where an ancient Aztec city stood."], "continentClues": ["The USA is its northern neighbor.", "It has coastlines on the Pacific Ocean and the Gulf of Mexico.", "Guatemala is its southern neighbor."] },
+    { "place": "Brazil", "capital": "Brasilia", "continent": "South America", "capitalClues": ["The capital is in the middle of the country, far from the coast.", "It was built in the 1960s as a brand new city.", "It is not Rio de Janeiro or Sao Paulo."], "continentClues": ["It is the biggest country on its continent.", "The Amazon rainforest is there.", "It touches the Atlantic Ocean on the east."] },
+    { "place": "Argentina", "capital": "Buenos Aires", "continent": "South America", "capitalClues": ["The capital is on the east coast, on a wide river.", "Its name means fair winds.", "Tango dancing started there."], "continentClues": ["It is a long country in the south of its continent.", "The Andes mountains are on its western edge.", "Chile is its western neighbor."] },
+    { "place": "Peru", "capital": "Lima", "continent": "South America", "capitalClues": ["The capital is on the Pacific coast.", "It is a desert city by the ocean.", "Its name has four letters."], "continentClues": ["Machu Picchu is there.", "The Andes mountains run through it.", "It touches the Pacific Ocean on the west."] },
+    { "place": "Australia", "capital": "Canberra", "continent": "Australia", "capitalClues": ["The capital is in the southeast, not on the coast.", "It is not Sydney or Melbourne.", "It was built as a compromise between two big cities."], "continentClues": ["It is both a country and a continent.", "It is surrounded by the Indian and Pacific Oceans.", "Kangaroos live there."] },
+    { "place": "New Zealand", "capital": "Wellington", "continent": "Australia", "capitalClues": ["The capital is at the southern tip of the North Island.", "It is not Auckland.", "Its name starts with the letter W."], "continentClues": ["It is made of two main islands.", "It is in the southern Pacific Ocean, a long way from the equator.", "Kiwi birds live there."] }
+  ]
+}
