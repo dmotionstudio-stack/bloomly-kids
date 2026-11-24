@@ -469,7 +469,7 @@ function exploreScience(s: CoachSession, text: string): CoachReply {
   const lower = text.toLowerCase();
   const miss = card.misconceptions.find((m) => m.any.some((k) => lower.includes(k)));
   if (miss) {
-    return reply({ ...s, attempts: s.attempts + 1, reasons: [...s.reasons, 'wrong_idea'] }, miss.nudge, { correct: false, reason: 'guess' });
+    return reply({ ...s, attempts: s.attempts + 1, reasons: [...s.reasons, 'misconception'] }, miss.nudge, { correct: false, reason: 'misconception' });
   }
   const covered = [...s.ideas];
   const newly: ScienceIdea[] = [];

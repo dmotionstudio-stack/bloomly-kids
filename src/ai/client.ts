@@ -16,7 +16,13 @@ import { mockGenerate } from './mock';
 
 export type { TurnRequest, TurnResult };
 
-export async function askGuide(req: TurnRequest): Promise<TurnResult> {
+/**
+ * `local` is an on-device generator (like the Homework coach). When given, the
+ * turn still goes through the input filter and output check, but nothing is
+ * sent to the cloud.
+ */
+export async function askGuide(req: TurnRequest, onDevice?: Generate): Promise<TurnResult> {
+  if (onDevice) return runGuardedTurn(req, onDevice, guide);
   if (!supabase || !(await hasParentSession())) {
     return runGuardedTurn(req, mockGenerate, guide);
   }

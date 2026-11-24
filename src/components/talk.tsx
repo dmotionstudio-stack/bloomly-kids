@@ -4,6 +4,7 @@ import { askGuide, type TurnRequest, type TurnResult } from '../ai/client';
 import { guide, type Mood } from '../character/persona';
 import { canListen, speak, stopSpeaking, useListen } from '../lib/voice';
 import { AGE_BANDS } from '../safety/ageBands';
+import type { Generate } from '../safety/pipeline';
 import type { ChatMessage, Helpline, Room, Task } from '../safety/types';
 import { useStore } from '../state/store';
 import { colors, font, radius, fonts } from '../theme';
@@ -143,7 +144,7 @@ export function useGuide(room: Room) {
       text: string,
       task: Task,
       extra: Partial<Pick<TurnRequest, 'context' | 'imageBase64' | 'bedtime'>> = {},
-      opts: { speakIt?: boolean; keepHistory?: boolean; setMain?: boolean } = {},
+      opts: { speakIt?: boolean; keepHistory?: boolean; setMain?: boolean; local?: Generate } = {},
     ): Promise<TurnResult> => {
       const main = opts.setMain !== false;
       if (main) setLoading(true);
@@ -162,7 +163,7 @@ export function useGuide(room: Room) {
         nickname: state.profile?.nickname || undefined,
         ...extra,
       };
-      const r = await askGuide(req);
+      const r = await askGuide(req, opts.local);
       if (main) {
         setLoading(false);
         setResult(r);

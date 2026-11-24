@@ -78,6 +78,10 @@ export interface Progress {
   passagesRead?: string[];
   spelledWords?: string[];
   sightKnown?: string[];
+  /** Homework struggle areas by curated concept key ("math:subtraction"). Counts only, never child text. */
+  homeworkConcepts?: Record<string, { sessions: number; hints: number; slips: number; solvedAlone: number }>;
+  /** Slip types seen in Homework Helper ("added_instead", "wrong_ending"), counted. */
+  homeworkSlips?: Record<string, number>;
 }
 
 export interface FlaggedMoment {

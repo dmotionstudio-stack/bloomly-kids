@@ -51,6 +51,7 @@ export type MistakeReason =
   | 'wrong_ending'
   | 'missing_capital'
   | 'missing_punctuation'
+  | 'misconception'
   | 'wrong_place'
   | 'wrong_continent'
   | 'guess';
@@ -99,6 +100,7 @@ export const REASON_LABELS: Record<MistakeReason, string> = {
   wrong_ending: 'has trouble with plurals or past-tense endings',
   missing_capital: 'forgets capital letters at the start of a sentence or for the word I',
   missing_punctuation: 'forgets the mark at the end of a sentence',
+  misconception: 'has a common mix-up about how something in science works',
   wrong_place: 'mixes up where a place is or what its capital is',
   wrong_continent: 'mixes up continents',
   guess: 'guesses without a clear pattern',

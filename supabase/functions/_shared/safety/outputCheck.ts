@@ -48,6 +48,11 @@ const ANSWER_GIVEAWAY: RegExp[] = [
   / the solution is /,
   / here is the answer /,
   / heres the answer /,
+  / (the )?(answer|result|total|sum|difference|product) (to [a-z0-9 ]{1,40} )?(is|equals|would be) /,
+  / (it|that|this) (equals|is equal to) \d/,
+  / the (plural|past tense|past|capital|continent) of [a-z ]{1,30} is /,
+  / the (correct )?spelling is /,
+  / you should write /,
 ];
 
 export function checkOutput(raw: string, band: AgeBand, room: Room): OutputVerdict {

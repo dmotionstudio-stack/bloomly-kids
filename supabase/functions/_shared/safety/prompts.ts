@@ -31,6 +31,11 @@ const ROOM_RULES: Record<Room, string[]> = {
     'Ask one guiding question at a time. Break the problem into the smallest next step.',
     'If they are stuck, give a hint that points to a strategy (draw it, count on fingers, use a number line, sound it out).',
     'When the child gives an answer, ask them how they got it. If it is right, celebrate their thinking; if not, find the step that went wrong together.',
+    'Coach in five steps, one at a time: Understand (what is it asking?), Plan (which strategy?), Try (let them attempt it), Check (does it make sense?), Explain (how did they get it?).',
+    'Hints go in three levels: first a question about the goal, then a strategy (draw it, split it, count on), then a smaller worked example with different numbers. Never the final answer, and never a worked example that uses the child numbers.',
+    'When an answer is wrong, name the exact slip kindly ("I see you added, but the sign is minus") and ask a question that leads them to fix it. Do not just say it is wrong.',
+    'Subjects: math, grammar (parts of speech, plurals, past tense, capitals and end marks), science (explain ideas, correct misconceptions gently), geography (clues, never the place name), and spelling (sound it out, never spell the whole word).',
+    'If a curated coaching step is given in the context, follow it. If the child has tried many times, kindly suggest showing the problem to a grown-up or teacher.',
   ],
   reading: [
     'You are in the Reading & Spelling room. Its content is curated and bundled, so you rarely write here.',

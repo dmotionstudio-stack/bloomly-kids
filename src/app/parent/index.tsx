@@ -14,7 +14,8 @@ import { PRIVACY_NOTICE } from '../../content/privacyNotice';
 import { TOPICS, scenarios } from '../../content/library';
 import { MATH_LABEL, READING_LABEL, READING_SKILLS } from '../../content/skillLabels';
 import { topMistake } from '../../lib/adaptive';
-import { reasonLabel } from '../../lib/mistakeLabels';
+import { CONCEPT_LABELS, type ConceptKey } from '../../lib/homeworkCoach';
+import { reasonLabel, type MistakeReason } from '../../lib/mistakeLabels';
 import { troubleList } from '../../lib/reading';
 import { checkPin, getFamilyInfo, setFamilyInfo, wipeSecure } from '../../lib/secure';
 import { isCloudConfigured, hasParentSession } from '../../lib/supabase';
@@ -172,6 +173,13 @@ function ProgressTab() {
   const { state } = useStore();
   const p = state.progress;
   const struggles = Object.entries(p.homework).sort((a, b) => b[1].hints - a[1].hints);
+  const homeworkTrouble = Object.entries(p.homeworkConcepts ?? {})
+    .filter(([key]) => key in CONCEPT_LABELS)
+    .map(([key, v]) => ({ key, label: CONCEPT_LABELS[key as ConceptKey], ...v }))
+    .filter((c) => c.hints + c.slips > 0)
+    .sort((a, b) => b.hints + b.slips * 2 - (a.hints + a.slips * 2))
+    .slice(0, 5);
+  const homeworkSlips = Object.entries(p.homeworkSlips ?? {}).sort((a, b) => b[1] - a[1]).slice(0, 4);
   const topTopics = Object.entries(p.topics).sort((a, b) => b[1] - a[1]).slice(0, 5);
   return (
     <>
@@ -256,6 +264,26 @@ function ProgressTab() {
         ) : (
           <P soft>No homework sessions yet.</P>
         )}
+        {homeworkTrouble.length ? (
+          <View style={st.flag}>
+            <Text style={{ fontFamily: fonts.heavy, color: colors.ink }}>Ideas that needed the most help</Text>
+            {homeworkTrouble.map((c) => (
+              <Text key={c.key} style={{ color: colors.ink }}>
+                • {c.label}: {c.hints} hints, {c.slips} wrong tries over {c.sessions} problems
+              </Text>
+            ))}
+          </View>
+        ) : null}
+        {homeworkSlips.length ? (
+          <View style={st.flag}>
+            <Text style={{ fontFamily: fonts.heavy, color: colors.ink }}>Most common slips</Text>
+            {homeworkSlips.map(([reason, n]) => (
+              <Text key={reason} style={{ color: colors.ink }}>
+                • {reasonLabel(reason as MistakeReason)} ({n}×)
+              </Text>
+            ))}
+          </View>
+        ) : null}
       </Card>
     </>
   );
