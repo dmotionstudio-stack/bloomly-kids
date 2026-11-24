@@ -12,6 +12,9 @@ import { PinPad } from '../../components/parentGate';
 import { Btn, Card, Chip, H, P, Screen, styles, Toggle } from '../../components/ui';
 import { PRIVACY_NOTICE } from '../../content/privacyNotice';
 import { TOPICS, scenarios } from '../../content/library';
+import { MATH_LABEL } from '../../content/skillLabels';
+import { topMistake } from '../../lib/adaptive';
+import { reasonLabel } from '../../lib/mistakeLabels';
 import { checkPin, getFamilyInfo, setFamilyInfo, wipeSecure } from '../../lib/secure';
 import { isCloudConfigured, hasParentSession } from '../../lib/supabase';
 import { deleteCloudData, signInParent, signOutParent } from '../../lib/sync';
@@ -173,7 +176,7 @@ function ProgressTab() {
     <>
       <Card>
         <H>This week at a glance</H>
-        <P>📅 Practice days (last 60): {p.practiceDays.length}</P>
+        <P>📅 Practice days (last 60): {p.practiceDays.length} · ⭐ effort points: {p.effortPoints ?? 0}</P>
         <P>💭 Questions asked: {p.questionsAsked}{topTopics.length ? ` · favorite topics: ${topTopics.map(([t, n]) => `${t} (${n})`).join(', ')}` : ''}</P>
         <P>📖 Stories read: {p.storiesRead.length} · stories written together: {p.storiesWritten}</P>
         <P>🎨 Creations saved: {p.creations}</P>
@@ -183,12 +186,23 @@ function ProgressTab() {
       </Card>
       <Card>
         <H>{roomInfo.math.emoji} Math Gym levels</H>
+        <P soft>Levels move up with steady first-try success and never drop after one bad moment. Points reward effort, never speed.</P>
         {Object.entries(p.math).length ? (
-          Object.entries(p.math).map(([skill, m]) => (
-            <P key={skill}>
-              {skill}: level {m!.level} · {m!.correct}/{m!.attempts} first tries right
-            </P>
-          ))
+          Object.entries(p.math).map(([skill, m]) => {
+            const tm = topMistake(m);
+            const sk = skill as keyof typeof MATH_LABEL;
+            return (
+              <View key={skill} style={st.flag}>
+                <Text style={{ fontFamily: fonts.heavy, color: colors.ink }}>
+                  {MATH_LABEL[sk] ?? skill}: level {m!.level} · {m!.correct} of {m!.attempts} right on the first try
+                </Text>
+                <Text style={{ color: colors.inkSoft }}>
+                  Tried again and solved: {m!.efforts ?? 0} · hints used: {m!.hintsUsed ?? 0}
+                </Text>
+                {tm ? <Text style={{ color: colors.ink }}>Most common slip: {reasonLabel(tm.reason)} ({tm.count}×)</Text> : null}
+              </View>
+            );
+          })
         ) : (
           <P soft>No practice yet.</P>
         )}

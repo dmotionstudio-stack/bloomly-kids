@@ -1,5 +1,6 @@
 import { guide, type VoiceStyle } from '../character/persona';
 import type { StickerId } from '../content/stickers';
+import type { SkillProgress } from '../lib/adaptive';
 import type { MathSkill } from '../safety/ageBands';
 import type { AgeBand, HelplineRegion, RedirectCategory, Room } from '../safety/types';
 
@@ -47,14 +48,8 @@ export interface Usage {
   bonusMinutes: number;
 }
 
-export interface MathSkillProgress {
-  level: number;
-  attempts: number;
-  correct: number;
-  /** Consecutive correct answers at the current level (for adaptive difficulty). */
-  run: number;
-  misses: number;
-}
+/** Per-topic adaptive progress (level, accuracy, effort and the mistakes made). See lib/adaptive.ts. */
+export type MathSkillProgress = SkillProgress;
 
 export interface Progress {
   questionsAsked: number;
@@ -73,6 +68,8 @@ export interface Progress {
   /** Sticker book: when each sticker was earned. Never taken away. */
   stickers: Partial<Record<StickerId, string>>;
   mathTries: number;
+  /** Effort points from Math Gym, Reading and Homework (trying, retrying, using hints; never speed). */
+  effortPoints?: number;
 }
 
 export interface FlaggedMoment {
@@ -153,6 +150,7 @@ export function initialState(): AppState {
       creations: 0,
       stickers: {},
       mathTries: 0,
+      effortPoints: 0,
     },
     flags: [],
     gallery: [],

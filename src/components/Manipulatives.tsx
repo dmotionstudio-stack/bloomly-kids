@@ -16,7 +16,140 @@ export function Manipulative({ visual, width = 320 }: { visual: Visual; width?: 
       return <NumberLine start={visual.start} hop={visual.hop} max={visual.max} width={width} />;
     case 'pizza':
       return <Pizza slices={visual.slices} colored={visual.colored} size={Math.min(width, 220)} />;
+    case 'array':
+      return <ArrayGrid rows={visual.rows} cols={visual.cols} width={width} />;
+    case 'clock':
+      return <Clock hour={visual.hour} minute={visual.minute} size={Math.min(width, 240)} />;
+    case 'coins':
+      return <Coins values={visual.values} width={width} />;
+    case 'fractionbars':
+      return <FractionBars bars={visual.bars} width={width} />;
+    case 'none':
+      return null;
   }
+}
+
+/** Rows and columns of dots: a times fact as an array. */
+function ArrayGrid({ rows, cols, width }: { rows: number; cols: number; width: number }) {
+  const gap = 4;
+  const dot = Math.max(8, Math.min(22, Math.floor((width - gap * (cols + 1)) / cols / 2)));
+  const w = cols * (dot * 2 + gap) + gap;
+  const h = rows * (dot * 2 + gap) + gap;
+  return (
+    <View accessibilityLabel={`${rows} rows of ${cols} dots`} style={{ alignItems: 'center' }}>
+      <Svg width={w} height={h}>
+        {Array.from({ length: rows * cols }, (_, i) => (
+          <Circle
+            key={i}
+            cx={gap + dot + (i % cols) * (dot * 2 + gap)}
+            cy={gap + dot + Math.floor(i / cols) * (dot * 2 + gap)}
+            r={dot}
+            fill={Math.floor(i / cols) % 2 === 0 ? '#4C9BE8' : '#F59E42'}
+          />
+        ))}
+      </Svg>
+    </View>
+  );
+}
+
+/** An analog clock with accurate hands (the hour hand creeps between numbers). */
+function Clock({ hour, minute, size }: { hour: number; minute: number; size: number }) {
+  const c = size / 2;
+  const r = c - 8;
+  const pt = (deg: number, len: number) => ({ x: c + len * Math.sin((deg * Math.PI) / 180), y: c - len * Math.cos((deg * Math.PI) / 180) });
+  const hourDeg = (hour % 12) * 30 + minute * 0.5;
+  const minDeg = minute * 6;
+  const hp = pt(hourDeg, r * 0.5);
+  const mp = pt(minDeg, r * 0.78);
+  return (
+    <View accessibilityLabel="An analog clock" style={{ alignItems: 'center' }}>
+      <Svg width={size} height={size}>
+        <Circle cx={c} cy={c} r={r} fill="#FFFDF5" stroke="#2F5D46" strokeWidth={4} />
+        {Array.from({ length: 60 }, (_, i) => {
+          const major = i % 5 === 0;
+          const a = pt(i * 6, r - 2);
+          const b = pt(i * 6, r - (major ? 12 : 6));
+          return <Line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#2F5D46" strokeWidth={major ? 2.5 : 1} />;
+        })}
+        {Array.from({ length: 12 }, (_, i) => {
+          const p = pt((i + 1) * 30, r - 26);
+          return (
+            <SvgText key={i} x={p.x} y={p.y + 6} fontSize={size * 0.085} fontWeight="bold" textAnchor="middle" fill="#2B3A33">
+              {i + 1}
+            </SvgText>
+          );
+        })}
+        <Line x1={c} y1={c} x2={hp.x} y2={hp.y} stroke="#E94B3C" strokeWidth={7} strokeLinecap="round" />
+        <Line x1={c} y1={c} x2={mp.x} y2={mp.y} stroke="#4C9BE8" strokeWidth={4} strokeLinecap="round" />
+        <Circle cx={c} cy={c} r={5} fill="#2B3A33" />
+      </Svg>
+    </View>
+  );
+}
+
+const COIN_STYLE: Record<number, { fill: string; stroke: string; label: string; r: number }> = {
+  1: { fill: '#C98A5A', stroke: '#8B5E3C', label: '1¢', r: 15 },
+  5: { fill: '#C9CED6', stroke: '#8A929E', label: '5¢', r: 18 },
+  10: { fill: '#DDE1E7', stroke: '#9AA2AE', label: '10¢', r: 14 },
+  25: { fill: '#D4D8DE', stroke: '#8A929E', label: '25¢', r: 21 },
+  100: { fill: '#9ED6A4', stroke: '#4C9B5A', label: '$1', r: 24 },
+};
+
+/** Coins and dollar bills laid out in rows, each labelled with its value. */
+function Coins({ values, width }: { values: number[]; width: number }) {
+  const maxR = 24;
+  const slot = maxR * 2 + 8;
+  const perRow = Math.max(1, Math.floor(width / slot));
+  const rows = Math.ceil(values.length / perRow);
+  return (
+    <View accessibilityLabel={`Coins: ${values.join(', ')} cents`} style={{ alignItems: 'center' }}>
+      <Svg width={Math.min(width, perRow * slot)} height={rows * slot}>
+        {values.map((v, i) => {
+          const st = COIN_STYLE[v] ?? COIN_STYLE[1];
+          const x = (i % perRow) * slot + slot / 2;
+          const y = Math.floor(i / perRow) * slot + slot / 2;
+          return (
+            <G key={i}>
+              <Circle cx={x} cy={y} r={st.r} fill={st.fill} stroke={st.stroke} strokeWidth={3} />
+              <SvgText x={x} y={y + 5} fontSize={st.r * 0.7} fontWeight="bold" textAnchor="middle" fill="#2B3A33">
+                {st.label}
+              </SvgText>
+            </G>
+          );
+        })}
+      </Svg>
+    </View>
+  );
+}
+
+/** Bars cut into equal parts with some parts shaded, stacked so they can be compared by eye. */
+function FractionBars({ bars, width }: { bars: { parts: number; shaded: number }[]; width: number }) {
+  const w = Math.min(width, 420);
+  const h = 34;
+  const gap = 12;
+  return (
+    <View accessibilityLabel={bars.map((b) => `${b.shaded} of ${b.parts} parts shaded`).join(', ')} style={{ alignItems: 'center' }}>
+      <Svg width={w} height={bars.length * (h + gap)}>
+        {bars.map((b, bi) => (
+          <G key={bi}>
+            {Array.from({ length: b.parts }, (_, i) => (
+              <Rect
+                key={i}
+                x={(i * w) / b.parts + 1}
+                y={bi * (h + gap)}
+                width={w / b.parts - 2}
+                height={h}
+                rx={5}
+                fill={i < b.shaded ? '#F26B5B' : '#FBE3A1'}
+                stroke="#C98A3E"
+                strokeWidth={2}
+              />
+            ))}
+          </G>
+        ))}
+      </Svg>
+    </View>
+  );
 }
 
 /** Tens as rods, ones as cubes, one colour per addend. */
