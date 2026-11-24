@@ -1,0 +1,312 @@
+{
+  "_about": "Curated reading and spelling content for the Reading room. Levels 1-4 per skill (comprehension has 1-3), with separate content for ages 4-7 ('young') and 8-12 ('older'). Everything here is written in advance; the app never asks an AI to invent it. TODO(educator-review): have a literacy teacher review word lists, levels and passages before launch.",
+  "phonics": {
+    "young": {
+      "beginning": [
+        { "word": "bat", "emoji": "🦇", "sound": "b", "level": 1 },
+        { "word": "cat", "emoji": "🐱", "sound": "c", "level": 1 },
+        { "word": "dog", "emoji": "🐶", "sound": "d", "level": 1 },
+        { "word": "fish", "emoji": "🐟", "sound": "f", "level": 1 },
+        { "word": "goat", "emoji": "🐐", "sound": "g", "level": 1 },
+        { "word": "hat", "emoji": "🎩", "sound": "h", "level": 1 },
+        { "word": "jet", "emoji": "✈️", "sound": "j", "level": 1 },
+        { "word": "kite", "emoji": "🪁", "sound": "k", "level": 1 },
+        { "word": "lion", "emoji": "🦁", "sound": "l", "level": 1 },
+        { "word": "moon", "emoji": "🌙", "sound": "m", "level": 1 },
+        { "word": "nut", "emoji": "🥜", "sound": "n", "level": 1 },
+        { "word": "pig", "emoji": "🐷", "sound": "p", "level": 1 },
+        { "word": "rain", "emoji": "☔", "sound": "r", "level": 1 },
+        { "word": "sun", "emoji": "☀️", "sound": "s", "level": 1 },
+        { "word": "tent", "emoji": "⛺", "sound": "t", "level": 1 },
+        { "word": "van", "emoji": "🚐", "sound": "v", "level": 1 },
+        { "word": "web", "emoji": "🕸️", "sound": "w", "level": 1 },
+        { "word": "zebra", "emoji": "🦓", "sound": "z", "level": 1 },
+        { "word": "ship", "emoji": "🚢", "sound": "sh", "level": 3 },
+        { "word": "chair", "emoji": "🪑", "sound": "ch", "level": 3 },
+        { "word": "thumb", "emoji": "👍", "sound": "th", "level": 3 },
+        { "word": "whale", "emoji": "🐋", "sound": "wh", "level": 3 },
+        { "word": "star", "emoji": "⭐", "sound": "st", "level": 3 },
+        { "word": "frog", "emoji": "🐸", "sound": "fr", "level": 3 },
+        { "word": "snake", "emoji": "🐍", "sound": "sn", "level": 3 },
+        { "word": "tree", "emoji": "🌳", "sound": "tr", "level": 3 },
+        { "word": "flag", "emoji": "🏁", "sound": "fl", "level": 3 },
+        { "word": "drum", "emoji": "🥁", "sound": "dr", "level": 3 },
+        { "word": "crab", "emoji": "🦀", "sound": "cr", "level": 3 }
+      ],
+      "rhymes": [
+        { "family": "at", "words": ["cat", "hat", "bat", "mat", "sat", "rat"] },
+        { "family": "an", "words": ["can", "fan", "man", "pan", "van", "ran"] },
+        { "family": "ig", "words": ["pig", "big", "dig", "wig", "fig"] },
+        { "family": "op", "words": ["hop", "top", "mop", "pop", "stop"] },
+        { "family": "og", "words": ["dog", "log", "frog", "fog", "jog"] },
+        { "family": "ug", "words": ["bug", "hug", "mug", "rug", "jug"] },
+        { "family": "en", "words": ["ten", "hen", "pen", "men", "den"] },
+        { "family": "in", "words": ["pin", "win", "fin", "tin", "bin"] },
+        { "family": "ake", "words": ["cake", "lake", "make", "bake", "snake"] },
+        { "family": "ay", "words": ["day", "play", "say", "hay", "stay"] }
+      ],
+      "vowels": [
+        { "vowel": "a", "long": ["cake", "rain", "late", "gate"], "short": ["cat", "map", "sat", "hat"] },
+        { "vowel": "e", "long": ["bee", "tree", "feet", "green"], "short": ["bed", "pet", "red", "ten"] },
+        { "vowel": "i", "long": ["bike", "kite", "time", "five"], "short": ["pig", "sit", "win", "big"] },
+        { "vowel": "o", "long": ["home", "rope", "boat", "nose"], "short": ["dog", "hop", "top", "pot"] },
+        { "vowel": "u", "long": ["cube", "mule", "flute"], "short": ["cup", "bug", "sun", "run"] }
+      ]
+    },
+    "older": {
+      "syllables": [
+        { "word": "pencil", "count": 2 },
+        { "word": "window", "count": 2 },
+        { "word": "garden", "count": 2 },
+        { "word": "notebook", "count": 2 },
+        { "word": "rainbow", "count": 2 },
+        { "word": "elephant", "count": 3 },
+        { "word": "banana", "count": 3 },
+        { "word": "computer", "count": 3 },
+        { "word": "tomato", "count": 3 },
+        { "word": "butterfly", "count": 3 },
+        { "word": "strawberry", "count": 3 },
+        { "word": "umbrella", "count": 3 },
+        { "word": "dinosaur", "count": 3 },
+        { "word": "library", "count": 3 },
+        { "word": "bicycle", "count": 3 },
+        { "word": "calendar", "count": 3 },
+        { "word": "beautiful", "count": 3 },
+        { "word": "adventure", "count": 3 },
+        { "word": "watermelon", "count": 4 },
+        { "word": "alligator", "count": 4 },
+        { "word": "celebration", "count": 4 },
+        { "word": "hippopotamus", "count": 5 },
+        { "word": "refrigerator", "count": 5 },
+        { "word": "imagination", "count": 5 }
+      ],
+      "prefixes": [
+        { "part": "un-", "meaning": "not", "examples": ["unhappy", "unfair", "unkind"] },
+        { "part": "re-", "meaning": "again", "examples": ["redo", "rewrite", "rebuild"] },
+        { "part": "pre-", "meaning": "before", "examples": ["preview", "preheat", "prepay"] },
+        { "part": "dis-", "meaning": "the opposite of", "examples": ["dislike", "disagree", "disappear"] },
+        { "part": "mis-", "meaning": "wrongly", "examples": ["misspell", "misread", "misplace"] },
+        { "part": "over-", "meaning": "too much", "examples": ["overcook", "overdo", "overfill"] },
+        { "part": "sub-", "meaning": "under", "examples": ["submarine", "subway", "subzero"] }
+      ],
+      "suffixes": [
+        { "part": "-ful", "meaning": "full of", "examples": ["joyful", "careful", "helpful"] },
+        { "part": "-less", "meaning": "without", "examples": ["careless", "hopeless", "fearless"] },
+        { "part": "-able", "meaning": "able to be", "examples": ["washable", "readable", "breakable"] },
+        { "part": "-ment", "meaning": "the result of", "examples": ["enjoyment", "movement", "payment"] },
+        { "part": "-ness", "meaning": "the state of being", "examples": ["kindness", "darkness", "sadness"] },
+        { "part": "-er", "meaning": "a person who", "examples": ["teacher", "farmer", "singer"] },
+        { "part": "-ly", "meaning": "in a way that is", "examples": ["slowly", "quickly", "gently"] }
+      ],
+      "roots": [
+        { "part": "bio", "meaning": "life", "examples": ["biology", "biography"] },
+        { "part": "aqua", "meaning": "water", "examples": ["aquarium", "aquatic"] },
+        { "part": "tele", "meaning": "far away", "examples": ["telephone", "television"] },
+        { "part": "graph", "meaning": "write or draw", "examples": ["autograph", "photograph"] },
+        { "part": "port", "meaning": "carry", "examples": ["transport", "import"] },
+        { "part": "scope", "meaning": "to look at", "examples": ["telescope", "microscope"] },
+        { "part": "rupt", "meaning": "break", "examples": ["erupt", "interrupt"] },
+        { "part": "spect", "meaning": "look", "examples": ["inspect", "spectator"] },
+        { "part": "micro", "meaning": "very small", "examples": ["microscope", "microphone"] },
+        { "part": "geo", "meaning": "earth", "examples": ["geography", "geology"] }
+      ]
+    }
+  },
+  "sightWords": [
+    { "level": 1, "band": "4-7", "words": ["the", "and", "a", "to", "you", "it", "is", "in", "my", "we", "me", "he", "she", "at", "go", "no", "up", "on", "can", "big"] },
+    { "level": 2, "band": "4-7", "words": ["said", "was", "are", "have", "they", "with", "for", "one", "see", "like", "come", "look", "play", "want", "here", "what", "this", "that", "but", "not"] },
+    { "level": 3, "band": "4-7", "words": ["because", "where", "there", "their", "would", "could", "should", "again", "very", "about", "after", "every", "little", "people", "friend", "water", "school", "mother", "father", "other"] },
+    { "level": 4, "band": "4-7", "words": ["through", "thought", "enough", "though", "together", "beautiful", "favorite", "different", "another", "laugh", "answer", "always", "animals", "around", "before", "believe", "caught", "early"] },
+    { "level": 1, "band": "8-12", "words": ["because", "friend", "people", "again", "different", "favorite", "answer", "beautiful", "enough", "thought", "through", "together", "almost", "always", "laugh"] },
+    { "level": 2, "band": "8-12", "words": ["although", "behind", "between", "brought", "country", "daughter", "during", "eight", "example", "family", "important", "question", "special", "surprise", "probably"] },
+    { "level": 3, "band": "8-12", "words": ["knowledge", "necessary", "receive", "definitely", "environment", "government", "interesting", "library", "restaurant", "vegetable", "bicycle", "calendar", "Wednesday", "language", "neighbor"] },
+    { "level": 4, "band": "8-12", "words": ["acquire", "appreciate", "conscience", "embarrass", "guarantee", "immediately", "maintenance", "occasionally", "privilege", "rhythm", "vacuum", "yacht", "millennium", "parallel", "temperature"] }
+  ],
+  "spelling": [
+    { "band": "4-7", "level": 1, "word": "cat", "sentence": "The cat sat on the mat." },
+    { "band": "4-7", "level": 1, "word": "dog", "sentence": "The dog likes to run." },
+    { "band": "4-7", "level": 1, "word": "sun", "sentence": "The sun is warm today." },
+    { "band": "4-7", "level": 1, "word": "hat", "sentence": "I wear a hat in the sun." },
+    { "band": "4-7", "level": 1, "word": "pig", "sentence": "The pig rolls in the mud." },
+    { "band": "4-7", "level": 1, "word": "bed", "sentence": "I go to bed at night." },
+    { "band": "4-7", "level": 1, "word": "cup", "sentence": "She fills the cup with milk." },
+    { "band": "4-7", "level": 1, "word": "red", "sentence": "The apple is red." },
+    { "band": "4-7", "level": 1, "word": "map", "sentence": "We look at the map." },
+    { "band": "4-7", "level": 1, "word": "hug", "sentence": "I give my mom a hug." },
+    { "band": "4-7", "level": 2, "word": "ship", "sentence": "A big ship sails the sea." },
+    { "band": "4-7", "level": 2, "word": "chip", "sentence": "He eats a crunchy chip." },
+    { "band": "4-7", "level": 2, "word": "thin", "sentence": "The paper is thin." },
+    { "band": "4-7", "level": 2, "word": "frog", "sentence": "The frog jumps in the pond." },
+    { "band": "4-7", "level": 2, "word": "jump", "sentence": "I can jump very high." },
+    { "band": "4-7", "level": 2, "word": "stop", "sentence": "Stop at the red light." },
+    { "band": "4-7", "level": 2, "word": "nest", "sentence": "The bird sits in the nest." },
+    { "band": "4-7", "level": 2, "word": "drum", "sentence": "He plays the drum." },
+    { "band": "4-7", "level": 2, "word": "milk", "sentence": "I drink a glass of milk." },
+    { "band": "4-7", "level": 2, "word": "lamp", "sentence": "The lamp lights up the room." },
+    { "band": "4-7", "level": 3, "word": "cake", "sentence": "We bake a cake for Dad." },
+    { "band": "4-7", "level": 3, "word": "bike", "sentence": "I ride my bike to the park." },
+    { "band": "4-7", "level": 3, "word": "home", "sentence": "It is time to go home." },
+    { "band": "4-7", "level": 3, "word": "rain", "sentence": "The rain taps on the window." },
+    { "band": "4-7", "level": 3, "word": "boat", "sentence": "The boat floats on the lake." },
+    { "band": "4-7", "level": 3, "word": "tree", "sentence": "A bird sits in the tree." },
+    { "band": "4-7", "level": 3, "word": "light", "sentence": "Turn on the light please." },
+    { "band": "4-7", "level": 3, "word": "moon", "sentence": "The moon is bright tonight." },
+    { "band": "4-7", "level": 3, "word": "green", "sentence": "The grass is green." },
+    { "band": "4-7", "level": 3, "word": "snow", "sentence": "We play in the snow." },
+    { "band": "4-7", "level": 4, "word": "rabbit", "sentence": "The rabbit hops in the garden." },
+    { "band": "4-7", "level": 4, "word": "happy", "sentence": "I am happy to see you." },
+    { "band": "4-7", "level": 4, "word": "window", "sentence": "Look out of the window." },
+    { "band": "4-7", "level": 4, "word": "garden", "sentence": "We plant seeds in the garden." },
+    { "band": "4-7", "level": 4, "word": "pencil", "sentence": "I draw with a pencil." },
+    { "band": "4-7", "level": 4, "word": "monkey", "sentence": "The monkey swings from a branch." },
+    { "band": "4-7", "level": 4, "word": "flower", "sentence": "She picks a pretty flower." },
+    { "band": "4-7", "level": 4, "word": "basket", "sentence": "The basket is full of apples." },
+    { "band": "4-7", "level": 4, "word": "winter", "sentence": "It is cold in winter." },
+    { "band": "4-7", "level": 4, "word": "orange", "sentence": "I peel an orange for lunch." },
+    { "band": "8-12", "level": 1, "word": "friend", "sentence": "My best friend lives next door." },
+    { "band": "8-12", "level": 1, "word": "because", "sentence": "I smiled because the day was sunny." },
+    { "band": "8-12", "level": 1, "word": "again", "sentence": "Please read the story again." },
+    { "band": "8-12", "level": 1, "word": "people", "sentence": "Many people came to the show." },
+    { "band": "8-12", "level": 1, "word": "heard", "sentence": "I heard a bird singing." },
+    { "band": "8-12", "level": 1, "word": "world", "sentence": "The world is full of wonders." },
+    { "band": "8-12", "level": 1, "word": "school", "sentence": "We walk to school together." },
+    { "band": "8-12", "level": 1, "word": "enough", "sentence": "Is there enough food for everyone?" },
+    { "band": "8-12", "level": 1, "word": "through", "sentence": "We walked through the park." },
+    { "band": "8-12", "level": 1, "word": "might", "sentence": "It might rain this afternoon." },
+    { "band": "8-12", "level": 2, "word": "running", "sentence": "She was running down the hill." },
+    { "band": "8-12", "level": 2, "word": "stopped", "sentence": "The bus stopped at the corner." },
+    { "band": "8-12", "level": 2, "word": "happier", "sentence": "I feel happier when I help." },
+    { "band": "8-12", "level": 2, "word": "babies", "sentence": "The babies laughed and clapped." },
+    { "band": "8-12", "level": 2, "word": "careful", "sentence": "Be careful on the wet floor." },
+    { "band": "8-12", "level": 2, "word": "quickly", "sentence": "He quickly finished his homework." },
+    { "band": "8-12", "level": 2, "word": "writing", "sentence": "She is writing a letter." },
+    { "band": "8-12", "level": 2, "word": "making", "sentence": "We are making a poster." },
+    { "band": "8-12", "level": 2, "word": "hurried", "sentence": "They hurried to catch the train." },
+    { "band": "8-12", "level": 2, "word": "tomatoes", "sentence": "We grew tomatoes this summer." },
+    { "band": "8-12", "level": 3, "word": "receive", "sentence": "I hope to receive a letter soon." },
+    { "band": "8-12", "level": 3, "word": "believe", "sentence": "I believe you can do it." },
+    { "band": "8-12", "level": 3, "word": "weight", "sentence": "The weight of the bag surprised me." },
+    { "band": "8-12", "level": 3, "word": "neighbor", "sentence": "Our neighbor waters the flowers." },
+    { "band": "8-12", "level": 3, "word": "separate", "sentence": "Please separate the red and blue pens." },
+    { "band": "8-12", "level": 3, "word": "library", "sentence": "We borrowed books from the library." },
+    { "band": "8-12", "level": 3, "word": "February", "sentence": "My birthday is in February." },
+    { "band": "8-12", "level": 3, "word": "Wednesday", "sentence": "The club meets on Wednesday." },
+    { "band": "8-12", "level": 3, "word": "island", "sentence": "A small island sat far from shore." },
+    { "band": "8-12", "level": 3, "word": "answer", "sentence": "Can you answer the question?" },
+    { "band": "8-12", "level": 4, "word": "necessary", "sentence": "It is necessary to drink water." },
+    { "band": "8-12", "level": 4, "word": "definitely", "sentence": "I will definitely be there." },
+    { "band": "8-12", "level": 4, "word": "government", "sentence": "The government builds roads." },
+    { "band": "8-12", "level": 4, "word": "environment", "sentence": "We care for the environment." },
+    { "band": "8-12", "level": 4, "word": "rhythm", "sentence": "The drums kept a steady rhythm." },
+    { "band": "8-12", "level": 4, "word": "occasion", "sentence": "Her birthday was a special occasion." },
+    { "band": "8-12", "level": 4, "word": "embarrass", "sentence": "I did not mean to embarrass you." },
+    { "band": "8-12", "level": 4, "word": "restaurant", "sentence": "We ate dinner at a restaurant." },
+    { "band": "8-12", "level": 4, "word": "guarantee", "sentence": "I guarantee it will be fun." },
+    { "band": "8-12", "level": 4, "word": "immediately", "sentence": "Please come immediately." }
+  ],
+  "passages": [
+    {
+      "id": "red-kite", "title": "The Red Kite", "emoji": "🪁", "level": 1, "bands": ["4-7"],
+      "text": "Sam has a red kite. The wind is strong. The kite goes up, up, up! Sam smiles.",
+      "questions": [
+        { "q": "What color is the kite?", "choices": ["red", "blue", "green"], "answer": 0, "kind": "literal", "evidence": 0 },
+        { "q": "Where does the kite go?", "choices": ["down", "up", "in the water"], "answer": 1, "kind": "literal", "evidence": 2 },
+        { "q": "How does Sam feel at the end?", "choices": ["sad", "happy", "scared"], "answer": 1, "kind": "inference", "evidence": 3 }
+      ]
+    },
+    {
+      "id": "pip-pup", "title": "Pip the Pup", "emoji": "🐶", "level": 1, "bands": ["4-7"],
+      "text": "Pip is a little pup. Pip likes to dig in the yard. He finds a bone. Pip wags his tail.",
+      "questions": [
+        { "q": "What does Pip like to do?", "choices": ["swim", "dig", "sleep"], "answer": 1, "kind": "literal", "evidence": 1 },
+        { "q": "What does Pip find?", "choices": ["a ball", "a hat", "a bone"], "answer": 2, "kind": "literal", "evidence": 2 },
+        { "q": "Why does Pip wag his tail?", "choices": ["He is happy", "He is cold", "He is lost"], "answer": 0, "kind": "inference", "evidence": 3 }
+      ]
+    },
+    {
+      "id": "rainy-day", "title": "Rainy Day", "emoji": "🌧️", "level": 2, "bands": ["4-7"],
+      "text": "It was a rainy day, so Mia could not play outside. She got her box of crayons. Mia drew a big yellow sun on her paper. Soon the room felt bright and cheerful.",
+      "questions": [
+        { "q": "Why could Mia not play outside?", "choices": ["It was raining", "She was tired", "It was night"], "answer": 0, "kind": "literal", "evidence": 0 },
+        { "q": "What did Mia draw?", "choices": ["a rainbow", "a yellow sun", "a house"], "answer": 1, "kind": "literal", "evidence": 2 },
+        { "q": "How did Mia make her rainy day better?", "choices": ["She made something cheerful", "She went to sleep", "She went outside"], "answer": 0, "kind": "inference", "evidence": 3 }
+      ]
+    },
+    {
+      "id": "lost-mitten", "title": "The Lost Mitten", "emoji": "🧤", "level": 2, "bands": ["4-7"],
+      "text": "Ben lost a blue mitten at the park. He looked under the slide. He looked by the swings. A girl found it on the bench and gave it back. Ben said, Thank you!",
+      "questions": [
+        { "q": "Where did Ben lose the mitten?", "choices": ["at school", "at the park", "at home"], "answer": 1, "kind": "literal", "evidence": 0 },
+        { "q": "Where was the mitten?", "choices": ["on the bench", "under the slide", "by the swings"], "answer": 0, "kind": "literal", "evidence": 3 },
+        { "q": "How did Ben feel when he got it back?", "choices": ["angry", "thankful", "bored"], "answer": 1, "kind": "inference", "evidence": 4 }
+      ]
+    },
+    {
+      "id": "bees-at-work", "title": "Bees at Work", "emoji": "🐝", "level": 3, "bands": ["4-7"],
+      "text": "Bees fly from flower to flower. They drink sweet nectar. Back at the hive, they turn the nectar into honey. Each bee has a job, and working together makes the hive strong.",
+      "questions": [
+        { "q": "What do bees drink from flowers?", "choices": ["water", "nectar", "milk"], "answer": 1, "kind": "literal", "evidence": 1 },
+        { "q": "Where do bees make honey?", "choices": ["in the hive", "in a tree", "in the grass"], "answer": 0, "kind": "literal", "evidence": 2 },
+        { "q": "What does the word hive mean here?", "choices": ["a flower", "a home for bees", "a kind of honey"], "answer": 1, "kind": "vocab", "evidence": 2 }
+      ]
+    },
+    {
+      "id": "library-mystery", "title": "The Library Mystery", "emoji": "📚", "level": 1, "bands": ["8-12"],
+      "text": "Every morning, Mr. Lee found one book missing from the school library shelf. On Tuesday, he left a note that said, Please return the book. On Wednesday, the book was back, with a small drawing of a smiling cat tucked inside.",
+      "questions": [
+        { "q": "What did Mr. Lee leave on Tuesday?", "choices": ["a note", "a drawing", "a new book"], "answer": 0, "kind": "literal", "evidence": 1 },
+        { "q": "What can you tell about the person who borrowed the book?", "choices": ["They were unfriendly", "They were thoughtful and returned it", "They did not like cats"], "answer": 1, "kind": "inference", "evidence": 2 },
+        { "q": "What does tucked inside mean?", "choices": ["placed neatly inside", "thrown away", "hidden on the shelf"], "answer": 0, "kind": "vocab", "evidence": 2 }
+      ]
+    },
+    {
+      "id": "turtle-tracks", "title": "Turtle Tracks", "emoji": "🐢", "level": 1, "bands": ["8-12"],
+      "text": "Scientists marked the shells of baby turtles with tiny dots of paint. Years later, they spotted a turtle with the dots on a beach far away. This showed that turtles can travel thousands of miles and still return to the place they were born.",
+      "questions": [
+        { "q": "How did the scientists recognize the turtle?", "choices": ["by its size", "by the dots on its shell", "by its color"], "answer": 1, "kind": "literal", "evidence": 1 },
+        { "q": "What did this discovery show?", "choices": ["Turtles can travel far and come back", "Turtles cannot swim", "Paint is harmful"], "answer": 0, "kind": "inference", "evidence": 2 },
+        { "q": "What does spotted mean in this passage?", "choices": ["covered with spots", "noticed or saw", "painted"], "answer": 1, "kind": "vocab", "evidence": 1 }
+      ]
+    },
+    {
+      "id": "quiet-garden", "title": "The Quiet Garden", "emoji": "🌻", "level": 2, "bands": ["8-12"],
+      "text": "Nora's grandfather had planted a garden behind the old house, but after he moved away, weeds crept over the paths. Nora spent the whole summer pulling weeds, planting seeds, and watering the dry soil. In September, the first sunflowers opened, tall and golden. Nora stood among them and smiled. She wished her grandfather could see what she had done.",
+      "questions": [
+        { "q": "What did Nora do all summer?", "choices": ["She moved away", "She fixed up the garden", "She painted the house"], "answer": 1, "kind": "literal", "evidence": 1 },
+        { "q": "Why did Nora smile at the end?", "choices": ["She felt proud of her work", "She was tired of the garden", "She wanted to leave"], "answer": 0, "kind": "inference", "evidence": 3 },
+        { "q": "What does the last sentence suggest about Nora and her grandfather?", "choices": ["They had an argument", "She cares about him and misses him", "She forgot about him"], "answer": 1, "kind": "inference", "evidence": 4 },
+        { "q": "What does crept mean here?", "choices": ["moved slowly and quietly", "jumped quickly", "stopped growing"], "answer": 0, "kind": "vocab", "evidence": 0 }
+      ]
+    },
+    {
+      "id": "inventors-problem", "title": "The Inventor's Problem", "emoji": "💡", "level": 2, "bands": ["8-12"],
+      "text": "Maya wanted to build a machine to water her tomato plants while she was away. Her first design leaked and flooded the porch. Her second design watered the plants too slowly. She studied how a dripping faucet works and built a third version with a tiny hole in a bottle. This time, each plant got a few drops every hour. Maya learned that failing at first is a normal part of inventing.",
+      "questions": [
+        { "q": "How many designs did Maya try?", "choices": ["two", "three", "four"], "answer": 1, "kind": "literal", "evidence": 3 },
+        { "q": "Why did the second design not work?", "choices": ["It leaked", "It was too slow", "It was too big"], "answer": 1, "kind": "literal", "evidence": 2 },
+        { "q": "What lesson did Maya learn?", "choices": ["Machines never work", "Mistakes are a normal part of inventing", "Plants do not need water"], "answer": 1, "kind": "inference", "evidence": 5 },
+        { "q": "What does design mean here?", "choices": ["a plan for how to build something", "a kind of plant", "a type of faucet"], "answer": 0, "kind": "vocab", "evidence": 0 }
+      ]
+    },
+    {
+      "id": "how-sound-travels", "title": "How Sound Travels", "emoji": "🔊", "level": 3, "bands": ["8-12"],
+      "text": "Sound is made when something vibrates, which means it moves back and forth very quickly. These vibrations push on the air around them, making invisible waves. When the waves reach your ear, your eardrum vibrates too, and your brain turns that signal into the sound you hear. In space there is no air, so nothing can carry the vibrations, and no sound can travel.",
+      "questions": [
+        { "q": "What makes a sound?", "choices": ["a vibration", "light", "heat"], "answer": 0, "kind": "literal", "evidence": 0 },
+        { "q": "What carries the vibrations to your ear?", "choices": ["water", "air", "paper"], "answer": 1, "kind": "literal", "evidence": 1 },
+        { "q": "Why is space silent?", "choices": ["It is too dark", "There is no air to carry vibrations", "Nothing vibrates there"], "answer": 1, "kind": "inference", "evidence": 3 },
+        { "q": "What does vibrates mean?", "choices": ["moves back and forth quickly", "gets very hot", "stays perfectly still"], "answer": 0, "kind": "vocab", "evidence": 0 }
+      ]
+    },
+    {
+      "id": "rainforest-layers", "title": "Layers of the Rainforest", "emoji": "🌴", "level": 3, "bands": ["8-12"],
+      "text": "The rainforest has four layers. At the very top, tall emergent trees poke above the leaves into the sunlight. Below them, the thick canopy forms a green roof where most animals live. The understory is dim and damp, and the forest floor is darkest of all, because very little light reaches the ground. Fallen leaves rot quickly there, feeding the soil.",
+      "questions": [
+        { "q": "Which layer is the tallest?", "choices": ["the canopy", "the emergent layer", "the understory"], "answer": 1, "kind": "literal", "evidence": 1 },
+        { "q": "Why is the forest floor so dark?", "choices": ["Very little light reaches it", "It is always night there", "The soil is black"], "answer": 0, "kind": "literal", "evidence": 3 },
+        { "q": "Why do fallen leaves matter to the forest?", "choices": ["They block the rain", "They rot and feed the soil", "They scare the animals"], "answer": 1, "kind": "inference", "evidence": 4 },
+        { "q": "What does canopy mean here?", "choices": ["a roof of leaves and branches", "a kind of animal", "a river"], "answer": 0, "kind": "vocab", "evidence": 2 }
+      ]
+    }
+  ]
+}
