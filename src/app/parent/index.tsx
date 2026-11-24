@@ -12,9 +12,10 @@ import { PinPad } from '../../components/parentGate';
 import { Btn, Card, Chip, H, P, Screen, styles, Toggle } from '../../components/ui';
 import { PRIVACY_NOTICE } from '../../content/privacyNotice';
 import { TOPICS, scenarios } from '../../content/library';
-import { MATH_LABEL } from '../../content/skillLabels';
+import { MATH_LABEL, READING_LABEL, READING_SKILLS } from '../../content/skillLabels';
 import { topMistake } from '../../lib/adaptive';
 import { reasonLabel } from '../../lib/mistakeLabels';
+import { troubleList } from '../../lib/reading';
 import { checkPin, getFamilyInfo, setFamilyInfo, wipeSecure } from '../../lib/secure';
 import { isCloudConfigured, hasParentSession } from '../../lib/supabase';
 import { deleteCloudData, signInParent, signOutParent } from '../../lib/sync';
@@ -206,6 +207,42 @@ function ProgressTab() {
         ) : (
           <P soft>No practice yet.</P>
         )}
+      </Card>
+      <Card>
+        <H>{roomInfo.reading.emoji} Reading and spelling</H>
+        <P soft>From the curated word lists only. We show tricky items and slips, never anything your child typed or said.</P>
+        {READING_SKILLS.some((sk) => p.reading?.[sk]) ? (
+          READING_SKILLS.filter((sk) => p.reading?.[sk]).map((sk) => {
+            const m = p.reading![sk]!;
+            const tm = topMistake(m);
+            return (
+              <View key={sk} style={st.flag}>
+                <Text style={{ fontFamily: fonts.heavy, color: colors.ink }}>
+                  {READING_LABEL[sk]}: level {m.level} · {m.correct} of {m.attempts} right on the first try
+                </Text>
+                <Text style={{ color: colors.inkSoft }}>
+                  Tried again and solved: {m.efforts ?? 0} · hints used: {m.hintsUsed ?? 0}
+                </Text>
+                {tm ? <Text style={{ color: colors.ink }}>Most common slip: {reasonLabel(tm.reason)} ({tm.count}×)</Text> : null}
+              </View>
+            );
+          })
+        ) : (
+          <P soft>No reading practice yet.</P>
+        )}
+        <P>
+          ✏️ Words spelled right first try: {(p.spelledWords ?? []).length} · 👀 sight words known: {(p.sightKnown ?? []).length} · 📚 passages read: {(p.passagesRead ?? []).length}
+        </P>
+        {troubleList(p.readingTrouble).length ? (
+          <View style={st.flag}>
+            <Text style={{ fontFamily: fonts.heavy, color: colors.ink }}>Worth practising together</Text>
+            {troubleList(p.readingTrouble).map((t) => (
+              <Text key={t.key} style={{ color: colors.ink }}>
+                • {t.label} ({t.count}×)
+              </Text>
+            ))}
+          </View>
+        ) : null}
       </Card>
       <Card>
         <H>{roomInfo.homework.emoji} Homework struggle areas</H>

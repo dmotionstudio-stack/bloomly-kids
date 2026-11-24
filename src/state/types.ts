@@ -1,5 +1,6 @@
 import { guide, type VoiceStyle } from '../character/persona';
 import type { StickerId } from '../content/stickers';
+import type { ReadingSkill } from '../content/skillLabels';
 import type { SkillProgress } from '../lib/adaptive';
 import type { MathSkill } from '../safety/ageBands';
 import type { AgeBand, HelplineRegion, RedirectCategory, Room } from '../safety/types';
@@ -70,6 +71,13 @@ export interface Progress {
   mathTries: number;
   /** Effort points from Math Gym, Reading and Homework (trying, retrying, using hints; never speed). */
   effortPoints?: number;
+  /** Reading room: adaptive progress per skill (level, accuracy, mistakes). */
+  reading?: Partial<Record<ReadingSkill, SkillProgress>>;
+  /** Curated items the child finds tricky ("spell:because", "sound:sh") and how often. Never child text. */
+  readingTrouble?: Record<string, number>;
+  passagesRead?: string[];
+  spelledWords?: string[];
+  sightKnown?: string[];
 }
 
 export interface FlaggedMoment {
@@ -151,6 +159,11 @@ export function initialState(): AppState {
       stickers: {},
       mathTries: 0,
       effortPoints: 0,
+      reading: {},
+      readingTrouble: {},
+      passagesRead: [],
+      spelledWords: [],
+      sightKnown: [],
     },
     flags: [],
     gallery: [],

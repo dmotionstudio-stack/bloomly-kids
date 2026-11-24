@@ -12,9 +12,9 @@ import type { Room } from '../safety/types';
 import { useStore } from '../state/store';
 import { colors, font, fonts, radius, roomInfo } from '../theme';
 
-const ROOMS: Room[] = ['ask', 'homework', 'math', 'story', 'create', 'life'];
+const ROOMS: Room[] = ['ask', 'homework', 'math', 'story', 'reading', 'create', 'life'];
 /** Each tile leans a little, like stickers on a page. */
-const TILT = ['-2deg', '2deg', '1.5deg', '-1.5deg', '-1deg', '2deg'];
+const TILT = ['-2deg', '2deg', '1.5deg', '-1.5deg', '1deg', '-1deg', '2deg'];
 
 export default function Home() {
   const { ready, state, minutesLeft } = useStore();

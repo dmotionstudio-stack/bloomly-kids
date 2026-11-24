@@ -419,3 +419,45 @@ export function comprehensionHints(passage: Passage, qIndex: number): string[] {
     'Read that sentence slowly, then check each choice against it.',
   ];
 }
+
+// -------------------------------------------------------- tricky items for parents
+
+/** Plain-language description of a curated "tricky item" key, or null for keys that are not shown. */
+export function describeTrouble(key: string): string | null {
+  const i = key.indexOf(':');
+  if (i < 0) return null;
+  const kind = key.slice(0, i);
+  const v = key.slice(i + 1);
+  switch (kind) {
+    case 'spell':
+      return `spelling “${v}”`;
+    case 'word':
+      return `the sight word “${v}”`;
+    case 'sound':
+      return `the “${v}” sound at the start of a word`;
+    case 'rhyme':
+      return `rhymes that end in “-${v}”`;
+    case 'vowel':
+      return `long and short “${v}” sounds`;
+    case 'syllables':
+      return `counting the syllables in “${v}”`;
+    case 'prefix':
+      return `the prefix “${v}”`;
+    case 'suffix':
+      return `the suffix “${v}”`;
+    case 'root':
+      return `the word root “${v}”`;
+    default:
+      return null;
+  }
+}
+
+/** The curated items the child misses most, most often first. */
+export function troubleList(trouble: Record<string, number> | undefined, limit = 6): { key: string; label: string; count: number }[] {
+  return Object.entries(trouble ?? {})
+    .filter(([, n]) => n > 0)
+    .map(([key, count]) => ({ key, label: describeTrouble(key), count }))
+    .filter((t): t is { key: string; label: string; count: number } => t.label !== null)
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+    .slice(0, limit);
+}

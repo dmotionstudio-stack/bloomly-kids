@@ -4,6 +4,7 @@ import type { AgeBand } from '../../safety/types';
 import {
   answerFeedback,
   comprehensionHints,
+  describeTrouble,
   diagnoseSpelling,
   editDistance,
   lookAlikes,
@@ -18,6 +19,7 @@ import {
   spellingPattern,
   spellingWordsFor,
   splitSentences,
+  troubleList,
   type ReadingQuestion,
 } from '../reading';
 import { mentions, seeded } from './helpers';
@@ -252,6 +254,41 @@ describe('spelling checks', () => {
           expect(mentions(item.sentence, item.word)).toBe(true);
         }
       }
+    }
+  });
+});
+
+describe('tricky items for the parent report', () => {
+  it('describes curated keys in plain language and hides keys that are not meant to be shown', () => {
+    expect(describeTrouble('spell:because')).toBe('spelling “because”');
+    expect(describeTrouble('word:their')).toMatch(/sight word/);
+    expect(describeTrouble('sound:sh')).toMatch(/“sh” sound/);
+    expect(describeTrouble('prefix:un-')).toMatch(/prefix/);
+    expect(describeTrouble('passage:quiet-garden')).toBeNull();
+    expect(describeTrouble('nonsense')).toBeNull();
+  });
+
+  it('lists the most-missed items first and keeps only curated ones', () => {
+    const list = troubleList({ 'spell:because': 1, 'word:their': 3, 'passage:red-kite': 9, 'sound:sh': 2, 'spell:friend': 0 }, 5);
+    expect(list.map((t) => t.key)).toEqual(['word:their', 'sound:sh', 'spell:because']);
+    expect(troubleList(undefined)).toEqual([]);
+    expect(troubleList({ 'spell:a': 1, 'spell:b': 1, 'spell:c': 1 }, 2)).toHaveLength(2);
+  });
+
+  it('only ever contains curated words, so no child text can reach the report', () => {
+    const curated = new Set<string>();
+    for (const band of bands) {
+      for (let level = 1; level <= 4; level++) {
+        sightWordsFor(band, level).forEach((w) => curated.add(w.toLowerCase()));
+        spellingWordsFor(band, level).forEach((w) => curated.add(w.word.toLowerCase()));
+      }
+    }
+    const r = seeded(1);
+    for (let i = 0; i < 40; i++) {
+      for (const q of [makeSightQuestion('4-7', 1 + (i % 4), r), makeSightQuestion('8-12', 1 + (i % 4), r)]) {
+        expect(curated.has(q.topic.replace('word:', ''))).toBe(true);
+      }
+      expect(curated.has(makeSpellingItem('8-12', 1 + (i % 4), r).topic.replace('spell:', ''))).toBe(true);
     }
   });
 });

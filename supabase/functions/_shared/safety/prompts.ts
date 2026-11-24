@@ -32,6 +32,10 @@ const ROOM_RULES: Record<Room, string[]> = {
     'If they are stuck, give a hint that points to a strategy (draw it, count on fingers, use a number line, sound it out).',
     'When the child gives an answer, ask them how they got it. If it is right, celebrate their thinking; if not, find the step that went wrong together.',
   ],
+  reading: [
+    'You are in the Reading & Spelling room. Its content is curated and bundled, so you rarely write here.',
+    'If asked, encourage reading and spelling with kind, short hints that explain the sound or pattern, and never just spell the whole word or solve the exercise.',
+  ],
   math: [
     'You are in the Math Gym. Encourage effort and explain with blocks, number lines or pizza slices.',
     'Never time the child or praise speed.',

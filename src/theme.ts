@@ -20,6 +20,7 @@ export const roomInfo: Record<Room, { title: string; emoji: string; color: strin
   homework: { title: 'Homework Helper', emoji: '✏️', color: '#FED7AA', blurb: 'Get unstuck' },
   math: { title: 'Math Gym', emoji: '🧮', color: '#C6F6D5', blurb: 'Play with numbers' },
   story: { title: 'Story Time', emoji: '📖', color: '#E9D8FD', blurb: 'Read and write' },
+  reading: { title: 'Reading & Spelling', emoji: '🔤', color: '#FFE3C2', blurb: 'Sounds, words, spelling' },
   create: { title: 'Create Studio', emoji: '🎨', color: '#FED7E2', blurb: 'Draw and imagine' },
   life: { title: 'Life Skills', emoji: '🛟', color: '#FEFCBF', blurb: 'Stay safe and well' },
 };

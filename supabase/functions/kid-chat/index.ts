@@ -28,7 +28,7 @@ const cors = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
-const ROOMS: Room[] = ['ask', 'homework', 'math', 'story', 'create', 'life'];
+const ROOMS: Room[] = ['ask', 'homework', 'math', 'story', 'reading', 'create', 'life'];
 const TASKS: Task[] = ['answer', 'cool_fact', 'quiz', 'story_from', 'picture', 'coach', 'worksheet', 'cowrite', 'personalize', 'creature', 'song', 'story', 'scenario'];
 const BANDS: AgeBand[] = ['4-7', '8-12'];
 const REGIONS: HelplineRegion[] = ['US', 'CA', 'UK', 'AU', 'OTHER'];

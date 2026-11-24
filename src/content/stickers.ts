@@ -20,7 +20,12 @@ export type StickerId =
   | 'practice-call'
   | 'know-my-info'
   | 'clean-hands'
-  | 'calm-breath';
+  | 'calm-breath'
+  | 'sound-sleuth'
+  | 'sight-star'
+  | 'speller'
+  | 'reader'
+  | 'hint-hero';
 
 export interface Sticker {
   id: StickerId;
@@ -47,6 +52,11 @@ export const STICKERS: Sticker[] = [
   { id: 'know-my-info', emoji: '🏠', name: 'I Know My Info', how: 'Win the “Know my info” game' },
   { id: 'clean-hands', emoji: '🧼', name: 'Healthy Habits', how: 'Finish a healthy habit' },
   { id: 'calm-breath', emoji: '🌸', name: 'Calm Breather', how: 'Try a calm-down tool' },
+  { id: 'sound-sleuth', emoji: '🔍', name: 'Sound Sleuth', how: 'Get a sound or word-part question right' },
+  { id: 'sight-star', emoji: '👀', name: 'Sight Word Star', how: 'Find a sight word by listening' },
+  { id: 'speller', emoji: '✏️', name: 'Super Speller', how: 'Spell a word right' },
+  { id: 'reader', emoji: '📚', name: 'Story Detective', how: 'Finish reading a passage and its questions' },
+  { id: 'hint-hero', emoji: '💡', name: 'Smart Asker', how: 'Use a hint to work something out yourself' },
 ];
 
 export const stickerById = (id: StickerId) => STICKERS.find((s) => s.id === id)!;

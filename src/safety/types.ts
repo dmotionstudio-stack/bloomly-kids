@@ -1,6 +1,6 @@
 export type AgeBand = '4-7' | '8-12';
 
-export type Room = 'ask' | 'homework' | 'math' | 'story' | 'create' | 'life';
+export type Room = 'ask' | 'homework' | 'math' | 'story' | 'reading' | 'create' | 'life';
 
 /** What the child asked the room to do. Each room supports a few tasks. */
 export type Task =
