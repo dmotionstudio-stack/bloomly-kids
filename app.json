@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Bloomly Kid",
-    "slug": "bloomly-kid",
+    "slug": "bloomly-kids",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -60,6 +60,12 @@
       ],
       "expo-asset"
     ],
-    "scheme": "bloomlykid"
+    "scheme": "bloomlykid",
+    "owner": "dorlentz",
+    "extra": {
+      "eas": {
+        "projectId": "97ab6ef3-e413-4b3c-bb9e-dba7abf9d223"
+      }
+    }
   }
 }
