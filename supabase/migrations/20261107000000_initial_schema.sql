@@ -1,4 +1,4 @@
--- Bloomly Kids: parent accounts, child profiles and progress summaries.
+-- Bloomly Kid: parent accounts, child profiles and progress summaries.
 --
 -- Data minimization: a child is a nickname and an age band. There are no
 -- chat transcripts, drawings, photos, family phone numbers or addresses in

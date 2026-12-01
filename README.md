@@ -1,4 +1,4 @@
-# Bloomly Kids
+# Bloomly Kid
 
 A kids' AI learning app (ages 4–12) built with Expo, so one codebase covers iOS, Android, tablets and the web preview. A friendly guide, **Bloom** (a placeholder for the real Bloomly Hollow character), leads the child through six rooms. Safety is the foundation, built in from the start.
 

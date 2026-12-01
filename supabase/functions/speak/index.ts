@@ -58,7 +58,7 @@ Deno.serve(async (request) => {
       'Ocp-Apim-Subscription-Key': key,
       'Content-Type': 'application/ssml+xml',
       'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
-      'User-Agent': 'bloomly-kids',
+      'User-Agent': 'bloomly-kid',
     },
     body: buildSsml(text, voice, rate),
   });

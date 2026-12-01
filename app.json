@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Bloomly Kids",
-    "slug": "bloomly-kids",
+    "name": "Bloomly Kid",
+    "slug": "bloomly-kid",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.bloomly.kids",
+      "bundleIdentifier": "com.bloomly.kid",
       "infoPlist": {}
     },
     "android": {
@@ -19,7 +19,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.bloomly.kids"
+      "package": "com.bloomly.kid"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -60,6 +60,6 @@
       ],
       "expo-asset"
     ],
-    "scheme": "bloomlykids"
+    "scheme": "bloomlykid"
   }
 }

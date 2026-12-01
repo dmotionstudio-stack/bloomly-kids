@@ -85,7 +85,7 @@ export default function Onboarding() {
 
       {step === 'welcome' && (
         <Card>
-          <H>Welcome to Bloomly Kids</H>
+          <H>Welcome to Bloomly Kid</H>
           <P>Please hand the device to a parent or guardian to set things up. It takes about two minutes.</P>
           <Btn label="I’m a grown-up" onPress={() => setStep('adult')} />
         </Card>

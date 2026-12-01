@@ -1,5 +1,5 @@
 # Minimal Supabase CLI config. Set project_id after `supabase link`.
-project_id = "bloomly-kids"
+project_id = "bloomly-kid"
 
 [functions.kid-chat]
 verify_jwt = true
